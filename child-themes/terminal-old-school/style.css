@@ -57,6 +57,12 @@ main.terminal-home {
 	padding-inline: clamp(1rem, 4vw, 4rem);
 }
 
+/* Match the negative margins WordPress puts on the full-width artwork. */
+.terminal-footer.terminal-footer--pixel-art {
+	padding-left: var(--wp--style--root--padding-left);
+	padding-right: var(--wp--style--root--padding-right);
+}
+
 /* Welcome */
 .wp-block-group.terminal-welcome {
 	display: grid;
