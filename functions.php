@@ -459,8 +459,8 @@ add_filter( 'render_block_core/post-featured-image', 'terminal_blog_dev_home_fea
  * @return string Modified link tag.
  */
 function terminal_blog_dev_optimize_css_loading( $tag, $handle, $href ) {
-	// Skip admin styles.
-	if ( is_admin() ) {
+	// Single posts need the title, metadata and code block layout at first paint.
+	if ( is_admin() || is_singular( 'post' ) ) {
 		return $tag;
 	}
 

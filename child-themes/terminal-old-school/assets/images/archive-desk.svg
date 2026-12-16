@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="day" width="448" height="72" viewBox="0 0 448 72" shape-rendering="crispEdges">
+<title>Arquivo de artigos</title>
+<desc>Uma pasta aberta com fichas, livros, óculos vermelhos e um disquete sobre a mesa.</desc>
+<style>
+  svg {
+    --edge:#172815; --shade:#254026; --mid:#3b5b2d; --rim:#6e9151;
+    --face:#a8b981; --shine:#e4efd1; --trace:#254026;
+  }
+  svg:target {
+    --edge:#183522; --shade:#556c48; --mid:#7e965f; --rim:#a5b685;
+    --face:#dedec1; --shine:#f6f8ed; --trace:#b4c5aa;
+  }
+</style>
+<defs>
+  <g id="spark">
+    <path d="M0 -3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1Z" fill="var(--rim)"/>
+    <path d="M0 -1h1v3H0zM-1 0h3v1h-3z" fill="#b8f77a"/>
+  </g>
+  <g id="desk">
+    <use href="#spark" x="14" y="24"/>
+    <use href="#spark" x="84" y="9"/>
+    <use href="#spark" x="100" y="30"/>
+    <path fill="var(--rim)" d="M24 8h2v2h-2zM4 35h2v2H4zM94 18h1v1h-1zM37 5h1v1h-1zM18 37h1v1h-1z"/>
+    <path fill="var(--trace)" d="M7 62V44h4v-3h6v3h3V34h4v-4h1v4h5v28zM82 62V37h4v-5h1v5h5v6h6v8h8v11z"/>
+    <path fill="var(--edge)" d="M2 62h108v3h-5v1H6v-1H2zM22 67h68v1H22z"/>
+    <path fill="var(--rim)" d="M2 62h108v1H2z"/>
+    <path fill="var(--edge)" d="M25 21h2v-2h17v2h3v3h37v2h2v32H25z"/>
+    <path fill="var(--rim)" d="M27 22h2v-1h13v2h3v3h39v29H27z"/>
+    <path fill="var(--shade)" d="M27 28h57v29H27z"/>
+    <path fill="var(--face)" d="M30 30h7v-2h15v3h28v13H30z"/>
+    <path fill="var(--mid)" d="M33 34h34v-2h11v13H33z"/>
+  </g>
+  <g id="paper">
+    <path fill="var(--shade)" d="M42 13h24v2h3v3h3v3h3v25H42z"/>
+    <path fill="var(--shine)" d="M44 15h21v3h3v3h3v2h2v21H44z"/>
+    <path fill="var(--face)" d="M64 15h2v3h3v3h3v2h-8zM45 37h26v6H45z"/>
+    <path fill="var(--mid)" d="M48 20h10v2H48zM48 26h20v2H48zM48 30h14v2H48zM48 34h18v2H48z"/>
+  </g>
+  <g id="front">
+    <path fill="var(--edge)" d="M23 37h35v-2h3v-2h24v2h3v12h-2v12h-2v3H27v-3h-2V47h-2z"/>
+    <path fill="var(--rim)" d="M25 39h35v-2h3v-2h21v2h2v10h-2v11h-2v2H29v-2h-2V47h-2z"/>
+    <path fill="var(--face)" d="M25 39h35v-2h3v-2h21v2h2v3H63v2H25zM27 43h55v13H29v-9h-2z"/>
+    <path fill="var(--shine)" d="M29 43h51v1H29zM63 35h20v1H63z"/>
+    <path fill="var(--shade)" d="M43 46h24v8H43zM31 58h49v1H31z"/>
+    <path fill="#080e06" d="M45 47h20v5H45z"/>
+    <path fill="#5bec13" d="M47 48h3v3h-3zM52 49h10v1H52z"/>
+    <path fill="var(--mid)" d="M3 57h27v5H3zM6 52h21v5H6zM2 48h23v4H2z"/>
+    <path fill="var(--face)" d="M5 58h24v2H5zM9 53h17v2H9zM4 49h20v2H4z"/>
+    <path fill="var(--rim)" d="M2 48h23v1H2zM3 57h27v1H3z"/>
+    <path fill="#682f3c" d="M5 43h8v1h3v-1h8v5h-8v-3h-3v3H5z"/>
+    <path fill="#d75065" d="M4 42h9v1h3v-1h9v2h-1v3h-8v-3h-3v3H5v-3H4z"/>
+    <path fill="#080e06" d="M7 44h4v2H7zM18 44h4v2h-4z"/>
+    <path fill="#e4efd1" d="M7 44h2v1H7zM18 44h2v1h-2z"/>
+    <path fill="var(--edge)" d="M84 40h19v3h3v19H84z"/>
+    <path fill="var(--mid)" d="M86 42h15v2h3v16H86z"/>
+    <path fill="var(--face)" d="M89 42h11v7H89zM89 52h12v8H89z"/>
+    <path fill="var(--shade)" d="M96 43h2v5h-2zM91 54h8v1h-8zM91 57h5v1h-5z"/>
+  </g>
+</defs>
+<g><use href="#desk"/><use href="#paper"/><use href="#front"/></g>
+<g transform="translate(112 0)"><use href="#desk"/><use href="#paper" y="-4"/><use href="#front"/></g>
+<g transform="translate(224 0)"><use href="#desk"/><use href="#paper" y="-8"/><use href="#front"/></g>
+<g transform="translate(336 0)"><use href="#desk"/><use href="#paper" y="-4"/><use href="#front"/></g>
+</svg>
