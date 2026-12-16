@@ -38,7 +38,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
 
-		await expect( page.getByRole( 'heading', { level: 1, name: /TERMINAL_BLOG/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: /BEM-VINDO_AO\s*MEU_BLOG/i } ) ).toBeVisible();
 		await expect( page.getByRole( 'link', { name: /Hello Terminal/i } ).first() ).toBeVisible();
 		await expect( page.locator( 'form[toolname="search_blog"]' ) ).toHaveCount( 1 );
 
@@ -51,10 +51,22 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await expect( page.locator( 'link#wp-block-navigation-css' ) ).toHaveCount( 0 );
 		await expect( page.locator( '.terminal-footer__credits a' ) ).toHaveText( 'WordPress.org' );
 
+		const welcome = page.locator( '.terminal-welcome' );
+		const pause = welcome.getByRole( 'button', { name: 'Pausar cursor' } );
+		await expect( welcome ).toHaveClass( /is-blinking/ );
+		await expect( welcome.locator( '.terminal-workstation img' ) ).toHaveJSProperty( 'complete', true );
+		await pause.click();
+		await expect( welcome ).not.toHaveClass( /is-blinking/ );
+		await welcome.getByRole( 'button', { name: 'Animar cursor' } ).click();
+		await expect( welcome ).toHaveClass( /is-blinking/ );
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
+		await expect( welcome ).not.toHaveClass( /is-blinking/ );
+		await expect( pause ).toBeHidden();
+
 		const initialTheme = await page.locator( 'html' ).getAttribute( 'data-theme' );
 		expect( initialTheme ).toMatch( /^(dark|light)$/ );
 
-		const toggle = page.locator( '.theme-toggle' ).first();
+		const toggle = page.locator( '.terminal-theme-toggle button' ).first();
 		await expect( toggle ).toBeVisible();
 		await toggle.click();
 
@@ -103,6 +115,14 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( errors ).toEqual( [] );
 	} );
 
+	test( 'Sobre uses the page title and editable biography', async ( { page } ) => {
+		const response = await page.goto( '/sobre/' );
+		expect( response?.status() ).toBe( 200 );
+		await assertCommonChrome( page );
+		await expect( page.locator( 'main.terminal-about h1' ) ).toHaveText( 'Sobre Fellyph' );
+		await expect( page.locator( '.terminal-bio' ) ).toHaveText( 'Biografia de teste.' );
+	} );
+
 	test( 'contact page renders custom page-contact template and empty state', async ( { page } ) => {
 		const errors = trackRuntimeErrors( page );
 		const response = await page.goto( '/contact/' );
@@ -122,6 +142,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await assertCommonChrome( page );
 		await expect( page.getByRole( 'heading', { level: 1, name: /Tutoriais/i } ) ).toBeVisible();
 		await expect( page.locator( '.terminal-archive__art' ) ).toHaveAttribute( 'aria-hidden', 'true' );
+		await expect( page.locator( '.terminal-archive__art' ) ).toHaveCSS( 'background-image', /archive-desk\.svg/ );
 		await expect( page.locator( '.terminal-archive__art img' ) ).toHaveAttribute( 'width', '256' );
 		await expect( page.locator( '.terminal-archive__art img' ) ).toHaveAttribute( 'height', '64' );
 		await expect( page.locator( '#terminal-blog-dev-archive-inline-css, #terminal-blog-dev-archive-css' ) ).toHaveCount( 1 );

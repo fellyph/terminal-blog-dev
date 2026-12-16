@@ -8,9 +8,9 @@ Block theme do blog de Fellyph Cintra, com estética inspirada em terminal e foc
 - PHP 8.0 ou superior
 - Node.js 22 LTS (22.12 ou superior) e npm 10 para executar os linters
 
-## Tema filho Terminal Old School
+## Visual em pixel art
 
-Para usar o visual em pixel art, instale o tema principal em `wp-content/themes/terminal-blog-dev` e copie [terminal-old-school](child-themes/terminal-old-school) para `wp-content/themes/terminal-old-school`. Ative **Terminal Old School** em **Aparência → Temas**. O ZIP do tema principal continua independente.
+Instale e ative **Terminal Blog Dev** em **Aparência → Temas**. O tema inclui os modelos de início, busca e Sobre. Se a instalação tiver modelos personalizados no Editor do site, essas versões continuam tendo prioridade. Faça uma cópia antes de restaurar o modelo padrão ou adapte os blocos na versão salva.
 
 A abertura da página de posts tem um cursor piscante no monitor, com pausa e suporte a movimento reduzido. Confira os destinos `/tag/tutorial/` e `/sobre` dos botões no Editor do site. As categorias exibem uma ilustração própria nos modos claro e escuro.
 
@@ -22,7 +22,7 @@ O cabeçalho padrão não pressupõe que exista uma página de contato. Para adi
 
 Cabeçalhos e rodapés personalizados no Editor do site ficam salvos no banco de dados e têm prioridade sobre `parts/header.html` e `parts/footer.html`. Atualizar o tema ou sua versão não substitui essas partes: para aplicar o novo layout, atualize as versões salvas no Editor do site, preservando o logo, os menus e os links sociais. Essas personalizações também precisam ser transferidas separadamente entre o ambiente local e o site publicado; elas não entram em um commit Git.
 
-O seletor de cabeçalhos oferece três padrões completos: **Cabeçalho padrão** (logo, título, descrição e menu), **Cabeçalho compacto** (título e menu) e **Cabeçalho com busca** (identidade, pesquisa e menu). Todos incluem o seletor de cores em um bloco Botão nativo e reutilizam o menu do cabeçalho personalizado atual. Sem um menu selecionado, usam uma lista de páginas em vez de escolher um menu de outra área do site. O cabeçalho padrão do tema usa a opção com busca. O seletor de cores avulso fica na categoria Terminal Blog Dev; a arte ASCII fica em Banners.
+O seletor de cabeçalhos oferece três padrões completos: **Cabeçalho padrão** (logo, título, descrição e menu), **Cabeçalho compacto** (título e menu) e **Cabeçalho com busca** (identidade, pesquisa e menu). Todos incluem o seletor de cores em um bloco Botão nativo e reutilizam o menu do cabeçalho personalizado atual. Sem um menu selecionado, usam uma lista de páginas em vez de escolher um menu de outra área do site. O tema usa o primeiro padrão e exibe a busca depois da lista de artigos na página inicial. O seletor de cores avulso fica na categoria Terminal Blog Dev; a arte ASCII fica em Banners.
 
 O seletor de rodapés oferece **Rodapé padrão** (identidade, menu e redes sociais), **Rodapé compacto** (título e links em uma faixa) e **Rodapé com pixel art** (cena de terminal nas paletas clara e escura). A opção com pixel art é o padrão do tema, com pausa da animação e suporte a movimento reduzido. As três opções reutilizam o menu e os perfis sociais do rodapé personalizado atual. Links inseridos diretamente no bloco Navegação também são preservados. Sem configuração anterior, a navegação usa uma lista de páginas e não cria perfis sociais nem links para páginas legais inexistentes.
 
@@ -34,7 +34,7 @@ As sugestões de cabeçalho e rodapé que dependem de blocos não registrados, c
 
 O modelo de arquivo usa a largura ampla do tema, com o nome da categoria ou tag sem prefixo, descrição, pesquisa e artigos organizados por data, título, resumo e categorias. Em telas pequenas, a listagem vira uma coluna com margens laterais e controles de pelo menos 44 px. A pesquisa procura em todo o blog; a listagem e sua paginação herdam a consulta principal do WordPress, preservando os filtros de categoria, tag e data e a quantidade de artigos configurada no site.
 
-A pasta decorativa é um SVG nativo em pixel art, com quatro quadros em grade de 64 × 64 e uma paleta de quatro cores para cada tema de cores. A animação dura 1,8 segundo, toca uma vez e fica desativada com a preferência de movimento reduzido. A arte não entra na leitura de tecnologias assistivas. Os rótulos do arquivo usam gettext; o antigo título padrão `Nome Archives` do Yoast também é localizado, preservando títulos SEO personalizados.
+A arte das categorias usa quatro quadros de 112 × 72 pixels, com pasta, livros e óculos vermelhos. Os demais arquivos usam a pasta de 64 × 64 pixels. A animação dura 1,8 segundo, toca uma vez e fica desativada com a preferência de movimento reduzido. A arte não entra na leitura de tecnologias assistivas. Os rótulos do arquivo usam gettext; o antigo título padrão `Nome Archives` do Yoast também é localizado, preservando títulos SEO personalizados.
 
 Para conferir a integração com consultas reais, paginação, estado vazio, acessibilidade e títulos SEO, execute `studio wp eval-file /caminho/absoluto/do/tema/tests/archive.php`. O teste usa os artigos da instalação local sem criar nem alterar conteúdo. Modelos de arquivo personalizados no Editor do site continuam tendo prioridade; para usar este layout, insira o padrão **Arquivo de artigos** no modelo salvo.
 
@@ -65,12 +65,11 @@ Os estilos pequenos do tema, a navegação e os estilos compatíveis do Gravatar
 
 ## Core Web Vitals
 
-O GitHub Actions testa o tema principal e o tema filho em cada pull request. Para reproduzir localmente depois de `npm ci`, execute os comandos abaixo.
+O GitHub Actions testa o Terminal Blog Dev em cada pull request. Para reproduzir localmente depois de `npm ci`, execute os comandos abaixo.
 
 ```bash
 npx playwright install chromium
 npm run test:vitals
-VITALS_THEME=terminal-old-school npm run test:vitals
 ```
 
 O Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.

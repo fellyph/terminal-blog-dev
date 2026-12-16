@@ -5,12 +5,11 @@ const limits = { LCP: 2500, INP: 200, CLS: 0.1 };
 type Metric = keyof typeof limits;
 type Sample = Record<Metric, number>;
 const metrics = Object.keys( limits ) as Metric[];
-const child = process.env.VITALS_THEME === 'terminal-old-school';
 const routes = [
-	[ '/', child ? '.terminal-workstation img' : '.terminal-topic-index' ],
+	[ '/', '.terminal-workstation img' ],
 	[ '/hello-terminal/', 'main pre.wp-block-code' ],
 	[ '/category/tutoriais/', '.terminal-archive__art' ],
-	[ '/sobre/', child ? 'main.terminal-about .terminal-bio' : 'main .entry-content' ],
+	[ '/sobre/', 'main.terminal-about .terminal-bio' ],
 ];
 
 // One init script guarantees that observers start before any page script.
@@ -40,7 +39,7 @@ async function measure( browser: Browser, url: string, selector: string, info: T
 		expect( response?.status() ).toBe( 200 );
 		await expect( page.locator( selector ).first() ).toBeVisible();
 		await expect( page.locator( 'body' ) ).toHaveClass(
-			child ? /wp-child-theme-terminal-old-school/ : /wp-theme-terminal-blog-dev/
+			/wp-theme-terminal-blog-dev/
 		);
 		await page.evaluate( () => document.fonts.ready.then( () => true ) );
 		// Allow late content and layout shifts before the first input ends LCP.

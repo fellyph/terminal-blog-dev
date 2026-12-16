@@ -13,15 +13,10 @@ concurrency:
 
 jobs:
   vitals:
-    name: Core Web Vitals / ${{ matrix.theme }}
+    name: Core Web Vitals / terminal-blog-dev
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        theme: [terminal-blog-dev, terminal-old-school]
     env:
-      VITALS_THEME: ${{ matrix.theme }}
       PUPPETEER_SKIP_DOWNLOAD: "true"
     steps:
       - uses: actions/checkout@v7.0.1
