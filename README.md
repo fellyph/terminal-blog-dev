@@ -8,6 +8,14 @@ Block theme do blog de Fellyph Cintra, com estética inspirada em terminal e foc
 - PHP 8.0 ou superior
 - Node.js 22 LTS (22.12 ou superior) e npm 10 para executar os linters
 
+## Tema filho Terminal Old School
+
+Para usar o visual em pixel art, instale o tema principal em `wp-content/themes/terminal-blog-dev` e copie [terminal-old-school](child-themes/terminal-old-school) para `wp-content/themes/terminal-old-school`. Ative **Terminal Old School** em **Aparência → Temas**. O ZIP do tema principal continua independente.
+
+A abertura da página de posts tem um cursor piscante no monitor, com pausa e suporte a movimento reduzido. Confira os destinos `/tag/tutorial/` e `/sobre` dos botões no Editor do site. As categorias exibem uma ilustração própria nos modos claro e escuro.
+
+O WordPress aplica `page-sobre.html` à página com slug `sobre` quando ela usa o modelo padrão. O título, a imagem destacada opcional e o conteúdo vêm da página. Para exibir o retrato ao lado da apresentação, comece com um bloco Grupo contendo uma Imagem e um Parágrafo, nessa ordem. Em telas pequenas, a foto fica acima do texto.
+
 ## Navegação de contato
 
 O cabeçalho padrão não pressupõe que exista uma página de contato. Para adicionar esse destino, publique a página e selecione-a no bloco Navegação do cabeçalho, no Editor do site. Se o cabeçalho já tiver personalizações salvas, edite essa versão da navegação.
@@ -53,7 +61,21 @@ O TypeScript fica fixado em 5.3.3 para manter compatibilidade com o parser usado
 
 Edite os arquivos CSS sem o sufixo `.min` em `assets/css/` e execute `npm run build:css` antes de testar no navegador. Os arquivos minificados são versionados e usados no site; `npm run check:css` verifica se estão atualizados. O empacotamento com `npm run plugin-zip` também executa essa compilação.
 
-Os estilos pequenos do tema, a navegação e os estilos compatíveis do Gravatar e Super Web Share são incluídos no HTML pelo WordPress. Isso evita requisições bloqueantes sem remover os estilos dos plugins. O CSS maior de efeitos permanece assíncrono, com alternativa para navegadores sem JavaScript; as dimensões do logo e a estrutura inicial da navegação ficam disponíveis antes dele. O limite de CSS inline mantém espaço para os estilos dos blocos, e um limite definido como zero continua sendo respeitado. Scripts de consentimento e analytics mantêm a ordem original.
+Os estilos pequenos do tema, a navegação e os estilos compatíveis do Gravatar e Super Web Share são incluídos no HTML pelo WordPress. Isso evita requisições bloqueantes sem remover os estilos dos plugins. Nos artigos, a folha de estilos principal é carregada antes da primeira pintura para estabilizar o título, os metadados e os blocos de código. Nas demais páginas, ela permanece assíncrona, com alternativa para navegadores sem JavaScript. As dimensões do logo e a estrutura inicial da navegação ficam disponíveis antes dele. O limite de CSS inline mantém espaço para os estilos dos blocos, e um limite definido como zero continua sendo respeitado. Scripts de consentimento e analytics mantêm a ordem original.
+
+## Core Web Vitals
+
+O GitHub Actions testa o tema principal e o tema filho em cada pull request. Para reproduzir localmente depois de `npm ci`, execute os comandos abaixo.
+
+```bash
+npx playwright install chromium
+npm run test:vitals
+VITALS_THEME=terminal-old-school npm run test:vitals
+```
+
+O Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.
+
+O resumo do Actions mostra a mediana de três visitas independentes por página e perfil (desktop e celular emulado). O teste falha se faltar uma métrica ou se uma mediana ultrapassar os [limites recomendados](https://web.dev/articles/vitals) de 2.500 ms para LCP, 200 ms para INP ou 0,1 para CLS. São medições de laboratório com conteúdo de teste, sem limitação artificial de CPU ou rede. A experiência dos visitantes em produção deve ser avaliada separadamente pelo percentil 75 dos dados de campo.
 
 ## Descoberta por agentes
 
