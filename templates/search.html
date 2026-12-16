@@ -1,9 +1,61 @@
-<!-- wp:template-part {"slug":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"crt-effect-subtle","layout":{"type":"default"}} -->
-<main class="wp-block-group crt-effect-subtle">
-	<!-- wp:pattern {"slug":"terminal-blog-dev/search-results"} /-->
+<!-- wp:group {"tagName":"main","className":"terminal-home terminal-results","layout":{"type":"constrained"}} -->
+<main class="wp-block-group terminal-home terminal-results">
+<!-- wp:query-title {"type":"search","align":"wide","fontSize":"xx-large"} /-->
+
+<!-- wp:search {"label":"Pesquisar novamente","showLabel":false,"placeholder":"buscar_artigos\u003e","buttonText":"[BUSCAR]","buttonPosition":"button-inside","style":{"border":{"radius":"0px","width":"1px"}},"fontSize":"small","borderColor":"border"} /-->
+
+<!-- wp:query {"queryId":10,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"relevance","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide"} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"layout":{"type":"default"}} -->
+<!-- wp:group {"className":"is-style-terminal-entry","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-terminal-entry">
+<!-- wp:group {"className":"terminal-entry-meta","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group terminal-entry-meta">
+<!-- wp:post-date {"format":"Y-m-d","fontSize":"small"} /-->
+<!-- wp:post-terms {"term":"category","fontSize":"small"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"x-large"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":35,"textColor":"foreground-muted","fontSize":"medium"} /-->
+
+<!-- wp:read-more {"content":"[ABRIR_ARQUIVO]","fontSize":"small"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:heading {"style":{"typography":{"textTransform":"uppercase"}}} -->
+<h2 class="wp-block-heading" style="text-transform:uppercase">NENHUM_RESULTADO</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"foreground-muted"} -->
+<p class="has-foreground-muted-color has-text-color">Tente outra palavra ou confira a grafia.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/sobre">[Sobre_Fellyph]</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"textColor":"foreground-muted","className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-foreground-muted-color has-text-color wp-element-button" href="/">[VOLTAR_AO_INÍCIO]</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<!-- /wp:query-no-results -->
+
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+</div>
+<!-- /wp:query -->
 </main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

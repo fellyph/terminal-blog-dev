@@ -285,7 +285,7 @@
 		"elements": {
 			"button": {
 				"border": {
-					"radius": "var(--wp--custom--border-radius--medium)",
+					"radius": "0",
 					"width": "1px",
 					"style": "solid",
 					"color": "var(--wp--preset--color--primary)"
@@ -303,10 +303,11 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--primary)",
+					"fontFamily": "var:preset|font-family|monospace",
 					"fontSize": "var(--wp--preset--font-size--small)",
 					"textTransform": "uppercase",
-					"letterSpacing": "0.05em"
+					"letterSpacing": "0",
+					"fontWeight": "700"
 				},
 				":hover": {
 					"color": {
@@ -334,8 +335,8 @@
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--primary)",
 					"fontWeight": "700",
-					"lineHeight": "1.25",
-					"letterSpacing": "0.02em"
+					"lineHeight": "1.15",
+					"letterSpacing": "-0.02em"
 				}
 			},
 			"h1": {
@@ -426,7 +427,8 @@
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
 					"textTransform": "uppercase",
-					"letterSpacing": "0.05em"
+					"letterSpacing": "0.025em",
+					"fontWeight": "700"
 				},
 				"elements": {
 					"link": {
@@ -464,7 +466,8 @@
 				},
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
-					"textTransform": "uppercase"
+					"textTransform": "uppercase",
+					"fontFamily": "var:preset|font-family|monospace"
 				}
 			},
 			"core/post-terms": {
@@ -553,7 +556,7 @@
 			},
 			"core/search": {
 				"border": {
-					"radius": "var(--wp--custom--border-radius--medium)",
+					"radius": "0",
 					"width": "1px",
 					"style": "solid",
 					"color": "var(--wp--preset--color--border)"
@@ -563,6 +566,14 @@
 				},
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)"
+				},
+				"elements": {
+					"button": {
+						"color": {
+							"background": "var:preset|color|primary",
+							"text": "var:preset|color|background"
+						}
+					}
 				}
 			},
 			"core/group": {
@@ -573,6 +584,12 @@
 						"bottom": "var(--wp--preset--spacing--40)",
 						"left": "var(--wp--preset--spacing--40)"
 					}
+				}
+			},
+			"core/read-more": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|monospace",
+					"fontWeight": "700"
 				}
 			}
 		}

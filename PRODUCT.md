@@ -53,7 +53,7 @@ O tema combina uma experiência editorial orientada à leitura com uma identidad
 - Identidade e metadados do tema em `style.css` e `package.json`.
 - Templates de superfícies editoriais em `templates/` e `parts/`.
 - Patterns para hero, cards, comentários, busca, perfis e estados do sistema em `patterns/`.
-- Referência visual existente em `screenshot.png`.
+- Referência visual existente em `screenshot.jpg`.
 - Código de comportamento e integração com WordPress em `functions.php` e `assets/`.
 
 Não há autorização para inventar depoimentos, métricas de audiência, clientes, benchmarks ou outras provas externas.

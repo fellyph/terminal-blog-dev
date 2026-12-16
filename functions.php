@@ -133,7 +133,7 @@ function terminal_blog_dev_setup() {
 	add_theme_support( 'editor-styles' );
 
 	// Enqueue editor styles
-	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css' ) );
+	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css' ) );
 
 	// Add support for responsive embedded content
 	add_theme_support( 'responsive-embeds' );
@@ -175,6 +175,27 @@ function terminal_blog_dev_setup() {
 	);
 }
 add_action( 'after_setup_theme', 'terminal_blog_dev_setup' );
+
+/** Make the article listing style selectable in the Site Editor. */
+function terminal_blog_dev_register_entry_style() {
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'terminal-entry',
+			'label' => __( 'Artigo do terminal', 'terminal-blog-dev' ),
+		)
+	);
+}
+add_action( 'init', 'terminal_blog_dev_register_entry_style' );
+
+/** Resolve the palette and motion preferences before the first interaction. */
+function terminal_blog_dev_rocket_exclusions( $patterns ) {
+	return array_merge(
+		$patterns,
+		array( 'terminal-early-theme', 'terminal-defer-styles', 'terminal-blog-dev-theme-toggle-js', 'terminal-blog-dev-workstation-js' )
+	);
+}
+add_filter( 'rocket_delay_js_exclusions', 'terminal_blog_dev_rocket_exclusions' );
 
 /**
  * Load built CSS, with a source fallback for development checkouts.
@@ -220,6 +241,18 @@ function terminal_blog_dev_scripts() {
 	}
 	terminal_blog_dev_enqueue_css( 'footer-art', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'menu-pixels', array( 'terminal-blog-dev-custom' ) );
+
+	terminal_blog_dev_enqueue_css( 'old-school', array( 'terminal-blog-dev-header', 'terminal-blog-dev-footer' ) );
+
+	if ( is_home() ) {
+		wp_enqueue_script(
+			'terminal-blog-dev-workstation',
+			get_template_directory_uri() . '/assets/js/workstation.js',
+			array(),
+			(string) filemtime( get_template_directory() . '/assets/js/workstation.js' ),
+			array( 'strategy' => 'defer' )
+		);
+	}
 
 	// Pause decorative motion when the footer is not visible.
 	wp_enqueue_script(
@@ -397,6 +430,11 @@ function terminal_blog_dev_decorative_svg_dimensions( $html, $block ) {
 			'height'  => '144',
 			'loading' => 'lazy',
 		);
+	} elseif ( in_array( 'terminal-workstation', $classes, true ) ) {
+		$specs = array(
+			'width'  => '128',
+			'height' => '96',
+		);
 	} elseif ( in_array( 'terminal-archive__art', $classes, true ) ) {
 		$specs = array(
 			'width'  => '256',
@@ -459,8 +497,8 @@ add_filter( 'render_block_core/post-featured-image', 'terminal_blog_dev_home_fea
  * @return string Modified link tag.
  */
 function terminal_blog_dev_optimize_css_loading( $tag, $handle, $href ) {
-	// Skip admin styles.
-	if ( is_admin() ) {
+	// Single posts need the title, metadata and code block layout at first paint.
+	if ( is_admin() || is_singular( 'post' ) ) {
 		return $tag;
 	}
 
@@ -746,6 +784,7 @@ function terminal_blog_dev_inline_css_budget( $limit ) {
 		'terminal-blog-dev-archive',
 		'terminal-blog-dev-footer-art',
 		'terminal-blog-dev-menu-pixels',
+		'terminal-blog-dev-old-school',
 		'gravatar-enhanced-patterns-shared',
 		'gravatar-enhanced-patterns-view',
 		'super-web-share',

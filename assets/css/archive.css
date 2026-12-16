@@ -231,6 +231,19 @@
 	visibility: hidden;
 }
 
+/* Category artwork uses four 112 × 72 frames. */
+.category .terminal-archive .terminal-archive__art {
+	--archive-sprite: url(../images/archive-desk.svg);
+	inline-size: clamp(7rem, 22vw, 16rem);
+	block-size: auto;
+	aspect-ratio: 112 / 72;
+	line-height: 0;
+}
+
+[data-theme="light"] .category .terminal-archive .terminal-archive__art {
+	--archive-sprite: url(../images/archive-desk.svg#day);
+}
+
 @keyframes terminal-archive-folder {
 
 	0%,

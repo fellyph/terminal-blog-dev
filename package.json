@@ -17,7 +17,8 @@
     "lint:js": "wp-scripts lint-js 'assets/js/**/*.js'",
     "test:theme-toggle": "node --test tests/theme-toggle.test.cjs",
     "test:agent-readiness": "php tests/agent-readiness.php && node --test tests/agent-readiness-http.test.cjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:vitals": "playwright test --config playwright.vitals.config.ts"
   },
   "files": [
     "assets",
@@ -27,7 +28,7 @@
     "languages",
     "templates",
     "functions.php",
-    "screenshot.png",
+    "screenshot.jpg",
     "style.css",
     "theme.json"
   ],
@@ -44,6 +45,7 @@
     "cssnano": "6.1.2",
     "postcss": "8.5.25",
     "puppeteer": "^25.4.0",
-    "typescript": "5.3.3"
+    "typescript": "5.3.3",
+    "web-vitals": "4.2.4"
   }
 }
