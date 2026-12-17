@@ -2065,6 +2065,8 @@ body:not(.wp-singular) .sws_superaction {
 }
 
 .sws_superaction .superwebshare_button {
+	justify-content: center;
+	padding: 0;
 	width: 48px !important;
 	height: 48px !important;
 	right: 0 !important;
@@ -2073,6 +2075,17 @@ body:not(.wp-singular) .sws_superaction {
 	color: var(--theme-bg) !important;
 	border: 1px solid var(--theme-primary) !important;
 	box-shadow: var(--shadow-glow-lg, 0 0 16px rgba(91, 236, 19, 0.35)) !important;
+}
+
+/* Acima de 1264px, mantenha só o ícone e o aria-label do botão. */
+.sws_superaction .superwebshare_button_svg > span {
+	display: none;
+}
+
+.sws_superaction .superwebshare_button.superwebshare_button_svg > svg {
+	width: 24px;
+	height: 24px;
+	padding: 0;
 }
 
 .sws_superaction .superwebshare_button:focus-visible {

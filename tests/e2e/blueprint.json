@@ -16,6 +16,10 @@
 		{
 			"step": "runPHP",
 			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'posts_per_page', 6 ); stick_post( get_page_by_path( 'hello-terminal', OBJECT, 'post' )->ID ); $category = wp_insert_term( 'Notas', 'category' ); $closed = wp_insert_post( array( 'post_title' => 'Nota avulsa', 'post_name' => 'nota-avulsa', 'post_author' => 1, 'post_category' => array( $category['term_id'] ), 'post_status' => 'publish', 'comment_status' => 'closed' ) ); wp_insert_comment( array( 'comment_post_ID' => $closed, 'comment_content' => 'Resposta anterior', 'comment_approved' => 1, 'comment_author' => 'Leitor' ) ); for ( $i = 1; $i <= 5; $i++ ) { wp_insert_post( array( 'post_title' => \"Artigo anterior $i\", 'post_author' => 1, 'post_date' => gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS * $i ), 'post_status' => 'publish' ) ); }"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; $post = get_page_by_path( 'artigo-anterior-5', OBJECT, 'post' ); foreach ( array( 'wordpress-2' => 'WordPress', 'inteligencia-artificial' => 'Inteligência Artificial' ) as $slug => $name ) { $term = wp_insert_term( $name, 'category', array( 'slug' => $slug ) ); wp_set_post_categories( $post->ID, array( $term['term_id'] ), true ); }"
 		}
 	]
 }
