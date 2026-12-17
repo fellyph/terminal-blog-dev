@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="day" width="336" height="72" viewBox="0 0 336 72" shape-rendering="crispEdges">
+<title>Tutoriais, WordPress e Inteligência Artificial</title>
+<desc>Um livro de programação, o símbolo do WordPress e um robô sobre a mesa de Fellyph.</desc>
+<style>
+  svg {
+    --edge:#172815; --shade:#254026; --mid:#3b5b2d; --rim:#6e9151;
+    --face:#a8b981; --shine:#e4efd1; --trace:#254026; --accent:#b8f77a;
+    --ink:#080e06; --mark:#b8f77a; --cutout:#080e06;
+  }
+  svg:target {
+    --edge:#183522; --shade:#556c48; --mid:#7e965f; --rim:#a5b685;
+    --face:#dedec1; --shine:#f6f8ed; --trace:#b4c5aa; --accent:#3b5b2d;
+    --ink:#0d180e; --mark:#254026; --cutout:#edf2ed;
+  }
+</style>
+<defs>
+  <g id="spark">
+    <path d="M0 -3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1Z" fill="var(--rim)"/>
+    <path d="M0 -1h1v3H0zM-1 0h3v1h-3z" fill="var(--accent)"/>
+  </g>
+  <g id="desk">
+    <use href="#spark" x="14" y="24"/>
+    <use href="#spark" x="83" y="9"/>
+    <use href="#spark" x="102" y="23"/>
+    <path fill="var(--rim)" d="M24 8h2v2h-2zM4 35h2v2H4zM94 15h1v1h-1zM37 5h1v1h-1zM18 37h1v1h-1z"/>
+    <path fill="var(--trace)" d="M7 62V44h4v-3h6v3h3V34h4v-4h1v4h5v9h5v19zM79 62V37h4v-6h2v6h6v6h7v8h8v11z"/>
+    <path fill="var(--edge)" d="M2 62h108v3h-5v1H6v-1H2zM22 67h68v1H22z"/>
+    <path fill="var(--rim)" d="M2 62h108v1H2z"/>
+  </g>
+  <g id="books">
+    <path fill="var(--mid)" d="M3 57h27v5H3zM6 52h21v5H6zM2 48h23v4H2z"/>
+    <path fill="var(--face)" d="M5 58h24v2H5zM9 53h17v2H9zM4 49h20v2H4z"/>
+    <path fill="var(--rim)" d="M2 48h23v1H2zM3 57h27v1H3z"/>
+    <path fill="#682f3c" d="M5 43h8v1h3v-1h8v5h-8v-3h-3v3H5z"/>
+    <path fill="#d75065" d="M4 42h9v1h3v-1h9v2h-1v3h-8v-3h-3v3H5v-3H4z"/>
+    <path fill="#080e06" d="M7 44h4v2H7zM18 44h4v2h-4z"/>
+    <path fill="#e4efd1" d="M7 44h2v1H7zM18 44h2v1h-2z"/>
+  </g>
+  <g id="mug">
+    <path fill="var(--mid)" d="M88 49h14v2h4v2h2v5h-2v1h-5v2h-2v1h-9v-2h-2z"/>
+    <path fill="var(--ink)" d="M102 53h4v4h-4zM90 49h10v2H90z"/>
+    <path fill="var(--face)" d="M88 51h11v8H88zM90 59h8v1h-8z"/>
+    <path fill="var(--shine)" d="M89 52h2v5h-2z"/>
+    <path fill="var(--rim)" d="M93 46h-2v-4h2v-4h2v4h-2zM96 45v-3h2v3z"/>
+  </g>
+  <g id="page">
+    <path fill="var(--edge)" d="M56 35h-5v-2h-9v-1H26v28h22v2h8z"/>
+    <path fill="var(--mid)" d="M56 36h-6v-2H28v24h21v2h7z"/>
+    <path fill="var(--face)" d="M56 35h-5v-3h-8v-2H30v26h15v1h6v2h5z"/>
+    <path fill="var(--shine)" d="M55 35h-4v-3h-8v-2H31v24h13v1h6v1h5z"/>
+    <path fill="var(--rim)" d="M30 30h1v25h-1zM54 35h2v22h-2z"/>
+  </g>
+  <g id="chevron">
+    <path fill="var(--accent)" d="M46 11h4v3h-3v2h-3v2h-3v2h3v2h3v2h3v3h-4v-2h-3v-2h-3v-2h-3v-4h3v-2h3v-2h3z"/>
+  </g>
+</defs>
+
+<!-- Tutoriais -->
+<g>
+  <use href="#desk"/>
+  <use href="#chevron"/><use href="#chevron" transform="translate(112 0) scale(-1 1)"/>
+  <path fill="var(--accent)" d="M58 8h4v4h-2v5h-2v5h-2v5h-2v3h-4v-4h2v-5h2v-5h2v-5h2z"/>
+  <use href="#page"/><use href="#page" transform="translate(112 0) scale(-1 1)"/>
+  <path fill="var(--shade)" d="M34 35h10v2H34zM35 41h15v1H35zM35 44h12v1H35zM35 47h15v1H35zM35 50h8v1H35zM61 38h16v1H61zM61 41h12v1H61zM61 44h15v1H61z"/>
+  <path fill="var(--mid)" d="M61 48h9v2h-9zM73 48h4v2h-4z"/>
+  <path fill="#d75065" d="M68 31h5v12h-2v-2h-1v2h-2z"/>
+  <use href="#books"/><use href="#mug"/>
+</g>
+
+<!-- WordPress -->
+<g transform="translate(112 0)">
+  <use href="#desk"/>
+  <path fill="var(--mark)" fill-rule="evenodd"
+    d="M51 6h10v1h4v1h2v1h2v1h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2h1v2h1v2h1v4h1v10h-1v4h-1v2h-1v2h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-2v1h-2v1h-4v1h-10v-1h-4v-1h-2v-1h-2v-1h-2v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-2h-1v-2h-1v-2h-1v-4h-1v-10h1v-4h1v-2h1v-2h1v-2h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h2v-1h2v-1h2v-1h4v-1z
+       M51 8h10v1h3v1h3v1h1v1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h1v1h1v3h1v3h1v10h-1v3h-1v3h-1v1h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-1v1h-3v1h-3v1h-10v-1h-3v-1h-3v-1h-1v-1h-2v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-2h-1v-1h-1v-3h-1v-3h-1v-10h1v-3h1v-3h1v-1h1v-2h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h2v-1h1v-1h3v-1h3v-1z
+       M51 10h10v1h3v1h2v1h2v1h1v1h2v1h1v1h1v2h1v1h1v2h1v2h1v3h1v10h-1v3h-1v2h-1v2h-1v1h-1v2h-1v1h-1v1h-2v1h-1v1h-2v1h-2v1h-3v1h-10v-1h-3v-1h-2v-1h-2v-1h-1v-1h-2v-1h-1v-1h-1v-2h-1v-1h-1v-2h-1v-2h-1v-3h-1v-10h1v-3h1v-2h1v-2h1v-1h1v-2h1v-1h1v-1h2v-1h1v-1h2v-1h2v-1h3v-1z"/>
+  <path fill="var(--cutout)" d="M37 22h10v2h-3v3h1v3h1v3h1v3h1v3h1v3h1v2h1v-3h1v-3h1v-3h1v-3h1v-2h-1v-3h-1v-3h-3v-2h12v2h-2v3h1v3h1v3h1v3h1v3h1v3h1v2h1v-4h1v-3h1v-3h1v-6h-1v-2h-1v-2h-1v-2h-1v-5h1v-2h2v-1h1v1h2v2h2v2h1v3h1v5h-1v3h-1v3h-1v3h-1v3h-1v3h-1v3h-1v3h-1v4h-5v-2h-1v-3h-1v-3h-1v-3h-1v-3h-1v-3h-1v-2h-1v3h-1v3h-1v3h-1v3h-1v3h-1v3h-1v3h-4v-2h-1v-3h-1v-3h-1v-3h-1v-3h-1v-3h-1v-3h-1v-3h-1v-3h-1v-3h-1v-2h1z"/>
+  <use href="#books"/><use href="#mug"/>
+</g>
+
+<!-- Inteligência Artificial -->
+<g transform="translate(224 0)">
+  <use href="#desk"/>
+  <path fill="var(--edge)" d="M42 49h28v4h5v9H37v-9h5zM54 10h4v9h-4z"/>
+  <path fill="var(--face)" d="M55 10h2v8h-2zM41 54h30v8H41z"/>
+  <path fill="#682f3c" d="M53 6h6v2h1v4h-2v1h-4v-1h-2V8h1z"/>
+  <path fill="#d75065" d="M54 5h4v1h2v4h-2v1h-4v-1h-2V6h2z"/>
+  <path fill="#e4efd1" d="M54 6h2v2h-2z"/>
+  <path fill="var(--mid)" d="M27 29h58v13H27zM41 56h30v6H41z"/>
+  <path fill="var(--face)" d="M27 30h3v9h-3zM82 30h3v9h-3zM43 57h26v5H43z"/>
+  <path fill="var(--edge)" d="M36 17h40v2h3v3h2v25h-2v3h-3v2H36v-2h-3v-3h-2V22h2v-3h3z"/>
+  <path fill="var(--rim)" d="M36 19h40v2h2v2h1v23h-2v2h-2v2H37v-2h-2v-2h-2V23h1v-2h2z"/>
+  <path fill="var(--face)" d="M36 19h39v2h2v23h-2v3H36v-2h-3V23h1v-2h2z"/>
+  <path fill="var(--shine)" d="M36 19h38v2H36zM34 21h2v4h-2zM37 23h7v1h-7z"/>
+  <path fill="var(--shade)" d="M39 26h34v2h2v14h-2v2H39v-2h-2V28h2z"/>
+  <path fill="#080e06" d="M40 27h32v2h2v12h-2v2H40v-2h-2V29h2z"/>
+  <path fill="#5bec13" d="M44 31h5v7h-5zM63 31h5v7h-5zM52 37h2v2h4v-2h2v2h-2v2h-4v-2h-2z"/>
+  <path fill="#e4efd1" d="M44 31h2v3h-2zM63 31h2v3h-2z"/>
+  <path fill="var(--shade)" d="M51 57h10v5H51zM43 52h26v2H43z"/>
+  <path fill="#5bec13" d="M53 59h6v1h-6z"/>
+  <use href="#books"/><use href="#mug"/>
+</g>
+</svg>
