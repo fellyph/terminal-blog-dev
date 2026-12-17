@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_template_directory() . '/includes/agent-readiness.php';
 require_once get_template_directory() . '/includes/i18n.php';
 require_once get_template_directory() . '/includes/archive.php';
+require_once get_template_directory() . '/includes/destinations.php';
 require_once get_template_directory() . '/includes/template-part-patterns.php';
 require_once get_template_directory() . '/includes/footer-patterns.php';
 
@@ -312,9 +313,8 @@ add_action( 'wp_enqueue_scripts', 'terminal_blog_dev_scripts' );
  * @return array Filtered query arguments.
  */
 function terminal_blog_dev_related_posts_query( $query, $block ) {
-	$class_name = $block->parsed_block['attrs']['className'] ?? '';
-
-	if ( ! is_singular( 'post' ) || ! str_contains( $class_name, 'terminal-related-posts' ) ) {
+	// Post Template and No Results inherit the query, not the outer block's CSS classes.
+	if ( ! is_singular( 'post' ) || empty( $block->context['query']['terminalRelated'] ) ) {
 		return $query;
 	}
 
@@ -326,7 +326,9 @@ function terminal_blog_dev_related_posts_query( $query, $block ) {
 	);
 
 	$category_ids = wp_get_post_categories( $post_id );
-	if ( ! empty( $category_ids ) ) {
+	if ( is_wp_error( $category_ids ) || ! $category_ids ) {
+		$query['post__in'] = array( 0 );
+	} else {
 		$query['category__in'] = $category_ids;
 	}
 
@@ -613,36 +615,6 @@ function terminal_blog_dev_register_pattern_category() {
 	);
 }
 add_action( 'init', 'terminal_blog_dev_register_pattern_category' );
-
-/**
- * Impeccable audit P2 #8: keep the current post out of "PRÓXIMAS_LEITURAS".
- *
- * The related-entries Query Loop in templates/single.html would otherwise
- * recommend the article the reader is already on. Asking for one extra post
- * guarantees the list still fills up after the exclusion.
- *
- * @param array    $query Query vars for the Query Loop block.
- * @param WP_Block $block The block instance.
- * @return array Filtered query vars.
- */
-function terminal_blog_dev_exclude_current_post( $query, $block ) {
-	if ( is_admin() || ! is_singular() ) {
-		return $query;
-	}
-
-	$current_id = get_queried_object_id();
-
-	if ( ! $current_id ) {
-		return $query;
-	}
-
-	$excluded            = isset( $query['post__not_in'] ) ? (array) $query['post__not_in'] : array();
-	$excluded[]          = $current_id;
-	$query['post__not_in'] = array_unique( $excluded );
-
-	return $query;
-}
-add_filter( 'query_loop_block_query_vars', 'terminal_blog_dev_exclude_current_post', 10, 2 );
 
 /**
  * Impeccable audit P1 #2: make horizontally scrollable code blocks keyboard
