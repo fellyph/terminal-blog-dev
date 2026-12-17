@@ -75,6 +75,33 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( errors ).toEqual( [] );
 	} );
 
+	test( 'blog pagination uses the main query and preserves pinned posts', async ( { page } ) => {
+		await page.goto( '/' );
+		const titles = page.locator( 'main .wp-block-post-title a' );
+		await expect( titles ).toHaveCount( 6 );
+		await expect( titles.first() ).toHaveText( 'Hello Terminal' );
+		const firstPage = await titles.evaluateAll( links => links.map( link => link.getAttribute( 'href' ) ) );
+		await page.locator( 'main .wp-block-query-pagination-next' ).click();
+		await expect( page ).toHaveURL( /\/page\/2\/$/ );
+		const secondPage = await titles.evaluateAll( links => links.map( link => link.getAttribute( 'href' ) ) );
+		await expect( titles.last() ).toHaveText( 'Artigo anterior 5' );
+		expect( secondPage.filter( url => firstPage.includes( url ) ) ).toEqual( [] );
+	} );
+
+	test( 'home and empty search actions lead to published content', async ( { page } ) => {
+		await page.goto( '/' );
+		const welcome = page.locator( '.terminal-welcome' );
+		await welcome.getByRole( 'link', { name: /tutoriais/i } ).click();
+		await expect( page ).toHaveURL( /\/category\/tutoriais\/$/ );
+		await expect( page.locator( 'main h1' ) ).toHaveText( 'Tutoriais' );
+		await page.goto( '/' );
+		await welcome.getByRole( 'link', { name: /sobre/i } ).click();
+		await expect( page.locator( 'main h1' ) ).toHaveText( 'Sobre Fellyph' );
+		await page.goto( '/?s=term-without-any-matches' );
+		await page.locator( 'main' ).getByRole( 'link', { name: /sobre/i } ).click();
+		await expect( page.locator( 'main h1' ) ).toHaveText( 'Sobre Fellyph' );
+	} );
+
 	test( 'single post renders content, code accessibility, reading progress, and related posts', async ( { page } ) => {
 		const errors = trackRuntimeErrors( page );
 		const response = await page.goto( '/hello-terminal/' );
@@ -89,9 +116,27 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		const related = page.locator( '.terminal-related-posts' );
 		await expect( related ).toBeVisible();
+		await expect( related.locator( '.wp-block-post-title a' ) ).toHaveCount( 1 );
+		await expect( page.locator( '#commentform' ) ).toBeVisible();
 		await expect( related.getByRole( 'link', { name: /Guia de Performance/i } ) ).toBeVisible();
 		await expect( related.getByRole( 'link', { name: /Hello Terminal/i } ) ).toHaveCount( 0 );
 		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'a post without category peers shows the related-posts empty state', async ( { page } ) => {
+		await page.goto( '/nota-avulsa/' );
+		const related = page.locator( '.terminal-related-posts' );
+		await expect( related.locator( '.wp-block-post-title' ) ).toHaveCount( 0 );
+		await expect( related ).toContainText( 'Ainda não há outras leituras' );
+		await related.getByRole( 'link', { name: /VER_ARTIGOS_RECENTES/i } ).click();
+		await expect( page.locator( '#artigos-recentes' ) ).toBeInViewport();
+	} );
+
+	test( 'closed discussions keep existing comments without inviting replies', async ( { page } ) => {
+		await page.goto( '/nota-avulsa/' );
+		await expect( page.locator( '.wp-block-comment-content' ) ).toContainText( 'Resposta anterior' );
+		await expect( page.locator( '#commentform' ) ).toHaveCount( 0 );
+		await expect( page.locator( 'main' ) ).not.toContainText( 'adicionar comentário' );
 	} );
 
 	test( 'standard page renders with default page template', async ( { page } ) => {
@@ -153,6 +198,15 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 	test( 'author archive page renders author profile and posts', async ( { page } ) => {
 		const errors = trackRuntimeErrors( page );
 		const response = await page.goto( '/author/admin/' );
+		await expect( page.locator( 'main h1' ) ).toHaveText( /admin/i );
+		await expect( page.locator( 'main .wp-block-query-pagination-next' ) ).toHaveCount( 1 );
+		await page.evaluate( () => document.fonts.ready.then( () => true ) );
+		for ( const width of [ 320, 390 ] ) {
+			await page.setViewportSize( { width, height: 800 } );
+			expect( await page.evaluate( () => document.documentElement.scrollWidth ) ).toBeLessThanOrEqual( width );
+			const title = page.locator( 'main .wp-block-post-title' ).first();
+			expect( await title.evaluate( el => el.clientWidth ) ).toBeGreaterThan( width / 2 );
+		}
 
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );

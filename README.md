@@ -12,7 +12,9 @@ Block theme do blog de Fellyph Cintra, com estética inspirada em terminal e foc
 
 Instale e ative **Terminal Blog Dev** em **Aparência → Temas**. O tema inclui os modelos de início, busca e Sobre. Se a instalação tiver modelos personalizados no Editor do site, essas versões continuam tendo prioridade. Faça uma cópia antes de restaurar o modelo padrão ou adapte os blocos na versão salva.
 
-A abertura da página de posts tem um cursor piscante no monitor, com pausa e suporte a movimento reduzido. Confira os destinos `/tag/tutorial/` e `/sobre` dos botões no Editor do site. As categorias exibem uma ilustração própria nos modos claro e escuro.
+A abertura da página de posts tem um cursor piscante no monitor, com pausa e suporte a movimento reduzido. A lista segue a paginação e os posts fixados do WordPress. Ajuste o número de posts por página em **Configurações → Leitura**. As categorias exibem uma ilustração própria nos modos claro e escuro.
+
+O botão de tutoriais procura a tag `tutorial` e depois a categoria `tutoriais`. Se nenhuma delas tiver artigos, o botão leva à lista de artigos recentes. O botão Sobre só aparece quando há uma página pública com o slug `sobre` ou `about`, nessa ordem de preferência.
 
 O WordPress aplica `page-sobre.html` à página com slug `sobre` quando ela usa o modelo padrão. O título, a imagem destacada opcional e o conteúdo vêm da página. Para exibir o retrato ao lado da apresentação, comece com um bloco Grupo contendo uma Imagem e um Parágrafo, nessa ordem. Em telas pequenas, a foto fica acima do texto.
 
@@ -63,16 +65,19 @@ Edite os arquivos CSS sem o sufixo `.min` em `assets/css/` e execute `npm run bu
 
 Os estilos pequenos do tema, a navegação e os estilos compatíveis do Gravatar e Super Web Share são incluídos no HTML pelo WordPress. Isso evita requisições bloqueantes sem remover os estilos dos plugins. Nos artigos, a folha de estilos principal é carregada antes da primeira pintura para estabilizar o título, os metadados e os blocos de código. Nas demais páginas, ela permanece assíncrona, com alternativa para navegadores sem JavaScript. As dimensões do logo e a estrutura inicial da navegação ficam disponíveis antes dele. O limite de CSS inline mantém espaço para os estilos dos blocos, e um limite definido como zero continua sendo respeitado. Scripts de consentimento e analytics mantêm a ordem original.
 
-## Core Web Vitals
+## Testes no navegador e Core Web Vitals
 
 O GitHub Actions testa o Terminal Blog Dev em cada pull request. Para reproduzir localmente depois de `npm ci`, execute os comandos abaixo.
 
 ```bash
 npx playwright install chromium
+npm run test:e2e
 npm run test:vitals
 ```
 
-O Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.
+A suíte `test:e2e` verifica as páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
+
+Em `test:vitals`, o Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.
 
 O resumo do Actions mostra a mediana de três visitas independentes por página e perfil (desktop e celular emulado). O teste falha se faltar uma métrica ou se uma mediana ultrapassar os [limites recomendados](https://web.dev/articles/vitals) de 2.500 ms para LCP, 200 ms para INP ou 0,1 para CLS. São medições de laboratório com conteúdo de teste, sem limitação artificial de CPU ou rede. A experiência dos visitantes em produção deve ser avaliada separadamente pelo percentil 75 dos dados de campo.
 
