@@ -7,6 +7,8 @@
  * Description: Apresentação do blog com título e links em estilo terminal.
  * Viewport Width: 1400
  */
+
+$about_url = terminal_blog_dev_about_url();
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80","right":"var:preset|spacing|50","left":"var:preset|spacing|50"}}},"backgroundColor":"background-alt","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-background-alt-background-color has-background" style="padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--50)">
@@ -23,12 +25,14 @@
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
 		<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)">
 			<!-- wp:button {"className":"is-style-outline"} -->
-			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/#artigos-recentes"><?php esc_html_e( '[VER_ARTIGOS]', 'terminal-blog-dev' ); ?></a></div>
+			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( get_post_type_archive_link( 'post' ) . '#artigos-recentes' ); ?>"><?php esc_html_e( '[VER_ARTIGOS]', 'terminal-blog-dev' ); ?></a></div>
 			<!-- /wp:button -->
 
+			<?php if ( $about_url ) : ?>
 			<!-- wp:button {"textColor":"foreground-muted","className":"is-style-outline"} -->
-			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-foreground-muted-color has-text-color wp-element-button" href="/about"><?php esc_html_e( '[SOBRE]', 'terminal-blog-dev' ); ?></a></div>
+			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-foreground-muted-color has-text-color wp-element-button" href="<?php echo esc_url( $about_url ); ?>"><?php esc_html_e( '[SOBRE]', 'terminal-blog-dev' ); ?></a></div>
 			<!-- /wp:button -->
+			<?php endif; ?>
 		</div>
 		<!-- /wp:buttons -->
 	</div>

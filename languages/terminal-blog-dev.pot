@@ -128,6 +128,7 @@ msgid "// BUSCANDO_POR_ALGO?"
 msgstr ""
 
 #: includes/i18n.php:22
+#: patterns/home-actions.php:19
 msgid "[SOBRE.SH]"
 msgstr ""
 
@@ -142,7 +143,7 @@ msgid "[ABRIR_ARQUIVO]"
 msgstr ""
 
 #: includes/i18n.php:25
-#: patterns/author-profile.php:91
+#: patterns/author-profile.php:70
 #: patterns/category-archive.php:57
 msgid "[LER_ARTIGO]"
 msgstr ""
@@ -199,7 +200,6 @@ msgid "leitor@terminal:~$ ls -la /var/arquivo/"
 msgstr ""
 
 #: includes/i18n.php:36
-#: patterns/author-profile.php:65
 msgid "> ls -la ~/artigos --limit=6"
 msgstr ""
 
@@ -262,17 +262,19 @@ msgstr ""
 msgid "// PERFIL_DO_AUTOR"
 msgstr ""
 
-#: patterns/author-profile.php:100
+#: patterns/author-profile.php:53
+msgid "> ls -la ~/artigos"
+msgstr ""
+
+#: patterns/author-profile.php:77
 msgid "Este autor ainda não tem artigos publicados."
 msgstr ""
 
-#: patterns/author-profile.php:107
 #: patterns/comments-terminal.php:52
 #: patterns/search-results.php:135
 msgid "[<< ANTERIORES]"
 msgstr ""
 
-#: patterns/author-profile.php:109
 #: patterns/comments-terminal.php:54
 #: patterns/search-results.php:137
 msgid "[PRÓXIMOS >>]"
@@ -315,10 +317,12 @@ msgstr ""
 msgid "Pesquisar"
 msgstr ""
 
+#: patterns/author-profile.php:82
 #: patterns/category-archive.php:63
 msgid "[ANTERIOR]"
 msgstr ""
 
+#: patterns/author-profile.php:84
 #: patterns/category-archive.php:65
 msgid "[PRÓXIMA]"
 msgstr ""
@@ -334,6 +338,7 @@ msgstr ""
 #: patterns/category-archive.php:80
 #: patterns/error-404.php:52
 #: patterns/search-results.php:124
+#: patterns/search-actions.php:19
 msgid "[VOLTAR_AO_INÍCIO]"
 msgstr ""
 
@@ -349,10 +354,6 @@ msgstr ""
 
 #: patterns/comments-terminal.php:17
 msgid "> ler ./comentarios.log"
-msgstr ""
-
-#: patterns/comments-terminal.php:66
-msgid "> adicionar comentário"
 msgstr ""
 
 #: patterns/error-404.php
@@ -391,7 +392,8 @@ msgstr ""
 
 #: patterns/error-404.php:56
 #: patterns/search-results.php:120
-#: patterns/terminal-hero.php:26
+#: patterns/home-actions.php:14
+#: patterns/terminal-hero.php:28
 msgid "[VER_ARTIGOS]"
 msgstr ""
 
@@ -594,6 +596,33 @@ msgctxt "Pattern description"
 msgid "Informações reais do site, sem simular métricas de infraestrutura."
 msgstr ""
 
+#: patterns/home-actions.php
+msgctxt "Pattern title"
+msgid "Ações da página inicial"
+msgstr ""
+
+#: patterns/home-actions.php:14
+msgid "[ENTER_tutoriais]"
+msgstr ""
+
+#: patterns/recent-posts-link.php
+msgctxt "Pattern title"
+msgid "Link para os artigos recentes"
+msgstr ""
+
+#: patterns/recent-posts-link.php:11
+msgid "[VER_ARTIGOS_RECENTES]"
+msgstr ""
+
+#: patterns/search-actions.php
+msgctxt "Pattern title"
+msgid "Ações da busca sem resultados"
+msgstr ""
+
+#: patterns/search-actions.php:14
+msgid "[Sobre_Fellyph]"
+msgstr ""
+
 #: patterns/terminal-hero.php
 msgctxt "Pattern title"
 msgid "Apresentação do blog"
@@ -604,11 +633,11 @@ msgctxt "Pattern description"
 msgid "Apresentação do blog com título e links em estilo terminal."
 msgstr ""
 
-#: patterns/terminal-hero.php:20
+#: patterns/terminal-hero.php:22
 msgid "Tutoriais práticos sobre WordPress, inteligência artificial, PWAs e JavaScript, escritos por Fellyph Cintra."
 msgstr ""
 
-#: patterns/terminal-hero.php:30
+#: patterns/terminal-hero.php:33
 msgid "[SOBRE]"
 msgstr ""
 
