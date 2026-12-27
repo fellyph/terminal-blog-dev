@@ -75,7 +75,17 @@ npm run test:e2e
 npm run test:vitals
 ```
 
-A suíte `test:e2e` verifica as páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
+Os testes PHP também rodam sem instalar nada, em um WordPress temporário. Informe nomes de arquivos para rodar só alguns, e escolha as versões com `PHP_VERSION` e `WP_VERSION`:
+
+```bash
+npm run lint:php
+npm run test:wordpress
+WP_VERSION=6.6 PHP_VERSION=8.0 npm run test:wordpress -- search structure
+```
+
+O teste `structure` confere se modelos, padrões, partes, imagens e versões que dependem uns dos outros existem e combinam. No GitHub, os testes PHP rodam nas versões mínimas declaradas em `style.css` e nas atuais, e o tema empacotado fica disponível para download em cada execução de **Theme tests**.
+
+A suíte `test:e2e` também abre todos os padrões e modelos no editor para encontrar blocos inválidos e passa o axe em onze páginas, nos temas claro e escuro. Ela verifica as páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
 
 Em `test:vitals`, o Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.
 

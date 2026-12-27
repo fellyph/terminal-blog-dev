@@ -1,0 +1,89 @@
+name: Theme tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+
+jobs:
+  wordpress:
+    name: PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest versions declared in style.css, then current ones.
+          - { php: "8.0", wp: "6.6" }
+          - { php: "8.3", wp: "latest" }
+          - { php: "8.5", wp: "latest" }
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:wordpress
+        env:
+          PHP_VERSION: ${{ matrix.php }}
+          WP_VERSION: ${{ matrix.wp }}
+
+  agent-readiness:
+    name: Markdown and agent responses
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      WP_TEST_CORE_DIR: ${{ github.workspace }}/.cache/wordpress
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download WordPress
+        run: |
+          mkdir -p .cache
+          curl --fail --silent --show-error --location --retry 3 https://wordpress.org/latest.tar.gz | tar -xz -C .cache
+      - run: npm run test:agent-readiness
+
+  package:
+    name: Theme package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run plugin-zip
+      - name: Check the files a site needs
+        run: |
+          unzip -Z1 terminal-blog-dev.zip | sed 's#^terminal-blog-dev/##' > files.txt
+          for file in style.css theme.json functions.php screenshot.jpg $(git ls-files templates parts patterns includes languages assets); do
+            grep -qxF "$file" files.txt || { echo "::error::$file is missing from the package"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: terminal-blog-dev
+          path: terminal-blog-dev.zip
+          retention-days: 7

@@ -453,6 +453,16 @@ function terminal_blog_dev_decorative_svg_dimensions( $html, $block ) {
 			'width'  => '256',
 			'height' => '64',
 		);
+	} elseif ( in_array( 'terminal-search__art', $classes, true ) ) {
+		$specs = array(
+			'width'  => '768',
+			'height' => '96',
+		);
+	} elseif ( in_array( 'terminal-404__art', $classes, true ) ) {
+		$specs = array(
+			'width'  => '240',
+			'height' => '78',
+		);
 	}
 
 	if ( null === $specs ) {
