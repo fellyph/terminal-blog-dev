@@ -570,8 +570,8 @@
 				"elements": {
 					"button": {
 						"color": {
-							"background": "var:preset|color|primary",
-							"text": "var:preset|color|background"
+							"background": "transparent",
+							"text": "var(--wp--preset--color--primary)"
 						}
 					}
 				}
@@ -592,7 +592,8 @@
 					"fontWeight": "700"
 				}
 			}
-		}
+		},
+		"css": ".has-border-color:not(.has-text-color){color:inherit !important}"
 	},
 	"templateParts": [
 		{

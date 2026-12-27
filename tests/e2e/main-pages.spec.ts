@@ -134,7 +134,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( errors ).toEqual( [] );
 	} );
 
-	test( 'category archive page renders posts and decorative folder art', async ( { page } ) => {
+	test( 'tutorial archive renders posts and the coding illustration', async ( { page } ) => {
 		const errors = trackRuntimeErrors( page );
 		const response = await page.goto( '/category/tutoriais/' );
 
@@ -142,7 +142,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await assertCommonChrome( page );
 		await expect( page.getByRole( 'heading', { level: 1, name: /Tutoriais/i } ) ).toBeVisible();
 		await expect( page.locator( '.terminal-archive__art' ) ).toHaveAttribute( 'aria-hidden', 'true' );
-		await expect( page.locator( '.terminal-archive__art' ) ).toHaveCSS( 'background-image', /archive-desk\.svg/ );
+		await expect( page.locator( '.terminal-archive__art' ) ).toHaveCSS( 'background-image', /archive-topics\.svg/ );
 		await expect( page.locator( '.terminal-archive__art img' ) ).toHaveAttribute( 'width', '256' );
 		await expect( page.locator( '.terminal-archive__art img' ) ).toHaveAttribute( 'height', '64' );
 		await expect( page.locator( '#terminal-blog-dev-archive-inline-css, #terminal-blog-dev-archive-css' ) ).toHaveCount( 1 );

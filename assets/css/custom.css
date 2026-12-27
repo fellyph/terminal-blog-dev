@@ -1929,12 +1929,17 @@ pre.wp-block-code:focus-visible {
 }
 
 /* --- P2 #5: medida de linha confortável no texto corrido ---
-   Limita apenas o texto: código, imagens e embeds mantêm os 800px. */
+   Limita apenas o texto: código, imagens e embeds mantêm os 800px.
+   O texto fica alinhado à borda esquerda da coluna de 800px (e não
+   centralizado), para começar na mesma linha que títulos e imagens. */
 .entry-content > p,
 .entry-content > ul,
 .entry-content > ol,
-.entry-content > blockquote {
-	max-width: 68ch;
+.entry-content > blockquote,
+.entry-content > .wp-block-list {
+	max-width: min(68ch, 100%);
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 800px)) / 2)) !important;
+	margin-right: auto !important;
 }
 
 .terminal-directory-listing .file-meta-left p {
@@ -1944,10 +1949,6 @@ pre.wp-block-code:focus-visible {
 
 [data-theme="light"] .terminal-site-footer p:not(.has-primary-color) {
 	color: var(--theme-fg-muted) !important;
-}
-
-.entry-content > .wp-block-list {
-	max-width: 68ch;
 }
 
 /* --- P2 #4: entrelinha de títulos que quebram em várias linhas --- */
@@ -1998,8 +1999,10 @@ h3.wp-block-post-title {
 	overflow-wrap: anywhere;
 }
 
-.entry-content > * {
-	max-width: 100%;
+/* Nunca estoura o container, mas respeita a largura de conteúdo (800px)
+   para que títulos, imagens e texto compartilhem a mesma coluna. */
+.entry-content > :where(:not(.alignwide):not(.alignfull)) {
+	max-width: min(100%, var(--wp--style--global--content-size, 800px));
 }
 
 /* --- P2 #6: alvos de toque de no mínimo 44px em telas de toque ---
@@ -2065,6 +2068,8 @@ body:not(.wp-singular) .sws_superaction {
 }
 
 .sws_superaction .superwebshare_button {
+	justify-content: center;
+	padding: 0;
 	width: 48px !important;
 	height: 48px !important;
 	right: 0 !important;
@@ -2073,6 +2078,17 @@ body:not(.wp-singular) .sws_superaction {
 	color: var(--theme-bg) !important;
 	border: 1px solid var(--theme-primary) !important;
 	box-shadow: var(--shadow-glow-lg, 0 0 16px rgba(91, 236, 19, 0.35)) !important;
+}
+
+/* Acima de 1264px, mantenha só o ícone e o aria-label do botão. */
+.sws_superaction .superwebshare_button_svg > span {
+	display: none;
+}
+
+.sws_superaction .superwebshare_button.superwebshare_button_svg > svg {
+	width: 24px;
+	height: 24px;
+	padding: 0;
 }
 
 .sws_superaction .superwebshare_button:focus-visible {
