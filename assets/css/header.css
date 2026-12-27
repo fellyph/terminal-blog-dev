@@ -11,8 +11,15 @@
 }
 
 .terminal-header__brand {
-	flex: 1 1 18rem;
+	flex: 1 1 19.5rem;
 	min-inline-size: 0;
+}
+
+/* Menu, busca e cores descem juntos quando não cabem ao lado da marca. */
+.terminal-header__controls {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	row-gap: 0.5rem;
 }
 
 .terminal-header__identity {
@@ -137,15 +144,11 @@
 	color: var(--theme-primary);
 }
 
-/* A marca fica sozinha na primeira linha antes que o botão de cores sobre. */
-@media (max-width: 1059px) {
+@media (max-width: 600px) {
 
 	.terminal-header__brand {
 		flex-basis: 100%;
 	}
-}
-
-@media (max-width: 600px) {
 
 	.terminal-header__navigation {
 		flex: 1 1 auto;

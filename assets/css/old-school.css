@@ -360,7 +360,7 @@ main .wp-block-search__inside-wrapper:focus-within {
 	}
 
 	.terminal-header .terminal-header__navigation {
-		flex: 1;
+		flex: 1 1 auto;
 	}
 }
 

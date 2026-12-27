@@ -22,14 +22,14 @@ function terminal_blog_dev_name_code_examples( $html ) {
 	while ( $processor->next_tag( array( 'tag_name' => 'PRE', 'class_name' => 'wp-block-code' ) ) ) {
 		++$number;
 		$language = $processor->get_attribute( 'data-shcb-language-name' );
-		$processor->set_attribute(
-			'aria-label',
-			is_string( $language ) && '' !== $language
-				/* translators: 1: Position of the code example in the article. 2: Programming language. */
-				? sprintf( __( 'Exemplo de código %1$d: %2$s', 'terminal-blog-dev' ), $number, $language )
-				/* translators: %d: Position of the code example in the article. */
-				: sprintf( __( 'Exemplo de código %d', 'terminal-blog-dev' ), $number )
-		);
+		if ( is_string( $language ) && '' !== $language ) {
+			/* translators: 1: Position of the code example in the article. 2: Programming language. */
+			$name = sprintf( __( 'Exemplo de código %1$d: %2$s', 'terminal-blog-dev' ), $number, $language );
+		} else {
+			/* translators: %d: Position of the code example in the article. */
+			$name = sprintf( __( 'Exemplo de código %d', 'terminal-blog-dev' ), $number );
+		}
+		$processor->set_attribute( 'aria-label', $name );
 	}
 	return $processor->get_updated_html();
 }
