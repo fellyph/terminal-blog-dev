@@ -245,6 +245,12 @@ body {
 	display: block;
 }
 
+/* Imagens antigas trazem largura fixa e vazavam em telas estreitas. */
+:where(.entry-content) img {
+	max-width: 100%;
+	height: auto;
+}
+
 .wp-block-post-featured-image img {
 	display: block;
 	width: 100%;
@@ -855,6 +861,7 @@ textarea:focus {
 }
 
 .terminal-comments .wp-block-comment-content {
+	overflow-wrap: anywhere;
 	font-family: var(--wp--preset--font-family--primary);
 }
 
@@ -1278,6 +1285,19 @@ pre.wp-block-code code {
 	text-shadow: 0 0 4px var(--theme-glow-subtle), 0 0 10px var(--theme-glow-minimal);
 }
 
+/* A janela é a única área de rolagem. Antes o texto rolava dentro de outra
+   caixa e exigia um segundo Tab, sem sair do lugar no primeiro. */
+pre.wp-block-code > span,
+pre.wp-block-code > code,
+pre.wp-block-code > span > code {
+	overflow: visible;
+}
+
+pre.wp-block-code > :has(> code:not(.shcb-wrap-lines)) {
+	width: max-content;
+	min-width: 100%;
+}
+
 /* ----------------------------------------
    Syntax Highlighting Plugin Overrides
    Forces highlight.js theme to respect
@@ -1343,44 +1363,62 @@ pre.wp-block-code code.hljs {
 	}
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-keyword,
-[data-theme="light"] pre.wp-block-code .hljs-selector-tag,
-[data-theme="light"] pre.wp-block-code .hljs-name,
-[data-theme="light"] pre.wp-block-code .hljs-attr {
-	color: #8b2252;
+/* Cores dos exemplos de código. O tema padrão do realce foi feito para fundo
+   claro e deixava textos como #800 quase ilegíveis no tema escuro. */
+pre.wp-block-code .hljs-keyword,
+pre.wp-block-code .hljs-selector-tag,
+pre.wp-block-code .hljs-name,
+pre.wp-block-code .hljs-attr,
+pre.wp-block-code .hljs-doctag,
+pre.wp-block-code .hljs-deletion {
+	color: var(--code-keyword);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-string,
-[data-theme="light"] pre.wp-block-code .hljs-type,
-[data-theme="light"] pre.wp-block-code .hljs-built_in,
-[data-theme="light"] pre.wp-block-code .hljs-selector-id,
-[data-theme="light"] pre.wp-block-code .hljs-selector-attr,
-[data-theme="light"] pre.wp-block-code .hljs-selector-pseudo,
-[data-theme="light"] pre.wp-block-code .hljs-variable,
-[data-theme="light"] pre.wp-block-code .hljs-template-variable {
-	color: #2e7d10;
+pre.wp-block-code .hljs-string,
+pre.wp-block-code .hljs-type,
+pre.wp-block-code .hljs-built_in,
+pre.wp-block-code .hljs-selector-id,
+pre.wp-block-code .hljs-selector-attr,
+pre.wp-block-code .hljs-selector-pseudo,
+pre.wp-block-code .hljs-variable,
+pre.wp-block-code .hljs-template-variable,
+pre.wp-block-code .hljs-template-tag,
+pre.wp-block-code .hljs-addition,
+pre.wp-block-code .hljs-link {
+	color: var(--code-string);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-comment,
-[data-theme="light"] pre.wp-block-code .hljs-meta {
-	color: #506050;
+pre.wp-block-code .hljs-comment,
+pre.wp-block-code .hljs-quote,
+pre.wp-block-code .hljs-meta {
+	color: var(--code-comment);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-number,
-[data-theme="light"] pre.wp-block-code .hljs-literal,
-[data-theme="light"] pre.wp-block-code .hljs-regexp {
-	color: #6f42c1;
+pre.wp-block-code .hljs-number,
+pre.wp-block-code .hljs-literal,
+pre.wp-block-code .hljs-regexp,
+pre.wp-block-code .hljs-bullet {
+	color: var(--code-number);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-title,
-[data-theme="light"] pre.wp-block-code .hljs-section,
-[data-theme="light"] pre.wp-block-code .hljs-selector-class {
-	color: #1a6b0a;
+pre.wp-block-code .hljs-title,
+pre.wp-block-code .hljs-section,
+pre.wp-block-code .hljs-selector-class {
+	color: var(--code-title);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-symbol,
-[data-theme="light"] pre.wp-block-code .hljs-attribute {
-	color: #0550ae;
+pre.wp-block-code .hljs-symbol,
+pre.wp-block-code .hljs-attribute,
+pre.wp-block-code .hljs-code {
+	color: var(--code-symbol);
+}
+
+pre.wp-block-code .hljs-params,
+pre.wp-block-code .hljs-subst,
+pre.wp-block-code .hljs-operator,
+pre.wp-block-code .hljs-punctuation,
+pre.wp-block-code .hljs-property {
+	color: var(--code-text);
 }
 
 [data-theme="light"] .hljs.shcb-line-numbers .shcb-loc::before {
@@ -1619,6 +1657,7 @@ main figcaption a:not(.wp-element-button) {
 }
 
 .wp-block-search .wp-block-search__button {
+	white-space: nowrap;
 	background: transparent !important;
 	background-color: transparent !important;
 	color: var(--theme-primary) !important;
@@ -1882,9 +1921,18 @@ main figcaption a:not(.wp-element-button) {
    A janela de terminal usava overflow:hidden para conter o
    border-radius, o que cortava linhas longas de código. */
 pre.wp-block-code {
+
+	--code-text: var(--theme-fg);
+	--code-keyword: #ff9ebb;
+	--code-string: #ffc266;
+	--code-comment: var(--theme-fg-muted);
+	--code-number: #cdb4ff;
+	--code-title: #a6f57a;
+	--code-symbol: #7fd4ff;
+
 	position: relative;
 	border-top: 2px solid var(--theme-primary);
-	padding-top: 0.75rem;
+	padding: 0.75rem 1rem 1rem;
 	background: linear-gradient(180deg, var(--theme-code-bg-start) 0%, var(--theme-code-bg-end) 100%);
 	border-radius: var(--radius-lg);
 	overflow: hidden;
@@ -1898,6 +1946,15 @@ pre.wp-block-code {
    Light Mode - Code Blocks
    ---------------------------------------- */
 [data-theme="light"] pre.wp-block-code {
+
+	--code-text: #2d3d2d;
+	--code-keyword: #8b2252;
+	--code-string: #256b0c;
+	--code-comment: #506050;
+	--code-number: #6f42c1;
+	--code-title: #1a6b0a;
+	--code-symbol: #0550ae;
+
 	background: linear-gradient(180deg, var(--theme-code-bg-start) 0%, var(--theme-code-bg-end) 100%);
 	border-top-color: var(--theme-primary);
 }
@@ -2096,16 +2153,41 @@ body:not(.wp-singular) .sws_superaction {
 	outline-offset: 3px;
 }
 
-/* Reserva espaço no fim da página para o botão persistente. */
-@media (max-width: 781px) {
+/* O botão flutuante só aparece quando cabe na margem, ao lado da coluna de
+   800px. Em telas menores ele cobria o texto, e o botão no fim do conteúdo
+   assume o lugar, desde que o plugin ofereça o compartilhamento na página. */
+@media (max-width: 1023px) {
 
 	.sws_superaction {
-		bottom: max(0.75rem, env(safe-area-inset-bottom));
+		display: none;
 	}
+}
 
-	body:has(.sws_superaction) .terminal-site-footer {
-		padding-bottom: 5rem;
+@media (min-width: 1024px) {
+
+	.wp-block-buttons.terminal-share {
+		display: none;
 	}
+}
+
+body:not(:has(.sws_superaction)) .wp-block-buttons.terminal-share {
+	display: none;
+}
+
+/* O plugin pinta de branco e arredonda tudo que tem a classe do clique. */
+.wp-block-buttons.terminal-share .superwebshare_prompt {
+	padding: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--theme-primary);
+}
+
+.terminal-share .superwebshare_prompt::before {
+	display: none !important;
+}
+
+.terminal-share .superwebshare_prompt > button {
+	min-height: 44px;
 }
 
 /* Browser-provided WebMCP search states; unsupported selectors are ignored. */

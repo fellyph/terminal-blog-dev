@@ -2,98 +2,102 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-27T19:57:15+00:00\n"
 "Project-Id-Version: Terminal Blog Dev 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/terminal-blog-dev\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T22:03:45+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: terminal-blog-dev\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
-#: functions.php:474
+#: style.css:2
+#: functions.php:620
 msgid "Terminal Blog Dev"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:3
 msgid "https://github.com/fellyph/terminal-blog-dev"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:6
 msgid "A retro terminal-inspired WordPress block theme with CRT aesthetics, neon green accents, and monospace typography. Built from Stitch designs."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:4
 msgid "Fellyph Cintra"
 msgstr ""
 
 #. Author URI of the theme
-#: style.css
+#: style.css:5
 msgid "https://fellyph.com.br"
 msgstr ""
 
-#: functions.php:205
+#: functions.php:194
+msgid "Artigo do terminal"
+msgstr ""
+
+#: functions.php:282
 msgid "Pausar"
 msgstr ""
 
-#: functions.php:206
+#: functions.php:283
 msgid "Animar"
 msgstr ""
 
-#: functions.php:207
+#: functions.php:284
 msgid "Pausar animação do rodapé"
 msgstr ""
 
-#: functions.php:208
+#: functions.php:285
 msgid "Reproduzir animação do rodapé"
 msgstr ""
 
-#: functions.php:228
+#: functions.php:305
 #: patterns/theme-toggle.php:14
 msgid "TEMA"
 msgstr ""
 
-#: functions.php:229
+#: functions.php:306
 msgid "Escuro"
 msgstr ""
 
-#: functions.php:230
+#: functions.php:307
 msgid "Claro"
 msgstr ""
 
-#: functions.php:231
+#: functions.php:308
 msgid "Alternar tema de cores"
 msgstr ""
 
-#: functions.php:232
+#: functions.php:309
 msgid "Tema atual"
 msgstr ""
 
-#: functions.php:233
+#: functions.php:310
 msgid "Tema alterado para"
 msgstr ""
 
-#: functions.php:475
+#: functions.php:621
 msgid "Padrões em estilo terminal para o tema Terminal Blog Dev."
 msgstr ""
 
-#: functions.php:531
+#: functions.php:647
 msgid "Bloco de código, rolável na horizontal"
 msgstr ""
 
-#: functions.php:560
+#: functions.php:676
 msgid "Compartilhar este artigo"
 msgstr ""
 
-#: functions.php:665
+#: functions.php:825
 msgid "As informações de contato ainda não foram publicadas."
 msgstr ""
 
@@ -137,123 +141,161 @@ msgid "[EXPLORAR_CONTEÚDO]"
 msgstr ""
 
 #: includes/i18n.php:24
-#: patterns/post-card.php:48
-#: patterns/search-results.php:95
-msgid "[ABRIR_ARQUIVO]"
-msgstr ""
-
-#: includes/i18n.php:25
 #: patterns/author-profile.php:70
 #: patterns/category-archive.php:57
+#: patterns/post-card.php:48
+#: patterns/search-results.php:95
 msgid "[LER_ARTIGO]"
 msgstr ""
 
+#: includes/i18n.php:25
+#: patterns/author-profile.php:82
+#: patterns/category-archive.php:63
+msgid "[ANTERIOR]"
+msgstr ""
+
 #: includes/i18n.php:26
+#: patterns/author-profile.php:84
+#: patterns/category-archive.php:65
+msgid "[PRÓXIMA]"
+msgstr ""
+
+#: includes/i18n.php:27
 #: patterns/error-404.php:63
+#: patterns/header-search-link.php:10
 #: patterns/search-results.php:150
 msgid "[BUSCAR]"
 msgstr ""
 
-#: includes/i18n.php:27
+#: includes/i18n.php:28
 #: patterns/search-results.php:150
 msgid "Pesquisar novamente"
 msgstr ""
 
-#: includes/i18n.php:28
+#: includes/i18n.php:29
 #: patterns/category-archive.php:40
 #: patterns/header-search.php:17
 msgid "Pesquisar no blog"
 msgstr ""
 
-#: includes/i18n.php:29
+#: includes/i18n.php:30
 #: patterns/error-404.php:63
 #: patterns/search-results.php:150
 msgid "buscar_artigos>"
 msgstr ""
 
-#: includes/i18n.php:30
+#: includes/i18n.php:31
 #: patterns/blinking-cursor.php:19
 msgid "> PRONTO PARA DIGITAR"
 msgstr ""
 
-#: includes/i18n.php:31
+#: includes/i18n.php:32
 #: patterns/blinking-cursor.php:23
 msgid "> SISTEMA INICIADO"
 msgstr ""
 
-#: includes/i18n.php:32
+#: includes/i18n.php:33
 #: patterns/ascii-art-header.php:27
 msgid "[ BLOG_SO v2.0.26 // SISTEMA_ATIVO ]"
 msgstr ""
 
-#: includes/i18n.php:33
+#: includes/i18n.php:34
 #: patterns/terminal-window.php:40
 msgid "C:\\USUARIO\\BLOG> _"
 msgstr ""
 
-#: includes/i18n.php:34
+#: includes/i18n.php:35
 msgid "C:\\USUARIO\\SOBRE> cat leia-me.txt"
 msgstr ""
 
-#: includes/i18n.php:35
+#: includes/i18n.php:36
 msgid "leitor@terminal:~$ ls -la /var/arquivo/"
 msgstr ""
 
-#: includes/i18n.php:36
+#: includes/i18n.php:37
 msgid "> ls -la ~/artigos --limit=6"
 msgstr ""
 
-#: includes/i18n.php:37
+#: includes/i18n.php:38
 #: patterns/search-results.php:35
 msgid "\" ./artigos/*"
 msgstr ""
 
-#: includes/i18n.php:38
+#: includes/i18n.php:39
 #: patterns/search-results.php:66
 msgid "./artigos/"
 msgstr ""
 
-#: includes/i18n.php:39
+#: includes/i18n.php:40
 #: patterns/search-results.php:72
 msgid "-artigo.md"
 msgstr ""
 
-#: includes/i18n.php:40
+#: includes/i18n.php:41
 #: patterns/post-card.php:26
 msgid "DATA: 2026-01-15"
 msgstr ""
 
-#: includes/i18n.php:41
+#: includes/i18n.php:42
 #: patterns/post-card.php:32
 msgid "CATEGORIA"
 msgstr ""
 
-#: includes/i18n.php:42
+#: includes/i18n.php:43
 #: patterns/post-card.php:38
 msgid "Título-do-artigo.txt"
 msgstr ""
 
-#: includes/i18n.php:43
+#: includes/i18n.php:44
 #: patterns/post-card.php:52
 msgid "~5 MIN DE LEITURA"
 msgstr ""
 
-#: patterns/ascii-art-header.php
+#: includes/reading.php:29
+#, php-format
+msgid "Exemplo de código %1$d: %2$s"
+msgstr ""
+
+#: includes/reading.php:31
+#, php-format
+msgid "Exemplo de código %d"
+msgstr ""
+
+#: includes/reading.php:54
+msgid "Tabela"
+msgstr ""
+
+#. translators: %s: Searched words.
+#: includes/search.php:26
+#: includes/search.php:79
+msgid "Buscar no blog"
+msgstr ""
+
+#: includes/search.php:65
+msgid "Página não encontrada"
+msgstr ""
+
+#: includes/search.php:79
+#, php-format
+msgid "Busca por “%s”"
+msgstr ""
+
+#: patterns/ascii-art-header.php:3
 msgctxt "Pattern title"
 msgid "Arte ASCII de terminal"
 msgstr ""
 
-#: patterns/ascii-art-header.php
+#: patterns/ascii-art-header.php:7
 msgctxt "Pattern description"
 msgid "Arte ASCII para decorar o blog com a estética de um terminal."
 msgstr ""
 
-#: patterns/author-profile.php
+#: patterns/author-profile.php:3
 msgctxt "Pattern title"
 msgid "Perfil do autor"
 msgstr ""
 
-#: patterns/author-profile.php
+#: patterns/author-profile.php:7
 msgctxt "Pattern description"
 msgid "Perfil do autor com a estética do comando whoami."
 msgstr ""
@@ -270,32 +312,22 @@ msgstr ""
 msgid "Este autor ainda não tem artigos publicados."
 msgstr ""
 
-#: patterns/comments-terminal.php:52
-#: patterns/search-results.php:135
-msgid "[<< ANTERIORES]"
-msgstr ""
-
-#: patterns/comments-terminal.php:54
-#: patterns/search-results.php:137
-msgid "[PRÓXIMOS >>]"
-msgstr ""
-
-#: patterns/blinking-cursor.php
+#: patterns/blinking-cursor.php:3
 msgctxt "Pattern title"
 msgid "Cursor piscante"
 msgstr ""
 
-#: patterns/blinking-cursor.php
+#: patterns/blinking-cursor.php:7
 msgctxt "Pattern description"
 msgid "Cursores decorativos piscantes com a estética de um terminal."
 msgstr ""
 
-#: patterns/category-archive.php
+#: patterns/category-archive.php:3
 msgctxt "Pattern title"
 msgid "Arquivo de artigos"
 msgstr ""
 
-#: patterns/category-archive.php
+#: patterns/category-archive.php:7
 msgctxt "Pattern description"
 msgid "Arquivo amplo com títulos legíveis, datas, resumos, pesquisa e uma pasta animada em pixel art."
 msgstr ""
@@ -317,16 +349,6 @@ msgstr ""
 msgid "Pesquisar"
 msgstr ""
 
-#: patterns/author-profile.php:82
-#: patterns/category-archive.php:63
-msgid "[ANTERIOR]"
-msgstr ""
-
-#: patterns/author-profile.php:84
-#: patterns/category-archive.php:65
-msgid "[PRÓXIMA]"
-msgstr ""
-
 #: patterns/category-archive.php:72
 msgid "Nenhum artigo neste arquivo"
 msgstr ""
@@ -337,17 +359,17 @@ msgstr ""
 
 #: patterns/category-archive.php:80
 #: patterns/error-404.php:52
-#: patterns/search-results.php:124
 #: patterns/search-actions.php:19
+#: patterns/search-results.php:124
 msgid "[VOLTAR_AO_INÍCIO]"
 msgstr ""
 
-#: patterns/comments-terminal.php
+#: patterns/comments-terminal.php:3
 msgctxt "Pattern title"
 msgid "Comentários em estilo terminal"
 msgstr ""
 
-#: patterns/comments-terminal.php
+#: patterns/comments-terminal.php:7
 msgctxt "Pattern description"
 msgid "Comentários com a aparência de um registro de conversa IRC."
 msgstr ""
@@ -356,12 +378,22 @@ msgstr ""
 msgid "> ler ./comentarios.log"
 msgstr ""
 
-#: patterns/error-404.php
+#: patterns/comments-terminal.php:52
+#: patterns/search-results.php:135
+msgid "[<< ANTERIORES]"
+msgstr ""
+
+#: patterns/comments-terminal.php:54
+#: patterns/search-results.php:137
+msgid "[PRÓXIMOS >>]"
+msgstr ""
+
+#: patterns/error-404.php:3
 msgctxt "Pattern title"
 msgid "Erro 404 — Página não encontrada"
 msgstr ""
 
-#: patterns/error-404.php
+#: patterns/error-404.php:7
 msgctxt "Pattern description"
 msgid "Página de erro com a estética de um terminal e monitor CRT."
 msgstr ""
@@ -391,8 +423,8 @@ msgid "A página solicitada não foi encontrada. Verifique o endereço, volte ao
 msgstr ""
 
 #: patterns/error-404.php:56
-#: patterns/search-results.php:120
 #: patterns/home-actions.php:14
+#: patterns/search-results.php:120
 #: patterns/terminal-hero.php:28
 msgid "[VER_ARTIGOS]"
 msgstr ""
@@ -401,27 +433,27 @@ msgstr ""
 msgid "Pesquisar no site"
 msgstr ""
 
-#: patterns/footer-brand.php
+#: patterns/footer-brand.php:3
 msgctxt "Pattern title"
 msgid "Identidade do rodapé"
 msgstr ""
 
-#: patterns/footer-compact.php
+#: patterns/footer-compact.php:3
 msgctxt "Pattern title"
 msgid "Rodapé compacto"
 msgstr ""
 
-#: patterns/footer-compact.php
+#: patterns/footer-compact.php:8
 msgctxt "Pattern description"
 msgid "Título e menu em uma faixa que se reorganiza no celular, com os links sociais existentes e crédito do WordPress."
 msgstr ""
 
-#: patterns/footer-content.php
+#: patterns/footer-content.php:3
 msgctxt "Pattern title"
 msgid "Conteúdo do rodapé"
 msgstr ""
 
-#: patterns/footer-credits.php
+#: patterns/footer-credits.php:3
 msgctxt "Pattern title"
 msgid "Crédito do rodapé"
 msgstr ""
@@ -432,72 +464,72 @@ msgstr ""
 msgid "Desenvolvido com %s."
 msgstr ""
 
-#: patterns/footer-navigation.php
+#: patterns/footer-navigation.php:3
 msgctxt "Pattern title"
 msgid "Navegação do rodapé"
 msgstr ""
 
-#: patterns/footer-navigation.php
+#: patterns/footer-navigation.php:6
 msgctxt "Pattern description"
 msgid "Mantém o menu ou os links do rodapé atual. Sem menu, usa uma lista de páginas."
 msgstr ""
 
-#: patterns/footer-pixel-art.php
+#: patterns/footer-pixel-art.php:3
 msgctxt "Pattern title"
 msgid "Rodapé com pixel art"
 msgstr ""
 
-#: patterns/footer-pixel-art.php
+#: patterns/footer-pixel-art.php:8
 msgctxt "Pattern description"
 msgid "Cena de um terminal em pixel art, com versões clara e escura, identidade do site, menu e links sociais existentes."
 msgstr ""
 
-#: patterns/footer-social-links.php
+#: patterns/footer-social-links.php:3
 msgctxt "Pattern title"
 msgid "Links sociais do rodapé"
 msgstr ""
 
-#: patterns/footer-social-links.php
+#: patterns/footer-social-links.php:6
 msgctxt "Pattern description"
 msgid "Preserva os perfis configurados no rodapé atual, sem inventar destinos."
 msgstr ""
 
-#: patterns/footer-standard.php
+#: patterns/footer-standard.php:3
 msgctxt "Pattern title"
 msgid "Rodapé padrão"
 msgstr ""
 
-#: patterns/footer-standard.php
+#: patterns/footer-standard.php:8
 msgctxt "Pattern description"
 msgid "Nome e descrição do site, menu do rodapé e links sociais existentes, sem ilustração."
 msgstr ""
 
-#: patterns/header-brand.php
+#: patterns/header-brand.php:3
 msgctxt "Pattern title"
 msgid "Marca do cabeçalho"
 msgstr ""
 
-#: patterns/header-brand.php
+#: patterns/header-brand.php:6
 msgctxt "Pattern description"
 msgid "Logo, título e descrição definidos nas configurações do site."
 msgstr ""
 
-#: patterns/header-compact.php
+#: patterns/header-compact.php:3
 msgctxt "Pattern title"
 msgid "Cabeçalho compacto"
 msgstr ""
 
-#: patterns/header-compact.php
+#: patterns/header-compact.php:8
 msgctxt "Pattern description"
 msgid "Nome do site, menu e seletor de cores em uma faixa compacta. Ideal para dar mais espaço aos artigos."
 msgstr ""
 
-#: patterns/header-navigation.php
+#: patterns/header-navigation.php:3
 msgctxt "Pattern title"
 msgid "Navegação do cabeçalho"
 msgstr ""
 
-#: patterns/header-navigation.php
+#: patterns/header-navigation.php:6
 msgctxt "Pattern description"
 msgid "Reutiliza o menu do cabeçalho atual ou oferece uma lista de páginas."
 msgstr ""
@@ -506,12 +538,22 @@ msgstr ""
 msgid "Menu principal"
 msgstr ""
 
-#: patterns/header-search.php
+#: patterns/header-search-link.php:3
+msgctxt "Pattern title"
+msgid "Link de busca do cabeçalho"
+msgstr ""
+
+#: patterns/header-search-link.php:6
+msgctxt "Pattern description"
+msgid "Leva à página de busca, com o campo pronto para digitar."
+msgstr ""
+
+#: patterns/header-search.php:3
 msgctxt "Pattern title"
 msgid "Cabeçalho com busca"
 msgstr ""
 
-#: patterns/header-search.php
+#: patterns/header-search.php:8
 msgctxt "Pattern description"
 msgid "Logo e nome do site com busca visível, menu e seletor de cores. Indicado para um blog com muitos artigos."
 msgstr ""
@@ -520,22 +562,31 @@ msgstr ""
 msgid "Buscar artigos…"
 msgstr ""
 
-#: patterns/header-standard.php
+#: patterns/header-standard.php:3
 msgctxt "Pattern title"
 msgid "Cabeçalho padrão"
 msgstr ""
 
-#: patterns/header-standard.php
+#: patterns/header-standard.php:8
 msgctxt "Pattern description"
 msgid "Logo e nome do site com menu e seletor de cores. Uma opção para blogs e páginas de conteúdo."
 msgstr ""
 
-#: patterns/post-card.php
+#: patterns/home-actions.php:3
+msgctxt "Pattern title"
+msgid "Ações da página inicial"
+msgstr ""
+
+#: patterns/home-actions.php:14
+msgid "[ENTER_tutoriais]"
+msgstr ""
+
+#: patterns/post-card.php:3
 msgctxt "Pattern title"
 msgid "Cartão de artigo"
 msgstr ""
 
-#: patterns/post-card.php
+#: patterns/post-card.php:7
 msgctxt "Pattern description"
 msgid "Cartão de artigo com metadados e a estética de um terminal."
 msgstr ""
@@ -544,12 +595,44 @@ msgstr ""
 msgid "Um breve resumo do artigo apresenta o conteúdo que o leitor vai encontrar..."
 msgstr ""
 
-#: patterns/search-results.php
+#: patterns/post-share.php:3
+msgctxt "Pattern title"
+msgid "Compartilhar no fim do texto"
+msgstr ""
+
+#: patterns/post-share.php:6
+msgctxt "Pattern description"
+msgid "Botão do Super Web Share dentro da página, para telas em que o botão flutuante cobriria o texto."
+msgstr ""
+
+#: patterns/post-share.php:17
+msgid "[COMPARTILHAR]"
+msgstr ""
+
+#: patterns/recent-posts-link.php:3
+msgctxt "Pattern title"
+msgid "Link para os artigos recentes"
+msgstr ""
+
+#: patterns/recent-posts-link.php:11
+msgid "[VER_ARTIGOS_RECENTES]"
+msgstr ""
+
+#: patterns/search-actions.php:3
+msgctxt "Pattern title"
+msgid "Ações da busca sem resultados"
+msgstr ""
+
+#: patterns/search-actions.php:14
+msgid "[Sobre_Fellyph]"
+msgstr ""
+
+#: patterns/search-results.php:3
 msgctxt "Pattern title"
 msgid "Resultados da busca"
 msgstr ""
 
-#: patterns/search-results.php
+#: patterns/search-results.php:7
 msgctxt "Pattern description"
 msgid "Resultados da busca com a estética do comando grep."
 msgstr ""
@@ -586,49 +669,22 @@ msgstr ""
 msgid "// NOVA_BUSCA"
 msgstr ""
 
-#: patterns/system-status.php
+#: patterns/system-status.php:3
 msgctxt "Pattern title"
 msgid "Informações do blog"
 msgstr ""
 
-#: patterns/system-status.php
+#: patterns/system-status.php:7
 msgctxt "Pattern description"
 msgid "Informações reais do site, sem simular métricas de infraestrutura."
 msgstr ""
 
-#: patterns/home-actions.php
-msgctxt "Pattern title"
-msgid "Ações da página inicial"
-msgstr ""
-
-#: patterns/home-actions.php:14
-msgid "[ENTER_tutoriais]"
-msgstr ""
-
-#: patterns/recent-posts-link.php
-msgctxt "Pattern title"
-msgid "Link para os artigos recentes"
-msgstr ""
-
-#: patterns/recent-posts-link.php:11
-msgid "[VER_ARTIGOS_RECENTES]"
-msgstr ""
-
-#: patterns/search-actions.php
-msgctxt "Pattern title"
-msgid "Ações da busca sem resultados"
-msgstr ""
-
-#: patterns/search-actions.php:14
-msgid "[Sobre_Fellyph]"
-msgstr ""
-
-#: patterns/terminal-hero.php
+#: patterns/terminal-hero.php:3
 msgctxt "Pattern title"
 msgid "Apresentação do blog"
 msgstr ""
 
-#: patterns/terminal-hero.php
+#: patterns/terminal-hero.php:7
 msgctxt "Pattern description"
 msgid "Apresentação do blog com título e links em estilo terminal."
 msgstr ""
@@ -641,12 +697,12 @@ msgstr ""
 msgid "[SOBRE]"
 msgstr ""
 
-#: patterns/terminal-window.php
+#: patterns/terminal-window.php:3
 msgctxt "Pattern title"
 msgid "Janela de terminal"
 msgstr ""
 
-#: patterns/terminal-window.php
+#: patterns/terminal-window.php:7
 msgctxt "Pattern description"
 msgid "Um contêiner com a aparência de uma janela de terminal."
 msgstr ""
@@ -655,18 +711,23 @@ msgstr ""
 msgid "Use esta janela para destacar informações ou trechos de código."
 msgstr ""
 
-#: patterns/theme-toggle.php
+#: patterns/theme-toggle.php:3
 msgctxt "Pattern title"
 msgid "Seletor de cores"
 msgstr ""
 
-#: patterns/theme-toggle.php
+#: patterns/theme-toggle.php:7
 msgctxt "Pattern description"
 msgid "Botão para alternar entre as cores claras e escuras em estilo terminal."
 msgstr ""
 
 #: patterns/theme-toggle.php:14
 msgid "ESCURO"
+msgstr ""
+
+#: patterns/workstation.php:3
+msgctxt "Pattern title"
+msgid "Computador em pixel art"
 msgstr ""
 
 #: theme.json

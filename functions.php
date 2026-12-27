@@ -14,6 +14,9 @@ require_once get_template_directory() . '/includes/agent-readiness.php';
 require_once get_template_directory() . '/includes/i18n.php';
 require_once get_template_directory() . '/includes/archive.php';
 require_once get_template_directory() . '/includes/destinations.php';
+require_once get_template_directory() . '/includes/reading.php';
+require_once get_template_directory() . '/includes/search.php';
+require_once get_template_directory() . '/includes/social-image.php';
 require_once get_template_directory() . '/includes/template-part-patterns.php';
 require_once get_template_directory() . '/includes/footer-patterns.php';
 
@@ -93,6 +96,7 @@ function terminal_blog_dev_critical_css() {
 	.has-foreground-muted-color { color: var(--theme-fg-muted); }
 	.has-background-background-color { background-color: var(--theme-bg); }
 	/* Prevent layout shift */
+	:root .wp-site-blocks > * { margin-block-start: 0; }
 	.wp-block-navigation { min-height: 24px; }
 	.wp-block-site-title { min-height: 28px; }
 	.wp-block-site-logo { line-height: 0; }
@@ -102,6 +106,10 @@ function terminal_blog_dev_critical_css() {
 	.wp-block-navigation-item__content { display: inline-flex !important; align-items: center; min-height: 44px; }
 	/* Above-the-fold home & card stability before deferred custom.css */
 	h1.wp-block-heading, h1.wp-block-post-title, h2.wp-block-heading, h2.wp-block-post-title { text-wrap: balance; }
+	h1.wp-block-heading, h1.wp-block-post-title { font-size: var(--wp--preset--font-size--xxx-large); letter-spacing: 0.02em; line-height: 1.2; }
+	h2.wp-block-heading, h2.wp-block-post-title { font-size: var(--wp--preset--font-size--xx-large); letter-spacing: 0.03em; line-height: 1.28; }
+	h3.wp-block-heading, h3.wp-block-post-title { font-size: var(--wp--preset--font-size--x-large); letter-spacing: 0.02em; line-height: 1.35; }
+	@media (max-width: 781px) { h1.wp-block-post-title { font-size: clamp(1.75rem, 1.35rem + 2vw, 2.25rem); letter-spacing: 0.01em; line-height: 1.22; } }
 	.terminal-topic-index .wp-block-categories-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 	.terminal-topic-index .wp-block-categories-list li { margin: 0; }
 	.wp-block-post-featured-image { overflow: hidden; border-radius: 0.25rem; }

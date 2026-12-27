@@ -57,7 +57,7 @@ terminal_i18n_check( array( 'saved', 'foreign' ) === array_keys( $collection ) &
 $cursors = terminal_i18n_pattern( 'blinking-cursor' );
 terminal_i18n_check( str_contains( $cursors, '&gt; PRONTO PARA DIGITAR' ) && str_contains( $cursors, '&gt; SISTEMA INICIADO' ), 'Decorative cursor patterns must default to Portuguese.' );
 $credit = terminal_i18n_pattern( 'footer-credits' );
-terminal_i18n_check( str_contains( $credit, 'Desenvolvido com <a' ) && str_contains( $credit, '>WordPress</a>.' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
+terminal_i18n_check( str_contains( $credit, 'Desenvolvido com <a' ) && str_contains( $credit, '>WordPress.org</a>.' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
 foreach ( glob( get_template_directory() . '/patterns/*.php' ) as $file ) {
 	$content = terminal_i18n_pattern( basename( $file, '.php' ) );
 	terminal_i18n_check( ! terminal_blog_dev_template_part_missing_blocks( parse_blocks( $content ) ), 'Translated patterns must still use registered native blocks: ' . basename( $file ) );

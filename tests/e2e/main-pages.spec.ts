@@ -123,6 +123,27 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( errors ).toEqual( [] );
 	} );
 
+	test( 'code examples have distinct names and a single scrolling area', async ( { page } ) => {
+		await page.setViewportSize( { width: 320, height: 800 } );
+		await page.goto( '/hello-terminal/' );
+		const code = page.locator( '.entry-content pre.wp-block-code' );
+		const names = await code.evaluateAll( blocks => blocks.map( block => block.getAttribute( 'aria-label' ) ) );
+		expect( names[ 0 ] ).toMatch( /^Exemplo de código 1/ );
+		expect( new Set( names ).size ).toBe( names.length );
+		const nested = await code.locator( '*' ).evaluateAll( nodes => nodes.filter( node => /auto|scroll/.test( getComputedStyle( node ).overflowX ) ).length );
+		expect( nested ).toBe( 0 );
+		expect( await page.evaluate( () => document.documentElement.scrollWidth ) ).toBeLessThanOrEqual( 320 );
+	} );
+
+	test( 'article metadata lines up with the title and omits an empty update date', async ( { page } ) => {
+		await page.goto( '/nota-avulsa/' );
+		const left = ( selector: string ) => page.locator( selector ).first().evaluate( el => Math.round( el.getBoundingClientRect().left ) );
+		const title = await left( 'main h1' );
+		expect( await left( '.entry-meta-bar p' ) ).toBe( title );
+		expect( await left( '.terminal-comments' ) ).toBe( title );
+		await expect( page.locator( 'main' ) ).not.toContainText( 'ATUALIZADO:' );
+	} );
+
 	test( 'a post without category peers shows the related-posts empty state', async ( { page } ) => {
 		await page.goto( '/nota-avulsa/' );
 		const related = page.locator( '.terminal-related-posts' );
@@ -240,6 +261,29 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await assertCommonChrome( page );
 		await expect( page.getByRole( 'link', { name: 'Hello Terminal', exact: true } ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'header search link opens the search page ready to type', async ( { page } ) => {
+		await page.goto( '/hello-terminal/' );
+		await page.locator( 'header' ).getByRole( 'link', { name: '[BUSCAR]' } ).click();
+		await expect( page ).toHaveURL( /\/\?s=$/ );
+		await expect( page.locator( 'main h1' ) ).toHaveText( 'Buscar no blog' );
+		await expect( page.locator( 'main input[name="s"]' ) ).toBeFocused();
+		await page.keyboard.type( 'Terminal' );
+		await page.keyboard.press( 'Enter' );
+		await expect( page.locator( 'main h1' ) ).toContainText( 'Terminal' );
+		await expect( page.locator( 'main input[name="s"]' ) ).not.toBeFocused();
+	} );
+
+	test( 'each listed post is a single keyboard destination', async ( { page } ) => {
+		for ( const url of [ '/', '/?s=Terminal', '/category/tutoriais/' ] ) {
+			await page.goto( url );
+			const post = page.locator( 'main .wp-block-post' ).first();
+			await expect( post.locator( '.wp-block-post-title a' ) ).not.toHaveAttribute( 'tabindex' );
+			await expect( post.locator( '.wp-block-read-more' ) ).toHaveAttribute( 'tabindex', '-1' );
+			await expect( post.locator( '.wp-block-read-more' ) ).toContainText( '[LER_ARTIGO]' );
+			await expect( post.locator( 'time' ).first() ).toHaveText( /^\d{2}\/\d{2}\/\d{4}$/ );
+		}
 	} );
 
 	test( '404 page renders custom error template with HTTP 404 status', async ( { page } ) => {

@@ -19,6 +19,7 @@
 		</div>
 		<!-- /wp:group -->
 		<!-- wp:pattern {"slug":"terminal-blog-dev/header-navigation"} /-->
+		<!-- wp:pattern {"slug":"terminal-blog-dev/header-search-link"} /-->
 		<!-- wp:pattern {"slug":"terminal-blog-dev/theme-toggle"} /-->
 	</div>
 	<!-- /wp:group -->

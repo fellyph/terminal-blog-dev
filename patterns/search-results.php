@@ -66,7 +66,7 @@
 					<p class="has-primary-color has-text-color has-small-font-size has-monospace-font-family" style="letter-spacing:0.05em;text-transform:uppercase"><?php esc_html_e( './artigos/', 'terminal-blog-dev' ); ?></p>
 					<!-- /wp:paragraph -->
 
-					<!-- wp:post-date {"format":"Y-m-d","fontFamily":"monospace","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.05em"}},"textColor":"primary","fontSize":"small"} /-->
+					<!-- wp:post-date {"format":"d/m/Y","fontFamily":"monospace","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.05em"}},"textColor":"primary","fontSize":"small"} /-->
 
 					<!-- wp:paragraph {"fontFamily":"monospace","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.05em"}},"textColor":"primary","fontSize":"small"} -->
 					<p class="has-primary-color has-text-color has-small-font-size has-monospace-font-family" style="letter-spacing:0.05em;text-transform:uppercase"><?php esc_html_e( '-artigo.md', 'terminal-blog-dev' ); ?></p>
@@ -82,7 +82,7 @@
 				<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--30)">
 					<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 					<div class="wp-block-group">
-						<!-- wp:post-date {"format":"Y-m-d H:i","style":{"typography":{"textTransform":"uppercase"}},"textColor":"foreground-muted","fontSize":"small"} /-->
+						<!-- wp:post-date {"format":"d/m/Y H:i","style":{"typography":{"textTransform":"uppercase"}},"textColor":"foreground-muted","fontSize":"small"} /-->
 
 						<!-- wp:paragraph {"style":{"typography":{"textTransform":"uppercase"}},"textColor":"foreground-muted","fontSize":"small"} -->
 						<p class="has-foreground-muted-color has-text-color has-small-font-size" style="text-transform:uppercase">|</p>
@@ -92,7 +92,7 @@
 					</div>
 					<!-- /wp:group -->
 
-					<!-- wp:read-more {"content":<?php echo wp_json_encode( __( '[ABRIR_ARQUIVO]', 'terminal-blog-dev' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>,"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.05em"}},"fontSize":"small"} /-->
+					<!-- wp:read-more {"content":<?php echo wp_json_encode( __( '[LER_ARTIGO]', 'terminal-blog-dev' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>,"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.05em"}},"fontSize":"small"} /-->
 				</div>
 				<!-- /wp:group -->
 			</div>
