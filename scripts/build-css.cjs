@@ -4,7 +4,7 @@ const postcss = require( 'postcss' );
 const cssnano = require( 'cssnano' );
 
 const directory = path.resolve( __dirname, '../assets/css' );
-const names = [ 'colors', 'custom', 'header', 'footer', 'archive', 'footer-art', 'menu-pixels', 'old-school' ];
+const names = [ 'colors', 'custom', 'header', 'footer', 'archive', 'footer-art', 'menu-pixels', 'old-school', 'search' ];
 const check = process.argv.includes( '--check' );
 
 async function build() {

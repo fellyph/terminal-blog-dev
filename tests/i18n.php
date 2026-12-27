@@ -97,6 +97,7 @@ $catalog->set_header( 'Content-Type', 'text/plain; charset=UTF-8' );
 foreach ( array(
 	'> SISTEMA INICIADO' => '> SYSTEM INITIALIZED',
 	'Pesquisar novamente' => 'Search "again" & learn -->',
+	'Pesquisar no blog' => 'Search "blog" & learn -->',
 	'Desenvolvido com %s.' => 'Powered by %s.',
 	'Artigos deste arquivo' => 'Archive articles',
 	'Pesquisar artigos…' => 'Search "articles" -->',
@@ -113,7 +114,7 @@ try {
 	terminal_i18n_check( load_textdomain( 'terminal-blog-dev', $mofile, 'en_US' ), 'A standard MO translation catalog must load.' );
 	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'blinking-cursor' ), '&gt; SYSTEM INITIALIZED' ), 'Patterns must honor a loaded translation catalog.' );
 	$search = terminal_blog_dev_find_footer_block( parse_blocks( terminal_i18n_pattern( 'search-results' ) ), 'core/search' );
-	terminal_i18n_check( 'Search "again" & learn -->' === $search['attrs']['label'], 'Quotes, ampersands and comment terminators in translations must round-trip through block JSON.' );
+	terminal_i18n_check( 'Search "blog" & learn -->' === $search['attrs']['label'], 'Quotes, ampersands and comment terminators in translations must round-trip through block JSON.' );
 	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'footer-credits' ), 'Powered by <a' ), 'The translated sentence must retain its format placeholder and link.' );
 	$archive = terminal_i18n_pattern( 'category-archive' );
 	terminal_i18n_check( str_contains( $archive, '>Archive articles</p>' ), 'Archive interface copy must honor the active catalog.' );

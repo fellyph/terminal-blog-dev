@@ -70,12 +70,9 @@ $sep            = ' - Blog';
 try {
 	$GLOBALS['wp_query'] = new WP_Query( 's=' );
 	terminal_reading_check( terminal_blog_dev_is_empty_search(), 'An empty term must be recognized.' );
-	$heading = terminal_blog_dev_empty_search_heading( '<h1 class="wp-block-query-title">Resultados: “”</h1>', array( 'attrs' => array( 'type' => 'search' ) ) );
+	$heading = terminal_blog_dev_search_heading( '<h1 class="wp-block-query-title">Resultados: “”</h1>', array( 'attrs' => array( 'type' => 'search' ) ) );
 	terminal_reading_check( '<h1 class="wp-block-query-title">Buscar no blog</h1>' === $heading, 'An empty search must be named after its purpose.' );
 	terminal_reading_check( 'Buscar no blog - Blog' === terminal_blog_dev_search_seo_title( 'You searched for' . $sep ), 'The empty search title must not mention a term.' );
-	$first  = terminal_blog_dev_empty_search_focus( '<form><input type="search" name="s"></form>' );
-	$second = terminal_blog_dev_empty_search_focus( '<form><input type="search" name="s"></form>' );
-	terminal_reading_check( str_contains( $first, 'autofocus' ) && ! str_contains( $second, 'autofocus' ), 'Only the first field may receive the initial focus.' );
 	$link = terminal_blog_dev_skip_repeated_links( '<a class="wp-block-read-more" href="/a/">[LER_ARTIGO]</a>' );
 	terminal_reading_check( str_contains( $link, 'tabindex="-1"' ) && str_contains( $link, 'aria-hidden="true"' ), 'Repeated links in listings must be skipped by the keyboard.' );
 

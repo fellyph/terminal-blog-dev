@@ -260,7 +260,25 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
 		await expect( page.getByRole( 'link', { name: 'Hello Terminal', exact: true } ) ).toBeVisible();
+		const search = page.locator( '.terminal-search' );
+		await expect( search.locator( 'h1' ) ).toHaveText( /^\d+ resultados? para “Terminal”$/ );
+		await expect( search.locator( 'input[name="s"]' ) ).toHaveValue( 'Terminal' );
+		await expect( search.locator( '.wp-block-post-title mark' ).first() ).toHaveText( 'Terminal' );
+		await expect( search.locator( '.terminal-topics' ) ).toHaveCount( 0 );
+		const field = await search.locator( 'form' ).boundingBox();
+		const heading = await search.locator( 'h1' ).boundingBox();
+		expect( field!.y + field!.height ).toBeLessThan( heading!.y );
 		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'search and 404 pages fit narrow screens', async ( { page } ) => {
+		for ( const width of [ 320, 390, 768 ] ) {
+			await page.setViewportSize( { width, height: 800 } );
+			for ( const url of [ '/?s=Terminal', '/?s=', '/?s=uma-palavra-muito-comprida-que-nao-existe-em-nenhum-artigo', '/pagina-que-nao-existe-e2e/' ] ) {
+				await page.goto( url );
+				expect( await page.evaluate( () => document.documentElement.scrollWidth ), `${ url } em ${ width }px` ).toBeLessThanOrEqual( width );
+			}
+		}
 	} );
 
 	test( 'header search link opens the search page ready to type', async ( { page } ) => {
@@ -269,6 +287,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await expect( page ).toHaveURL( /\/\?s=$/ );
 		await expect( page.locator( 'main h1' ) ).toHaveText( 'Buscar no blog' );
 		await expect( page.locator( 'main input[name="s"]' ) ).toBeFocused();
+		await expect( page.locator( '.terminal-topics a' ).first() ).toHaveAttribute( 'href', /\/category\// );
 		await page.keyboard.type( 'Terminal' );
 		await page.keyboard.press( 'Enter' );
 		await expect( page.locator( 'main h1' ) ).toContainText( 'Terminal' );
@@ -292,7 +311,9 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		expect( response?.status() ).toBe( 404 );
 		await assertCommonChrome( page );
-		await expect( page.getByRole( 'heading', { level: 1, name: /ERRO 404/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: /PÁGINA_NÃO_ENCONTRADA/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'img', { name: /Erro 404/i } ) ).toBeVisible();
+		await expect( page.locator( 'main input[name="s"]' ) ).toHaveValue( 'pagina que nao existe e2e' );
 		await expect( page.getByRole( 'link', { name: /\[VOLTAR_AO_INÍCIO\]/i } ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T23:15:39+00:00\n"
+"POT-Creation-Date: 2026-12-27T23:29:48+00:00\n"
 "Project-Id-Version: Terminal Blog Dev 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/terminal-blog-dev\n"
 "X-Domain: terminal-blog-dev\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css:2
-#: functions.php:620
+#: functions.php:623
 msgid "Terminal Blog Dev"
 msgstr ""
 
@@ -44,76 +44,76 @@ msgstr ""
 msgid "Artigo do terminal"
 msgstr ""
 
-#: functions.php:282
+#: functions.php:285
 msgid "Pausar"
 msgstr ""
 
-#: functions.php:283
+#: functions.php:286
 msgid "Animar"
 msgstr ""
 
-#: functions.php:284
+#: functions.php:287
 msgid "Pausar animação do rodapé"
 msgstr ""
 
-#: functions.php:285
+#: functions.php:288
 msgid "Reproduzir animação do rodapé"
 msgstr ""
 
-#: functions.php:305
+#: functions.php:308
 #: patterns/theme-toggle.php:14
 msgid "TEMA"
 msgstr ""
 
-#: functions.php:306
+#: functions.php:309
 msgid "Escuro"
 msgstr ""
 
-#: functions.php:307
+#: functions.php:310
 msgid "Claro"
 msgstr ""
 
-#: functions.php:308
+#: functions.php:311
 msgid "Alternar tema de cores"
 msgstr ""
 
-#: functions.php:309
+#: functions.php:312
 msgid "Tema atual"
 msgstr ""
 
-#: functions.php:310
+#: functions.php:313
 msgid "Tema alterado para"
 msgstr ""
 
-#: functions.php:621
+#: functions.php:624
 msgid "Padrões em estilo terminal para o tema Terminal Blog Dev."
 msgstr ""
 
-#: functions.php:647
+#: functions.php:650
 msgid "Bloco de código, rolável na horizontal"
 msgstr ""
 
-#: functions.php:667
+#: functions.php:670
 msgid "Copiar link"
 msgstr ""
 
-#: functions.php:668
+#: functions.php:671
 msgid "Link copiado"
 msgstr ""
 
-#: functions.php:697
+#: functions.php:700
 msgid "Compartilhar este artigo"
 msgstr ""
 
-#: functions.php:702
+#: functions.php:705
 msgid "Fechar"
 msgstr ""
 
-#: functions.php:707
+#: functions.php:710
 msgid "Compartilhar"
 msgstr ""
 
-#: functions.php:856
+#: functions.php:860
 msgid "As informações de contato ainda não foram publicadas."
 msgstr ""
 
@@ -151,6 +151,7 @@ msgid "// CARREGANDO_ARQUIVO..."
 msgstr ""
 
 #: includes/i18n.php:22
+#: patterns/search-results.php:27
 msgid "// ARTIGOS_RECENTES"
 msgstr ""
 
@@ -171,43 +172,43 @@ msgstr ""
 #: patterns/author-profile.php:70
 #: patterns/category-archive.php:57
 #: patterns/post-card.php:48
-#: patterns/search-results.php:95
+#: patterns/search-results.php:45
 msgid "[LER_ARTIGO]"
 msgstr ""
 
 #: includes/i18n.php:27
 #: patterns/author-profile.php:82
 #: patterns/category-archive.php:63
+#: patterns/search-results.php:61
 msgid "[ANTERIOR]"
 msgstr ""
 
 #: includes/i18n.php:28
 #: patterns/author-profile.php:84
 #: patterns/category-archive.php:65
+#: patterns/search-results.php:63
 msgid "[PRÓXIMA]"
 msgstr ""
 
 #: includes/i18n.php:29
-#: patterns/error-404.php:63
+#: patterns/error-404.php:32
 #: patterns/header-search-link.php:10
-#: patterns/search-results.php:150
+#: patterns/search-results.php:18
 msgid "[BUSCAR]"
 msgstr ""
 
 #: includes/i18n.php:30
-#: patterns/search-results.php:150
 msgid "Pesquisar novamente"
 msgstr ""
 
 #: includes/i18n.php:31
 #: patterns/category-archive.php:40
 #: patterns/header-search.php:17
+#: patterns/search-results.php:18
 msgid "Pesquisar no blog"
 msgstr ""
 
 #: includes/i18n.php:32
-#: patterns/error-404.php:63
-#: patterns/search-results.php:150
 msgid "buscar_artigos>"
 msgstr ""
 
@@ -244,17 +245,14 @@ msgid "> ls -la ~/artigos --limit=6"
 msgstr ""
 
 #: includes/i18n.php:40
-#: patterns/search-results.php:35
 msgid "\" ./artigos/*"
 msgstr ""
 
 #: includes/i18n.php:41
-#: patterns/search-results.php:66
 msgid "./artigos/"
 msgstr ""
 
 #: includes/i18n.php:42
-#: patterns/search-results.php:72
 msgid "-artigo.md"
 msgstr ""
 
@@ -279,68 +277,58 @@ msgid "~5 MIN DE LEITURA"
 msgstr ""
 
 #: includes/i18n.php:47
+#: patterns/error-404.php:42
 #: patterns/home-actions.php:14
 msgid "[VER_TUTORIAIS]"
 msgstr ""
 
 #: includes/i18n.php:48
-#: patterns/error-404.php:56
 #: patterns/home-actions.php:14
-#: patterns/search-results.php:120
 #: patterns/terminal-hero.php:28
 msgid "[VER_ARTIGOS]"
 msgstr ""
 
 #: includes/i18n.php:49
 #: patterns/category-archive.php:80
-#: patterns/error-404.php:52
+#: patterns/error-404.php:37
 #: patterns/search-actions.php:19
-#: patterns/search-results.php:124
 msgid "[VOLTAR_AO_INÍCIO]"
 msgstr ""
 
 #: includes/i18n.php:50
-#: patterns/search-results.php:17
 msgid "// PESQUISA_NO_BLOG"
 msgstr ""
 
 #: includes/i18n.php:51
-#: patterns/search-results.php:147
 msgid "// NOVA_BUSCA"
 msgstr ""
 
 #: includes/i18n.php:52
-#: patterns/search-results.php:21
 msgid "RESULTADOS_DA_BUSCA"
 msgstr ""
 
 #: includes/i18n.php:53
-#: patterns/search-results.php:47
 msgid "BUSCA_CONCLUÍDA"
 msgstr ""
 
 #: includes/i18n.php:54
-#: patterns/search-results.php:110
 msgid "BUSCA_SEM_RESULTADOS"
 msgstr ""
 
 #: includes/i18n.php:55
-#: patterns/search-results.php:106
 msgid "NENHUM_RESULTADO_ENCONTRADO"
 msgstr ""
 
 #: includes/i18n.php:56
-#: patterns/error-404.php:63
+#: patterns/error-404.php:32
 msgid "Pesquisar no site"
 msgstr ""
 
 #: includes/i18n.php:57
-#: patterns/error-404.php:17
 msgid "PÁGINA_NÃO_ENCONTRADA"
 msgstr ""
 
 #: includes/i18n.php:58
-#: patterns/error-404.php:21
 msgid "ERRO 404"
 msgstr ""
 
@@ -349,7 +337,6 @@ msgid "> TENTANDO_ACESSAR_A_PÁGINA..."
 msgstr ""
 
 #: includes/i18n.php:60
-#: patterns/error-404.php:35
 msgid "> ERRO: PÁGINA_NÃO_ENCONTRADA"
 msgstr ""
 
@@ -381,17 +368,31 @@ msgstr ""
 msgid "Tabela"
 msgstr ""
 
-#: includes/search.php:26
-#: includes/search.php:78
+#: includes/search.php:31
+#: includes/search.php:163
 msgid "Buscar no blog"
 msgstr ""
 
-#: includes/search.php:65
+#. translators: 1: Number of articles found. 2: Searched words.
+#: includes/search.php:38
+#, php-format
+msgid "%1$s resultado para “%2$s”"
+msgid_plural "%1$s resultados para “%2$s”"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Searched words.
+#: includes/search.php:41
+#, php-format
+msgid "Nada encontrado para “%s”"
+msgstr ""
+
+#: includes/search.php:150
 msgid "Página não encontrada"
 msgstr ""
 
 #. translators: %s: Searched words.
-#: includes/search.php:81
+#: includes/search.php:166
 #, php-format
 msgid "Busca por “%s”"
 msgstr ""
@@ -488,12 +489,10 @@ msgid "> ler ./comentarios.log"
 msgstr ""
 
 #: patterns/comments-terminal.php:52
-#: patterns/search-results.php:135
 msgid "[<< ANTERIORES]"
 msgstr ""
 
 #: patterns/comments-terminal.php:54
-#: patterns/search-results.php:137
 msgid "[PRÓXIMOS >>]"
 msgstr ""
 
@@ -504,19 +503,24 @@ msgstr ""
 
 #: patterns/error-404.php:7
 msgctxt "Pattern description"
-msgid "Página de erro com a estética de um terminal e monitor CRT."
+msgid "O número 404 em pixel art, com o computador do blog travado no lugar do zero, e a busca pronta para usar."
 msgstr ""
 
-#: patterns/error-404.php:31
-msgid "> VERIFIQUE_O_ENDEREÇO"
+#: patterns/error-404.php:17
+msgid "Erro 404: o zero é um computador em pixel art, travado."
 msgstr ""
 
-#: patterns/error-404.php:40
-msgid "> ESCOLHA_UMA_OPÇÃO_ABAIXO"
+#: patterns/error-404.php:23
+msgid "PÁGINA_NÃO_<wbr>ENCONTRADA"
 msgstr ""
 
-#: patterns/error-404.php:46
-msgid "A página solicitada não foi encontrada. Verifique o endereço, volte ao início ou pesquise outro assunto."
+#: patterns/error-404.php:27
+msgid "O conteúdo pode ter sido removido ou mudado de endereço. Procure pelo assunto ou volte ao início."
+msgstr ""
+
+#: patterns/error-404.php:32
+#: patterns/search-results.php:18
+msgid "Digite um assunto"
 msgstr ""
 
 #: patterns/footer-brand.php:3
@@ -716,16 +720,34 @@ msgstr ""
 
 #: patterns/search-results.php:7
 msgctxt "Pattern description"
-msgid "Resultados da busca com a estética do comando grep."
+msgid "Campo de busca em destaque no topo, total de resultados e lista de artigos com o termo marcado."
 msgstr ""
 
-#: patterns/search-results.php:29
-msgid "> grep -ri \""
+#: patterns/search-results.php:52
+msgid "Confira a grafia ou tente uma palavra mais curta. Você também pode começar por um assunto."
 msgstr ""
 
-#: patterns/search-results.php:114
-msgid "Nenhum artigo corresponde à sua busca. Tente outras palavras ou explore os artigos do blog."
+#: patterns/search-topics.php:3
+msgctxt "Pattern title"
+msgid "Assuntos do blog"
 msgstr ""
+
+#: patterns/search-topics.php:6
+msgctxt "Pattern description"
+msgid "Categorias com mais artigos, para quem ainda não sabe o que digitar."
+msgstr ""
+
+#: patterns/search-topics.php:22
+msgid "Explore por assunto"
+msgstr ""
+
+#. translators: %s: Number of articles about the topic.
+#: patterns/search-topics.php:32
+#, php-format
+msgid "%s artigo"
+msgid_plural "%s artigos"
+msgstr[0] ""
+msgstr[1] ""
 
 #: patterns/system-status.php:3
 msgctxt "Pattern title"

@@ -142,7 +142,7 @@ function terminal_blog_dev_setup() {
 	add_theme_support( 'editor-styles' );
 
 	// Enqueue editor styles
-	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css' ) );
+	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css', 'assets/css/search.css' ) );
 
 	// Add support for responsive embedded content
 	add_theme_support( 'responsive-embeds' );
@@ -245,13 +245,16 @@ function terminal_blog_dev_scripts() {
 	terminal_blog_dev_enqueue_css( 'header', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'footer', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'custom', array( 'terminal-blog-dev-colors' ), false );
-	if ( is_archive() ) {
+	if ( is_archive() || is_search() || is_404() ) {
 		terminal_blog_dev_enqueue_css( 'archive', array( 'terminal-blog-dev-colors', 'terminal-blog-dev-custom' ) );
 	}
 	terminal_blog_dev_enqueue_css( 'footer-art', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'menu-pixels', array( 'terminal-blog-dev-custom' ) );
 
 	terminal_blog_dev_enqueue_css( 'old-school', array( 'terminal-blog-dev-header', 'terminal-blog-dev-footer' ) );
+	if ( is_search() || is_404() ) {
+		terminal_blog_dev_enqueue_css( 'search', array( 'terminal-blog-dev-archive', 'terminal-blog-dev-old-school' ) );
+	}
 
 	if ( is_home() ) {
 		wp_enqueue_script(
@@ -793,6 +796,7 @@ function terminal_blog_dev_inline_css_budget( $limit ) {
 		'terminal-blog-dev-header',
 		'terminal-blog-dev-footer',
 		'terminal-blog-dev-archive',
+		'terminal-blog-dev-search',
 		'terminal-blog-dev-footer-art',
 		'terminal-blog-dev-menu-pixels',
 		'terminal-blog-dev-old-school',

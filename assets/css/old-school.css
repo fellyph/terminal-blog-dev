@@ -335,19 +335,6 @@ main .wp-block-search__inside-wrapper:focus-within {
 	outline-offset: 3px;
 }
 
-.terminal-home.terminal-results {
-	padding-top: var(--wp--preset--spacing--60);
-}
-
-.terminal-results > :is(.wp-block-query-title, .wp-block-query, .wp-block-search) {
-	max-width: var(--wp--style--global--content-size);
-	overflow-wrap: anywhere;
-}
-
-.terminal-results > .wp-block-query {
-	margin-block-start: var(--wp--preset--spacing--60);
-}
-
 /* Compact screens */
 @media (max-width: 960px) {
 
