@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T20:05:28+00:00\n"
+"POT-Creation-Date: 2026-12-27T23:15:39+00:00\n"
 "Project-Id-Version: Terminal Blog Dev 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/terminal-blog-dev\n"
 "X-Domain: terminal-blog-dev\n"
@@ -93,11 +93,27 @@ msgstr ""
 msgid "Bloco de código, rolável na horizontal"
 msgstr ""
 
-#: functions.php:676
+#: functions.php:667
+msgid "Copiar link"
+msgstr ""
+
+#: functions.php:668
+msgid "Link copiado"
+msgstr ""
+
+#: functions.php:697
 msgid "Compartilhar este artigo"
 msgstr ""
 
-#: functions.php:825
+#: functions.php:702
+msgid "Fechar"
+msgstr ""
+
+#: functions.php:707
+msgid "Compartilhar"
+msgstr ""
+
+#: functions.php:856
 msgid "As informações de contato ainda não foram publicadas."
 msgstr ""
 
@@ -120,27 +136,38 @@ msgid "Menu do rodapé"
 msgstr ""
 
 #: includes/i18n.php:19
-msgid "// CARREGANDO_ARQUIVO..."
-msgstr ""
-
-#: includes/i18n.php:20
-msgid "// ARTIGOS_RECENTES"
+msgid ""
+"[HORÁRIO] TRATAMENTO_DE_ERRO: INICIADO\n"
+"[HORÁRIO] CÓDIGO_HTTP: 404\n"
+"[HORÁRIO] MÉTODO_DA_REQUISIÇÃO: GET\n"
+"[HORÁRIO] NAVEGADOR: DETECTADO\n"
+"[HORÁRIO] ORIGEM: DESCONHECIDA\n"
+"[HORÁRIO] RECUPERAÇÃO: CAMINHOS_SUGERIDOS\n"
+"[HORÁRIO] FIM_DO_REGISTRO"
 msgstr ""
 
 #: includes/i18n.php:21
-msgid "// BUSCANDO_POR_ALGO?"
+msgid "// CARREGANDO_ARQUIVO..."
 msgstr ""
 
 #: includes/i18n.php:22
+msgid "// ARTIGOS_RECENTES"
+msgstr ""
+
+#: includes/i18n.php:23
+msgid "// BUSCANDO_POR_ALGO?"
+msgstr ""
+
+#: includes/i18n.php:24
 #: patterns/home-actions.php:19
 msgid "[SOBRE.SH]"
 msgstr ""
 
-#: includes/i18n.php:23
+#: includes/i18n.php:25
 msgid "[EXPLORAR_CONTEÚDO]"
 msgstr ""
 
-#: includes/i18n.php:24
+#: includes/i18n.php:26
 #: patterns/author-profile.php:70
 #: patterns/category-archive.php:57
 #: patterns/post-card.php:48
@@ -148,107 +175,194 @@ msgstr ""
 msgid "[LER_ARTIGO]"
 msgstr ""
 
-#: includes/i18n.php:25
+#: includes/i18n.php:27
 #: patterns/author-profile.php:82
 #: patterns/category-archive.php:63
 msgid "[ANTERIOR]"
 msgstr ""
 
-#: includes/i18n.php:26
+#: includes/i18n.php:28
 #: patterns/author-profile.php:84
 #: patterns/category-archive.php:65
 msgid "[PRÓXIMA]"
 msgstr ""
 
-#: includes/i18n.php:27
+#: includes/i18n.php:29
 #: patterns/error-404.php:63
 #: patterns/header-search-link.php:10
 #: patterns/search-results.php:150
 msgid "[BUSCAR]"
 msgstr ""
 
-#: includes/i18n.php:28
+#: includes/i18n.php:30
 #: patterns/search-results.php:150
 msgid "Pesquisar novamente"
 msgstr ""
 
-#: includes/i18n.php:29
+#: includes/i18n.php:31
 #: patterns/category-archive.php:40
 #: patterns/header-search.php:17
 msgid "Pesquisar no blog"
 msgstr ""
 
-#: includes/i18n.php:30
+#: includes/i18n.php:32
 #: patterns/error-404.php:63
 #: patterns/search-results.php:150
 msgid "buscar_artigos>"
 msgstr ""
 
-#: includes/i18n.php:31
+#: includes/i18n.php:33
 #: patterns/blinking-cursor.php:19
 msgid "> PRONTO PARA DIGITAR"
 msgstr ""
 
-#: includes/i18n.php:32
+#: includes/i18n.php:34
 #: patterns/blinking-cursor.php:23
 msgid "> SISTEMA INICIADO"
 msgstr ""
 
-#: includes/i18n.php:33
+#: includes/i18n.php:35
 #: patterns/ascii-art-header.php:27
 msgid "[ BLOG_SO v2.0.26 // SISTEMA_ATIVO ]"
 msgstr ""
 
-#: includes/i18n.php:34
+#: includes/i18n.php:36
 #: patterns/terminal-window.php:40
 msgid "C:\\USUARIO\\BLOG> _"
 msgstr ""
 
-#: includes/i18n.php:35
+#: includes/i18n.php:37
 msgid "C:\\USUARIO\\SOBRE> cat leia-me.txt"
 msgstr ""
 
-#: includes/i18n.php:36
+#: includes/i18n.php:38
 msgid "leitor@terminal:~$ ls -la /var/arquivo/"
 msgstr ""
 
-#: includes/i18n.php:37
+#: includes/i18n.php:39
 msgid "> ls -la ~/artigos --limit=6"
 msgstr ""
 
-#: includes/i18n.php:38
+#: includes/i18n.php:40
 #: patterns/search-results.php:35
 msgid "\" ./artigos/*"
 msgstr ""
 
-#: includes/i18n.php:39
+#: includes/i18n.php:41
 #: patterns/search-results.php:66
 msgid "./artigos/"
 msgstr ""
 
-#: includes/i18n.php:40
+#: includes/i18n.php:42
 #: patterns/search-results.php:72
 msgid "-artigo.md"
 msgstr ""
 
-#: includes/i18n.php:41
+#: includes/i18n.php:43
 #: patterns/post-card.php:26
 msgid "DATA: 2026-01-15"
 msgstr ""
 
-#: includes/i18n.php:42
+#: includes/i18n.php:44
 #: patterns/post-card.php:32
 msgid "CATEGORIA"
 msgstr ""
 
-#: includes/i18n.php:43
+#: includes/i18n.php:45
 #: patterns/post-card.php:38
 msgid "Título-do-artigo.txt"
 msgstr ""
 
-#: includes/i18n.php:44
+#: includes/i18n.php:46
 #: patterns/post-card.php:52
 msgid "~5 MIN DE LEITURA"
+msgstr ""
+
+#: includes/i18n.php:47
+#: patterns/home-actions.php:14
+msgid "[VER_TUTORIAIS]"
+msgstr ""
+
+#: includes/i18n.php:48
+#: patterns/error-404.php:56
+#: patterns/home-actions.php:14
+#: patterns/search-results.php:120
+#: patterns/terminal-hero.php:28
+msgid "[VER_ARTIGOS]"
+msgstr ""
+
+#: includes/i18n.php:49
+#: patterns/category-archive.php:80
+#: patterns/error-404.php:52
+#: patterns/search-actions.php:19
+#: patterns/search-results.php:124
+msgid "[VOLTAR_AO_INÍCIO]"
+msgstr ""
+
+#: includes/i18n.php:50
+#: patterns/search-results.php:17
+msgid "// PESQUISA_NO_BLOG"
+msgstr ""
+
+#: includes/i18n.php:51
+#: patterns/search-results.php:147
+msgid "// NOVA_BUSCA"
+msgstr ""
+
+#: includes/i18n.php:52
+#: patterns/search-results.php:21
+msgid "RESULTADOS_DA_BUSCA"
+msgstr ""
+
+#: includes/i18n.php:53
+#: patterns/search-results.php:47
+msgid "BUSCA_CONCLUÍDA"
+msgstr ""
+
+#: includes/i18n.php:54
+#: patterns/search-results.php:110
+msgid "BUSCA_SEM_RESULTADOS"
+msgstr ""
+
+#: includes/i18n.php:55
+#: patterns/search-results.php:106
+msgid "NENHUM_RESULTADO_ENCONTRADO"
+msgstr ""
+
+#: includes/i18n.php:56
+#: patterns/error-404.php:63
+msgid "Pesquisar no site"
+msgstr ""
+
+#: includes/i18n.php:57
+#: patterns/error-404.php:17
+msgid "PÁGINA_NÃO_ENCONTRADA"
+msgstr ""
+
+#: includes/i18n.php:58
+#: patterns/error-404.php:21
+msgid "ERRO 404"
+msgstr ""
+
+#: includes/i18n.php:59
+msgid "> TENTANDO_ACESSAR_A_PÁGINA..."
+msgstr ""
+
+#: includes/i18n.php:60
+#: patterns/error-404.php:35
+msgid "> ERRO: PÁGINA_NÃO_ENCONTRADA"
+msgstr ""
+
+#: includes/i18n.php:61
+msgid "> VERIFICAÇÃO_DE_ACESSO: FALHOU"
+msgstr ""
+
+#: includes/i18n.php:62
+msgid "> OPÇÕES_DE_RECUPERAÇÃO: DISPONÍVEIS"
+msgstr ""
+
+#: includes/i18n.php:63
+msgid "// REGISTRO_DO_SISTEMA"
 msgstr ""
 
 #. translators: 1: Position of the code example in the article. 2: Programming language.
@@ -359,13 +473,6 @@ msgstr ""
 msgid "Use a pesquisa para encontrar outro assunto ou volte à página inicial."
 msgstr ""
 
-#: patterns/category-archive.php:80
-#: patterns/error-404.php:52
-#: patterns/search-actions.php:19
-#: patterns/search-results.php:124
-msgid "[VOLTAR_AO_INÍCIO]"
-msgstr ""
-
 #: patterns/comments-terminal.php:3
 msgctxt "Pattern title"
 msgid "Comentários em estilo terminal"
@@ -400,20 +507,8 @@ msgctxt "Pattern description"
 msgid "Página de erro com a estética de um terminal e monitor CRT."
 msgstr ""
 
-#: patterns/error-404.php:17
-msgid "PÁGINA_NÃO_ENCONTRADA"
-msgstr ""
-
-#: patterns/error-404.php:21
-msgid "ERRO 404"
-msgstr ""
-
 #: patterns/error-404.php:31
 msgid "> VERIFIQUE_O_ENDEREÇO"
-msgstr ""
-
-#: patterns/error-404.php:35
-msgid "> ERRO: PÁGINA_NÃO_ENCONTRADA"
 msgstr ""
 
 #: patterns/error-404.php:40
@@ -422,17 +517,6 @@ msgstr ""
 
 #: patterns/error-404.php:46
 msgid "A página solicitada não foi encontrada. Verifique o endereço, volte ao início ou pesquise outro assunto."
-msgstr ""
-
-#: patterns/error-404.php:56
-#: patterns/home-actions.php:14
-#: patterns/search-results.php:120
-#: patterns/terminal-hero.php:28
-msgid "[VER_ARTIGOS]"
-msgstr ""
-
-#: patterns/error-404.php:63
-msgid "Pesquisar no site"
 msgstr ""
 
 #: patterns/footer-brand.php:3
@@ -579,10 +663,6 @@ msgctxt "Pattern title"
 msgid "Ações da página inicial"
 msgstr ""
 
-#: patterns/home-actions.php:14
-msgid "[ENTER_tutoriais]"
-msgstr ""
-
 #: patterns/post-card.php:3
 msgctxt "Pattern title"
 msgid "Cartão de artigo"
@@ -639,36 +719,12 @@ msgctxt "Pattern description"
 msgid "Resultados da busca com a estética do comando grep."
 msgstr ""
 
-#: patterns/search-results.php:17
-msgid "// PESQUISA_NO_BLOG"
-msgstr ""
-
-#: patterns/search-results.php:21
-msgid "RESULTADOS_DA_BUSCA"
-msgstr ""
-
 #: patterns/search-results.php:29
 msgid "> grep -ri \""
 msgstr ""
 
-#: patterns/search-results.php:47
-msgid "BUSCA_CONCLUÍDA"
-msgstr ""
-
-#: patterns/search-results.php:106
-msgid "NENHUM_RESULTADO_ENCONTRADO"
-msgstr ""
-
-#: patterns/search-results.php:110
-msgid "BUSCA_SEM_RESULTADOS"
-msgstr ""
-
 #: patterns/search-results.php:114
 msgid "Nenhum artigo corresponde à sua busca. Tente outras palavras ou explore os artigos do blog."
-msgstr ""
-
-#: patterns/search-results.php:147
-msgid "// NOVA_BUSCA"
 msgstr ""
 
 #: patterns/system-status.php:3

@@ -2191,6 +2191,21 @@ body:not(:has(.sws_superaction)) .wp-block-buttons.terminal-share {
 	min-height: 44px;
 }
 
+/* Modelo de busca salvo de uma versão antiga: o título e a linha do comando
+   passavam da largura do celular. O modelo atual não usa esses blocos. */
+@media (max-width: 600px) {
+
+	.search h1.wp-block-heading {
+		font-size: clamp(1.0625rem, 5.6vw, 2rem);
+		overflow-wrap: anywhere;
+	}
+
+	.search .wp-block-group.is-nowrap:has(> .wp-block-query-title),
+	.search .wp-block-group.is-nowrap:has(> .has-monospace-font-family) {
+		flex-wrap: wrap;
+	}
+}
+
 /* Browser-provided WebMCP search states; unsupported selectors are ignored. */
 /* stylelint-disable selector-pseudo-class-no-unknown -- WebMCP states. */
 form[toolname="search_blog"]:tool-form-active {

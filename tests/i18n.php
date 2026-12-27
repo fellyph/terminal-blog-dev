@@ -38,6 +38,19 @@ terminal_i18n_check( 'Pesquisar novamente' === $blocks[2]['attrs']['label'] && '
 terminal_i18n_check( 14093 === $blocks[3]['attrs']['ref'], 'Saved navigation references must survive localization.' );
 terminal_i18n_check( $translated->content === terminal_blog_dev_localize_template( $translated )->content, 'Repeated localization must be idempotent.' );
 terminal_i18n_check( str_contains( terminal_blog_dev_localize_template_content( '<!-- wp:heading --><h2 class="wp-block-heading">// Posts_RECENTES</h2><!-- /wp:heading -->' ), '// ARTIGOS_RECENTES' ), 'The mixed-case heading in older saved home templates must be recognized.' );
+
+// Saved copies of the first search and 404 patterns, with real block markup.
+$old_search = '<!-- wp:paragraph --><p>STATUS: SEARCH_COMPLETE</p><!-- /wp:paragraph --><!-- wp:query-pagination --><!-- wp:query-pagination-previous {"label":"[\\u003c\\u003c PREV]"} /--><!-- wp:query-pagination-next {"label":"[NEXT \\u003e\\u003e]"} /--><!-- /wp:query-pagination --><!-- wp:search {"label":"Search Files","buttonText":"[EXEC]"} /-->';
+$old_search = parse_blocks( terminal_blog_dev_localize_template_content( $old_search ) );
+terminal_i18n_check( '[ANTERIOR]' === $old_search[1]['innerBlocks'][0]['attrs']['label'] && '[PRÓXIMA]' === $old_search[1]['innerBlocks'][1]['attrs']['label'], 'Saved search pagination must be Portuguese.' );
+terminal_i18n_check( str_contains( $old_search[0]['innerHTML'], '>BUSCA_CONCLUÍDA<' ) && 'Pesquisar no site' === $old_search[2]['attrs']['label'] && '[BUSCAR]' === $old_search[2]['attrs']['buttonText'], 'Saved search status and field must be Portuguese.' );
+$old_404 = terminal_blog_dev_localize_template_content( "<!-- wp:paragraph --><p>&gt; PERMISSION_CHECK: FAILED</p><!-- /wp:paragraph --><!-- wp:preformatted --><pre class=\"wp-block-preformatted\">[TIMESTAMP] ERROR_HANDLER INITIALIZED\n[TIMESTAMP] HTTP_CODE: 404\n[TIMESTAMP] REQUEST_METHOD: GET\n[TIMESTAMP] USER_AGENT: DETECTED\n[TIMESTAMP] REFERRER: UNKNOWN\n[TIMESTAMP] RECOVERY: SUGGESTED_PATHS_LOADED\n[TIMESTAMP] END_OF_LOG</pre><!-- /wp:preformatted -->" );
+terminal_i18n_check( str_contains( $old_404, '&gt; VERIFICAÇÃO_DE_ACESSO: FALHOU' ) && str_contains( $old_404, 'FIM_DO_REGISTRO</pre>' ) && ! str_contains( $old_404, 'TIMESTAMP' ), 'The saved 404 page, including its log, must be Portuguese.' );
+$own_log = '<!-- wp:preformatted --><pre class="wp-block-preformatted">[TIMESTAMP] My own log</pre><!-- /wp:preformatted -->';
+terminal_i18n_check( $own_log === terminal_blog_dev_localize_template_content( $own_log ), 'Preformatted text written by the site owner must remain intact.' );
+$share = apply_filters( 'gettext_super-web-share', 'Copy Link', 'Copy Link', 'super-web-share' );
+terminal_i18n_check( 'Copiar link' === $share && 'Copia' === apply_filters( 'gettext_super-web-share', 'Copia', 'Copy Link', 'super-web-share' ), 'Share texts must be Portuguese unless the plugin has its own translation.' );
+
 $foreign = clone $fixture;
 $foreign->theme = 'another-theme';
 terminal_i18n_check( $foreign === terminal_blog_dev_localize_template( $foreign ), 'Other themes must not be affected.' );

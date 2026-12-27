@@ -652,9 +652,30 @@ function terminal_blog_dev_scrollable_code( $block_content, $block ) {
 add_filter( 'render_block', 'terminal_blog_dev_scrollable_code', 10, 2 );
 
 /**
- * Impeccable audit P2 #10: the floating share button ships a hardcoded English
- * accessible name. The interface language is PT-BR, so the label is swapped
- * while the footer markup is buffered.
+ * Super Web Share has no Portuguese translation. Its own catalog wins as soon as
+ * one exists.
+ *
+ * @param string $translation Current translation.
+ * @param string $text        Original text.
+ * @return string Portuguese text for the copy link action.
+ */
+function terminal_blog_dev_localize_share_strings( $translation, $text ) {
+	if ( $translation !== $text ) {
+		return $translation;
+	}
+	$strings = array(
+		'Copy Link'   => __( 'Copiar link', 'terminal-blog-dev' ),
+		'Link Copied' => __( 'Link copiado', 'terminal-blog-dev' ),
+	);
+	return $strings[ $text ] ?? $translation;
+}
+add_filter( 'gettext_super-web-share', 'terminal_blog_dev_localize_share_strings', 10, 2 );
+
+/**
+ * Impeccable audit P2 #10: the floating share button and its dialog ship
+ * hardcoded English texts. The interface language is PT-BR, so the defaults are
+ * swapped while the footer markup is buffered. Texts typed in the plugin's
+ * settings stay as they are.
  */
 function terminal_blog_dev_localize_share_start() {
 	ob_start();
@@ -676,6 +697,16 @@ function terminal_blog_dev_localize_share_end() {
 		'aria-label="' . esc_attr__( 'Compartilhar este artigo', 'terminal-blog-dev' ) . '"',
 		$markup
 	);
+	$markup = str_replace(
+		'class="sws-modal-close"',
+		'class="sws-modal-close" aria-label="' . esc_attr__( 'Fechar', 'terminal-blog-dev' ) . '"',
+		$markup
+	);
+	$markup = preg_replace(
+		'#(<div class="modal-title">\s*|<span>\s*)Share(?=\s*</(?:div|span)>)#',
+		'${1}' . esc_html__( 'Compartilhar', 'terminal-blog-dev' ),
+		$markup
+	) ?? $markup;
 
 	echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
