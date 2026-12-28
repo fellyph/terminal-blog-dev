@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="day" width="112" height="72" viewBox="0 0 112 72" shape-rendering="crispEdges">
+<title>WordPress Playground</title>
+<desc>O símbolo do WordPress Playground sobre a mesa de Fellyph, ao lado de peças de montar.</desc>
+<style>
+  svg {
+    --edge:#172815; --shade:#254026; --mid:#3b5b2d; --rim:#6e9151;
+    --face:#a8b981; --shine:#e4efd1; --trace:#254026; --accent:#b8f77a;
+    --ink:#080e06; --mark:#b8f77a;
+  }
+  svg:target {
+    --edge:#183522; --shade:#556c48; --mid:#7e965f; --rim:#a5b685;
+    --face:#dedec1; --shine:#f6f8ed; --trace:#b4c5aa; --accent:#3b5b2d;
+    --ink:#0d180e; --mark:#254026;
+  }
+</style>
+<defs>
+  <g id="spark">
+    <path d="M0 -3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1Z" fill="var(--rim)"/>
+    <path d="M0 -1h1v3H0zM-1 0h3v1h-3z" fill="var(--accent)"/>
+  </g>
+  <g id="desk">
+    <use href="#spark" x="14" y="24"/>
+    <use href="#spark" x="83" y="9"/>
+    <use href="#spark" x="102" y="23"/>
+    <path fill="var(--rim)" d="M24 8h2v2h-2zM4 35h2v2H4zM94 15h1v1h-1zM37 5h1v1h-1zM18 37h1v1h-1z"/>
+    <path fill="var(--trace)" d="M7 62V44h4v-3h6v3h3V34h4v-4h1v4h5v9h5v19zM79 62V37h4v-6h2v6h6v6h7v8h8v11z"/>
+    <path fill="var(--edge)" d="M2 62h108v3h-5v1H6v-1H2zM22 67h68v1H22z"/>
+    <path fill="var(--rim)" d="M2 62h108v1H2z"/>
+  </g>
+  <g id="books">
+    <path fill="var(--mid)" d="M3 57h27v5H3zM6 52h21v5H6zM2 48h23v4H2z"/>
+    <path fill="var(--face)" d="M5 58h24v2H5zM9 53h17v2H9zM4 49h20v2H4z"/>
+    <path fill="var(--rim)" d="M2 48h23v1H2zM3 57h27v1H3z"/>
+    <path fill="#682f3c" d="M5 43h8v1h3v-1h8v5h-8v-3h-3v3H5z"/>
+    <path fill="#d75065" d="M4 42h9v1h3v-1h9v2h-1v3h-8v-3h-3v3H5v-3H4z"/>
+    <path fill="#080e06" d="M7 44h4v2H7zM18 44h4v2h-4z"/>
+    <path fill="#e4efd1" d="M7 44h2v1H7zM18 44h2v1h-2z"/>
+  </g>
+  <g id="mug">
+    <path fill="var(--mid)" d="M88 49h14v2h4v2h2v5h-2v1h-5v2h-2v1h-9v-2h-2z"/>
+    <path fill="var(--ink)" d="M102 53h4v4h-4zM90 49h10v2H90z"/>
+    <path fill="var(--face)" d="M88 51h11v8H88zM90 59h8v1h-8z"/>
+    <path fill="var(--shine)" d="M89 52h2v5h-2z"/>
+    <path fill="var(--rim)" d="M93 46h-2v-4h2v-4h2v4h-2zM96 45v-3h2v3z"/>
+  </g>
+</defs>
+
+<use href="#desk"/>
+<path fill="var(--mark)" d="M48 5h8v1H48zM45 6h15v1H45zM44 7h18v1H44zM42 8h22v1H42zM42 9h8v1H42zM55 9h11v1H55zM41 10h6v1H41zM58 10h9v1H58zM40 11h6v1H40zM61 11h8v1H61zM40 12h5v1H40zM63 12h7v1H63zM39 13h5v2H39zM64 13h7v1H64zM66 14h6v1H66zM39 15h4v5H39zM67 15h6v1H67zM68 16h6v1H68zM69 17h6v1H69zM70 18h6v1H70zM71 19h5v1H71zM39 20h8v1H39zM72 20h5v1H72zM39 21h12v1H39zM73 21h5v2H73zM39 22h14v1H39zM39 23h16v1H39zM74 23h5v1H74zM40 24h16v1H40zM75 24h4v1H75zM35 25h2v3H35zM40 25h5v2H40zM49 25h8v1H49zM75 25h5v1H75zM51 26h8v1H51zM76 26h4v1H76zM41 27h4v1H41zM53 27h7v1H53zM76 27h5v2H76zM34 28h4v2H34zM41 28h5v1H41zM54 28h7v1H54zM42 29h5v2H42zM56 29h5v1H56zM77 29h4v2H77zM34 30h5v2H34zM57 30h5v1H57zM43 31h5v1H43zM58 31h5v1H58zM77 31h5v1H77zM35 32h4v3H35zM43 32h6v1H43zM58 32h6v1H58zM78 32h4v5H78zM44 33h5v1H44zM59 33h5v1H59zM45 34h5v1H45zM60 34h5v2H60zM35 35h5v1H35zM45 35h6v1H45zM36 36h4v1H36zM46 36h6v1H46zM61 36h5v2H61zM36 37h5v1H36zM47 37h6v1H47zM77 37h5v2H77zM31 38h2v1H31zM37 38h4v1H37zM48 38h7v1H48zM62 38h4v2H62zM30 39h3v1H30zM37 39h5v1H37zM49 39h7v1H49zM77 39h4v1H77zM30 40h4v4H30zM38 40h5v1H38zM50 40h8v1H50zM62 40h5v2H62zM76 40h5v1H76zM38 41h6v1H38zM51 41h8v1H51zM75 41h6v1H75zM39 42h6v1H39zM53 42h14v1H53zM74 42h6v1H74zM40 43h6v1H40zM54 43h13v1H54zM72 43h7v1H72zM30 44h5v1H30zM41 44h6v1H41zM56 44h23v1H56zM31 45h4v1H31zM42 45h6v1H42zM58 45h19v1H58zM31 46h5v2H31zM43 46h7v1H43zM60 46h16v1H60zM44 47h8v1H44zM63 47h11v1H63zM32 48h5v1H32zM45 48h12v1H45zM33 49h5v1H33zM47 49h12v1H47zM33 50h6v1H33zM49 50h13v1H49zM34 51h7v1H34zM51 51h11v1H51zM35 52h8v1H35zM55 52h4v1H55zM36 53h11v1H36zM38 54h11v1H38zM39 55h10v1H39zM42 56h6v1H42z"/>
+<g>
+  <path fill="var(--rim)" d="M65 53h2v2h-2zM71 53h2v2h-2zM64 55h10v7h-10z"/>
+  <path fill="var(--face)" d="M65 53h2v1h-2zM71 53h2v1h-2zM64 55h9v1h-9zM64 56h1v5h-1z"/>
+  <path fill="var(--mid)" d="M64 61h10v1h-10zM73 55h1v6h-1z"/>
+  <path fill="var(--mid)" d="M76 53h2v2h-2zM83 53h2v2h-2zM75 55h11v7h-11z"/>
+  <path fill="var(--rim)" d="M76 53h2v1h-2zM83 53h2v1h-2zM75 55h10v1h-10zM75 56h1v5h-1z"/>
+  <path fill="var(--shade)" d="M75 61h11v1h-11zM85 55h1v6h-1z"/>
+  <path fill="#d75065" d="M79 46h2v2h-2zM83 46h2v2h-2zM78 48h8v7h-8z"/>
+  <path fill="#682f3c" d="M78 54h8v1h-8zM85 48h1v6h-1z"/>
+  <path fill="#e4efd1" d="M79 49h2v1h-2z"/>
+</g>
+<use href="#books"/><use href="#mug"/>
+</svg>
