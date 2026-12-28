@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Artigo",
+	"slug": "article",
+	"blockTypes": [ "core/post-content" ],
+	"styles": {
+		"typography": {
+			"fontSize": "var:preset|font-size|article-body",
+			"lineHeight": "1.75"
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var:preset|color|foreground"
+				},
+				"typography": {
+					"textTransform": "none"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|article-heading",
+					"lineHeight": "1.25"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|article-subheading",
+					"lineHeight": "1.3"
+				}
+			},
+			"link": {
+				"typography": {
+					"textDecoration": "underline"
+				}
+			},
+			"caption": {
+				"color": {
+					"text": "var:preset|color|foreground-muted"
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|small",
+					"fontStyle": "normal"
+				}
+			}
+		},
+		"blocks": {
+			"core/image": {
+				"border": {
+					"radius": "12px"
+				}
+			},
+			"core/quote": {
+				"border": {
+					"color": "var:preset|color|border"
+				},
+				"typography": {
+					"fontStyle": "normal"
+				}
+			}
+		}
+	}
+}

@@ -1,16 +1,18 @@
 <?php
 /**
- * Title: Comentários em estilo terminal
+ * Title: Comentários
  * Slug: terminal-blog-dev/comments-terminal
  * Categories: terminal-blog-dev
- * Keywords: comentários, conversa, respostas, terminal
+ * Keywords: comentários, conversa, respostas
  * Description: Comentários com foto, data e respostas, e o formulário no fim.
  * Viewport Width: 800
  */
 ?>
 <!-- wp:comments {"className":"terminal-comments"} -->
 <div class="wp-block-comments terminal-comments">
-	<!-- wp:comments-title {"showPostTitle":false,"level":2,"className":"terminal-recent"} /-->
+	<!-- wp:heading {"textColor":"foreground","fontSize":"article-heading"} -->
+	<h2 class="wp-block-heading has-foreground-color has-text-color has-article-heading-font-size"><?php esc_html_e( 'Comentários', 'terminal-blog-dev' ); ?></h2>
+	<!-- /wp:heading -->
 
 	<!-- wp:comment-template -->
 		<!-- wp:group {"className":"terminal-comment","layout":{"type":"default"}} -->
@@ -23,7 +25,7 @@
 				<div class="wp-block-group">
 					<!-- wp:comment-author-name {"style":{"typography":{"fontWeight":"700"}},"textColor":"foreground","fontSize":"medium"} /-->
 
-					<!-- wp:comment-date {"format":"d/m/Y H:i","style":{"spacing":{"margin":{"top":"0"}}},"fontFamily":"monospace","textColor":"foreground-muted","fontSize":"small"} /-->
+					<!-- wp:comment-date {"format":"j M Y, H:i","style":{"spacing":{"margin":{"top":"0"}}},"textColor":"foreground-muted","fontSize":"small"} /-->
 				</div>
 				<!-- /wp:group -->
 			</div>
@@ -43,11 +45,11 @@
 	<!-- /wp:comment-template -->
 
 	<!-- wp:comments-pagination {"layout":{"type":"flex","justifyContent":"space-between"},"fontSize":"small"} -->
-		<!-- wp:comments-pagination-previous {"label":<?php echo wp_json_encode( __( '[ANTERIOR]', 'terminal-blog-dev' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>} /-->
+		<!-- wp:comments-pagination-previous {"label":<?php echo wp_json_encode( __( 'Comentários anteriores', 'terminal-blog-dev' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>} /-->
 		<!-- wp:comments-pagination-numbers /-->
-		<!-- wp:comments-pagination-next {"label":<?php echo wp_json_encode( __( '[PRÓXIMA]', 'terminal-blog-dev' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>} /-->
+		<!-- wp:comments-pagination-next {"label":<?php echo wp_json_encode( __( 'Próximos comentários', 'terminal-blog-dev' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>} /-->
 	<!-- /wp:comments-pagination -->
+
+	<!-- wp:post-comments-form /-->
 </div>
 <!-- /wp:comments -->
-
-<!-- wp:post-comments-form /-->

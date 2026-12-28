@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 /**
  * The main screens share one design. These checks read what the browser
  * computed, so a rule written for a single screen cannot drift unnoticed.
+ * Articles are the exception: they have a calmer design, in article.spec.ts.
  */
 const lists = {
 	home: '/',
@@ -12,7 +13,6 @@ const lists = {
 	busca: '/?s=Terminal',
 };
 const titled = {
-	artigo: '/hello-terminal/',
 	página: '/sample-page/',
 	sobre: '/sobre/',
 	contato: '/contact/',
@@ -64,7 +64,7 @@ for ( const colorScheme of [ 'light', 'dark' ] as const ) {
 		} );
 
 		test( 'nenhuma lista ganha fundo de cartão', async ( { page } ) => {
-			for ( const url of [ ...Object.values( lists ), titled.artigo ] ) {
+			for ( const url of Object.values( lists ) ) {
 				await page.goto( url );
 				const surface = await styles( page, 'main .wp-block-post', [ 'background-color', 'box-shadow' ] );
 				expect( surface, url ).toEqual( { 'background-color': 'rgba(0, 0, 0, 0)', 'box-shadow': 'none' } );
@@ -106,10 +106,10 @@ for ( const width of [ 390, 1024, 1440 ] ) {
 		const left = ( selector: string ) => page.locator( selector ).first().evaluate( el => Math.round( el.getBoundingClientRect().left ) );
 		for ( const [ name, url ] of Object.entries( lists ) ) {
 			await page.goto( url );
-			const header = await left( '.terminal-header .wp-block-site-title' );
+			const header = await left( '.terminal-header__home' );
 			expect( await left( 'main h1' ), name ).toBe( header );
 			expect( await left( 'main .wp-block-post' ), name ).toBe( header );
-			expect( await left( '.terminal-footer .wp-block-site-title' ), name ).toBe( header );
+			expect( await left( '.terminal-footer__brand' ), name ).toBe( header );
 		}
 	} );
 }

@@ -22,7 +22,6 @@
 		typeof terminalBlogThemeI18n === 'object'
 			? terminalBlogThemeI18n
 			: {
-					label: 'TEMA',
 					dark: 'Escuro',
 					light: 'Claro',
 					toggle: 'Alternar tema de cores',
@@ -94,12 +93,6 @@
 					getThemeLabel( theme ) +
 					'.'
 			);
-			toggle.textContent =
-				'[' +
-				( STRINGS.label || 'TEMA' ) +
-				': ' +
-				getThemeLabel( theme ).toUpperCase() +
-				']';
 		} );
 	}
 
@@ -134,7 +127,7 @@
 		const announcement = document.createElement( 'div' );
 		announcement.setAttribute( 'role', 'status' );
 		announcement.setAttribute( 'aria-live', 'polite' );
-		announcement.className = 'sr-only';
+		announcement.className = 'screen-reader-text';
 		announcement.textContent =
 			STRINGS.changed + ' ' + getThemeLabel( next ) + '.';
 		document.body.appendChild( announcement );

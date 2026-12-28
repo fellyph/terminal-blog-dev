@@ -4,8 +4,8 @@
  * Slug: terminal-blog-dev/header-standard
  * Categories: header, terminal-blog-dev
  * Block Types: core/template-part/header
- * Keywords: cabeçalho, blog, logo, menu
- * Description: Logo e nome do site com menu e seletor de cores. Uma opção para blogs e páginas de conteúdo.
+ * Keywords: cabeçalho, blog, terminal, menu
+ * Description: Logo, linha de terminal com o nome do blog, menu, busca e seletor de cores.
  * Viewport Width: 1280
  */
 ?>

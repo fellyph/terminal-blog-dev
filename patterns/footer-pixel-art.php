@@ -5,7 +5,7 @@
  * Categories: footer, terminal-blog-dev
  * Block Types: core/template-part/footer
  * Keywords: rodapé, pixel art, terminal, ilustração
- * Description: Cena de um terminal em pixel art, com versões clara e escura, identidade do site, menu e links sociais existentes.
+ * Description: Cena noturna de um terminal em pixel art, agradecimento, perfis e menu existentes.
  * Viewport Width: 1280
  */
 ?>

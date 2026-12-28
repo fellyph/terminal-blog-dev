@@ -5,7 +5,7 @@
  * Categories: header, terminal-blog-dev
  * Block Types: core/template-part/header
  * Keywords: cabeçalho, busca, pesquisa, artigos
- * Description: Logo e nome do site com busca visível, menu e seletor de cores. Indicado para um blog com muitos artigos.
+ * Description: Logo, linha de terminal com o nome do blog, busca visível, menu e seletor de cores. Indicado para um blog com muitos artigos.
  * Viewport Width: 1280
  */
 ?>

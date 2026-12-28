@@ -5,6 +5,8 @@
 	margin-block-start: var(--wp--preset--spacing--70);
 	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
 	border-block-start: 1px solid var(--theme-border);
+	background-color: var(--theme-bg);
+	color: var(--theme-fg-muted);
 }
 
 .terminal-footer__row {
@@ -21,8 +23,10 @@
 }
 
 .terminal-footer__brand {
-	flex: 1 1 18rem;
+	flex: 0 1 auto;
 	min-inline-size: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
 }
 
 .terminal-footer .wp-block-site-title {
@@ -32,11 +36,6 @@
 	line-height: 1.3;
 	overflow-wrap: anywhere;
 	text-wrap: balance;
-}
-
-.terminal-footer__credits a {
-	text-decoration: underline;
-	text-underline-offset: 0.18em;
 }
 
 .terminal-footer .wp-block-site-title a {
@@ -51,13 +50,38 @@
 }
 
 .terminal-footer__links {
-	flex: 0 1 32rem;
+	flex: 0 1 auto;
 	min-inline-size: 0;
-	gap: var(--wp--preset--spacing--30);
+	gap: 0;
+}
+
+/* Outdents the links' own padding, so their text meets the brand's edge. */
+.terminal-footer .terminal-footer__row > .terminal-footer__links {
+	margin-inline: -0.5rem;
+}
+
+.terminal-footer a:focus-visible {
+	outline: 2px solid var(--theme-primary);
+	outline-offset: 4px;
+}
+
+.terminal-footer :is(.terminal-footer__credits, .terminal-footer__navigation) a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 44px;
+	padding-inline: 0.5rem;
+	color: var(--theme-fg-muted);
+	text-decoration: none;
 }
 
 .terminal-footer__navigation {
 	min-inline-size: 0;
+	font-weight: 400;
+}
+
+/* Text comes before this link: the space between them is enough. */
+.terminal-footer .terminal-footer__credits a {
+	padding-inline-start: 0;
 }
 
 .terminal-footer .wp-block-navigation__container,
@@ -73,35 +97,57 @@
 	overflow-wrap: anywhere;
 }
 
-.terminal-footer a:hover {
+.terminal-footer a:hover,
+.terminal-footer :is(.terminal-footer__credits, .terminal-footer__navigation) a:hover {
 	color: var(--theme-primary);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
 }
 
-.terminal-footer a:focus-visible {
-	outline: 2px solid var(--theme-primary);
-	outline-offset: 4px;
-}
-
+/* Profiles as words: the block keeps its labels for screen readers, and here
+   they replace the logos for everyone. */
 .terminal-footer .wp-block-social-links {
 	flex-wrap: wrap;
-	gap: var(--wp--preset--spacing--20);
+	gap: 0;
 	margin: 0;
+	padding: 0;
+	font-family: var(--wp--preset--font-family--code);
+	font-size: var(--wp--preset--font-size--label);
 }
 
-.terminal-footer .wp-block-social-link-anchor {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-inline-size: 44px;
-	min-block-size: 44px;
-}
-
-.terminal-footer .is-style-logos-only .wp-social-link {
+.terminal-footer .wp-block-social-links .wp-social-link {
+	inline-size: auto;
+	block-size: auto;
+	margin: 0;
+	background: none;
 	color: var(--theme-fg-muted) !important;
 }
 
-.terminal-footer .wp-social-link a:hover {
-	color: var(--theme-primary);
+.terminal-footer .wp-block-social-links .wp-block-social-link-anchor {
+	inline-size: auto;
+	min-inline-size: 44px;
+	block-size: auto;
+	min-block-size: 44px;
+	padding: 0 0.5rem;
+}
+
+.terminal-footer .wp-social-link:hover {
+	transform: none;
+}
+
+.terminal-footer .wp-social-link svg {
+	display: none;
+}
+
+.terminal-footer .wp-block-social-link-label {
+	position: static;
+	inline-size: auto;
+	block-size: auto;
+	margin: 0;
+	overflow: visible;
+	clip-path: none;
+	line-height: 1.5;
+	white-space: nowrap;
 }
 
 .terminal-footer__bottom {
@@ -115,6 +161,11 @@
 	line-height: 1.6;
 }
 
+.terminal-footer .terminal-footer__links > .terminal-footer__credits {
+	margin: 0;
+	padding-inline-start: 0.5rem;
+}
+
 .terminal-footer--pixel-art {
 	padding-block-start: 0;
 }
@@ -125,13 +176,16 @@
 
 @media (max-width: 600px) {
 
-	.terminal-footer__brand,
-	.terminal-footer__links {
-		flex-basis: 100%;
-	}
-
 	.terminal-footer--compact .wp-block-site-title,
 	.terminal-footer--compact .terminal-footer__navigation {
 		flex-basis: 100%;
+	}
+}
+
+/* The share plugin floats a button over this corner on pages and lists. */
+@media (min-width: 782px) and (max-width: 1400px) {
+
+	body:has(.sws_superaction) .terminal-footer__row {
+		padding-inline-end: 3.5rem;
 	}
 }

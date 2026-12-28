@@ -18,33 +18,35 @@
 	--theme-error: var(--wp--preset--color--error, #f44);
 	--theme-warning: var(--wp--preset--color--warning, #fa0);
 	--theme-success: var(--wp--preset--color--success, #5bec13);
-	--surface-dark-bg: #080e06;
-	--surface-dark-fg: #f6f8f6;
-	--surface-dark-muted: #a8b4a8;
 	--surface-dark-primary: #5bec13;
-	--surface-dark-border: #2e3928;
 	--theme-code-bg-start: var(--theme-bg-alt);
 	--theme-code-bg-end: var(--theme-bg);
 	--theme-glow-subtle: rgba(91, 236, 19, 0.2);
-	--theme-glow-minimal: rgba(91, 236, 19, 0.1);
 }
 
+/* Calm palette: articles, the header and the footer. The other screens keep
+   their own colors around the shared header and footer. */
+:root:has(> .single-post),
+.editor-styles-wrapper:has(.terminal-article),
 .terminal-site-header,
 .terminal-site-footer {
-	--theme-bg: var(--surface-dark-bg);
-	--theme-bg-alt: #0a0f09;
-	--theme-fg: var(--surface-dark-fg);
-	--theme-fg-muted: var(--surface-dark-muted);
-	--theme-primary: var(--surface-dark-primary);
-	--theme-primary-dark: #4bc410;
-	--theme-border: var(--surface-dark-border);
+	--theme-bg: #0f1311;
+	--theme-bg-alt: #161b18;
+	--theme-fg: #e7ece8;
+	--theme-fg-muted: #a3ada6;
+	--theme-primary: #8fe264;
+	--theme-primary-dark: #8fe264;
+	--theme-border: #29312c;
 	--theme-error: #f44;
 	--theme-warning: #fa0;
-	--theme-success: var(--surface-dark-primary);
+	--theme-success: #8fe264;
+	--theme-glow-subtle: rgba(143, 226, 100, 0.2);
 }
 
 :root[data-theme="light"],
 .editor-styles-wrapper[data-theme="light"],
+:root:has(> .single-post),
+.editor-styles-wrapper:has(.terminal-article),
 .terminal-site-header,
 .terminal-site-footer {
 	--wp--preset--color--background: var(--theme-bg);
@@ -60,15 +62,14 @@
 	--wp--preset--color--success: var(--theme-success);
 }
 
+/* The dark values of these four come from theme.json. */
 :root[data-theme="light"],
 .editor-styles-wrapper[data-theme="light"] {
 	color-scheme: light;
-}
-
-:root[data-theme="light"],
-.editor-styles-wrapper[data-theme="light"],
-[data-theme="light"] .terminal-site-header,
-[data-theme="light"] .terminal-site-footer {
+	--wp--preset--color--surface: #fff;
+	--wp--preset--color--soft: #efeee8;
+	--wp--preset--color--accent-soft: #eaf3e3;
+	--wp--preset--color--code-bg: #121714;
 	--theme-bg: #edf2ed;
 	--theme-bg-alt: #dde4dd;
 	--theme-fg: #080e06;
@@ -82,7 +83,28 @@
 	--theme-code-bg-start: #e8f0e8;
 	--theme-code-bg-end: #edf2ed;
 	--theme-glow-subtle: rgba(13, 80, 5, 0.18);
-	--theme-glow-minimal: rgba(13, 80, 5, 0.1);
+}
+
+:root[data-theme="light"]:has(> .single-post),
+.editor-styles-wrapper[data-theme="light"]:has(.terminal-article),
+[data-theme="light"] .terminal-site-header {
+	--theme-bg: #fbfaf7;
+	--theme-bg-alt: #fff;
+	--theme-fg: #1b1f1c;
+	--theme-fg-muted: #585f5a;
+	--theme-primary: #2a7509;
+	--theme-primary-dark: #2a7509;
+	--theme-border: #e2e0d8;
+	--theme-error: #b42318;
+	--theme-warning: #775000;
+	--theme-success: #2a7509;
+	--theme-glow-subtle: rgba(42, 117, 9, 0.18);
+}
+
+/* The footer is the same terminal at any time of the day. */
+.terminal-site-footer {
+	color-scheme: dark;
+	--theme-bg: var(--wp--preset--color--code-bg);
 }
 
 /* Opt in to cross-document view transitions in render-blocking CSS. */

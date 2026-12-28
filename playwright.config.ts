@@ -32,7 +32,9 @@ export default defineConfig( {
 	],
 	webServer: {
 		command: `npx wp-playground-cli server --port=${ port } --mount="${ themeDir }:/wordpress/wp-content/themes/terminal-blog-dev" --blueprint="${ blueprintPath }"`,
-		url: baseURL,
+		// The last step of the blueprint creates this tag: before it, the server
+		// already answers, but with part of the content missing.
+		url: `${ baseURL }/tag/wordpress-playground/`,
 		timeout: 120_000,
 		reuseExistingServer: ! process.env.CI,
 		stdout: 'pipe',

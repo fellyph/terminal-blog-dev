@@ -1,5 +1,5 @@
 /**
- * A 768 × 144 pixel scene, shared by the frontend and the Site Editor.
+ * A 768 × 144 pixel night scene, shared by the frontend and the Site Editor.
  * The centre crop keeps the workstation visible on narrow screens.
  */
 .terminal-footer-art {
@@ -19,14 +19,6 @@
 
 .terminal-footer-art.is-animated {
 	--terminal-footer-image: url(../images/footer-terminal.svg#animated);
-}
-
-[data-theme="light"] .terminal-footer-art {
-	--terminal-footer-image: url(../images/footer-terminal-light.svg);
-}
-
-[data-theme="light"] .terminal-footer-art.is-animated {
-	--terminal-footer-image: url(../images/footer-terminal-light.svg#animated);
 }
 
 /* A native Image block avoids the empty Group's layout picker. */

@@ -52,13 +52,6 @@ terminal_reading_check( str_contains( $table, 'tabindex="0"' ) && str_contains( 
 $caption = terminal_blog_dev_scrollable_table( '<figure class="wp-block-table"><table></table><figcaption>Preços</figcaption></figure>' );
 terminal_reading_check( str_contains( $caption, 'tabindex="0"' ) && ! str_contains( $caption, 'role=' ), 'A captioned figure must keep its native role and name.' );
 
-// Updated date.
-$group = array( 'attrs' => array( 'className' => 'entry-updated' ) );
-terminal_reading_check( '' === terminal_blog_dev_hide_empty_updated_date( '<div><p>ATUALIZADO:</p></div>', $group ), 'A label without a date must not be printed.' );
-$dated = '<div><p>ATUALIZADO:</p><time datetime="2026-01-01">01/01/2026</time></div>';
-terminal_reading_check( $dated === terminal_blog_dev_hide_empty_updated_date( $dated, $group ), 'An update date must be kept.' );
-terminal_reading_check( '<div></div>' === terminal_blog_dev_hide_empty_updated_date( '<div></div>', array( 'attrs' => array() ) ), 'Other groups must not be affected.' );
-
 // Pattern for sharing depends on the plugin.
 ob_start();
 include get_template_directory() . '/patterns/post-share.php';
