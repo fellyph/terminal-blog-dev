@@ -134,8 +134,13 @@
 	visibility: hidden;
 }
 
-/* The Tutoriais menu opens a tag archive. Match the category artwork size. */
-:is(.category, .tag-tutorial) .terminal-archive .terminal-archive__art {
+/* Tutoriais and Playground are tag archives. Match the category artwork. */
+:is(
+.category,
+.tag-tutorial,
+.tag-playground,
+.tag-wordpress-playground
+) .terminal-archive .terminal-archive__art {
 	--archive-sprite: url(../images/archive-desk.svg);
 	inline-size: clamp(7rem, 22vw, 16rem);
 	block-size: auto;
@@ -156,8 +161,33 @@
 	--topic-art: url(../images/archive-topics.svg#day);
 }
 
+/* A file of its own: browsers keep archive-topics.svg for a year, and a fourth
+   scene there would move the other three for returning readers. */
+:is(
+.tag-playground,
+.tag-wordpress-playground,
+.category-playground,
+.category-wordpress-playground
+) .terminal-archive {
+	--topic-art: url(../images/archive-playground.svg);
+	--topic-size: 100%;
+}
+
+[data-theme="light"] :is(
+.tag-playground,
+.tag-wordpress-playground,
+.category-playground,
+.category-wordpress-playground
+) .terminal-archive {
+	--topic-art: url(../images/archive-playground.svg#day);
+}
+
 :is(
 .tag-tutorial,
+.tag-playground,
+.tag-wordpress-playground,
+.category-playground,
+.category-wordpress-playground,
 .category-tutorial,
 .category-tutoriais,
 .category-wordpress,
@@ -165,7 +195,7 @@
 .category-inteligencia-artificial
 ) .terminal-archive .terminal-archive__art {
 	background-image: var(--topic-art, url(../images/archive-topics.svg));
-	background-size: 300% 100%;
+	background-size: var(--topic-size, 300%) 100%;
 	background-position: var(--topic-position, 0%) 0;
 	animation: none;
 }

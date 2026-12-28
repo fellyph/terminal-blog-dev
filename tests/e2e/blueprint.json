@@ -19,7 +19,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; $post = get_page_by_path( 'artigo-anterior-5', OBJECT, 'post' ); foreach ( array( 'wordpress-2' => 'WordPress', 'inteligencia-artificial' => 'Inteligência Artificial' ) as $slug => $name ) { $term = wp_insert_term( $name, 'category', array( 'slug' => $slug ) ); wp_set_post_categories( $post->ID, array( $term['term_id'] ), true ); }"
+			"code": "<?php require '/wordpress/wp-load.php'; $post = get_page_by_path( 'artigo-anterior-5', OBJECT, 'post' ); foreach ( array( 'wordpress-2' => 'WordPress', 'inteligencia-artificial' => 'Inteligência Artificial' ) as $slug => $name ) { $term = wp_insert_term( $name, 'category', array( 'slug' => $slug ) ); wp_set_post_categories( $post->ID, array( $term['term_id'] ), true ); } foreach ( array( 'playground' => 'Playground', 'wordpress-playground' => 'WordPress Playground' ) as $slug => $name ) { $term = wp_insert_term( $name, 'post_tag', array( 'slug' => $slug ) ); wp_set_post_terms( $post->ID, array( $term['term_id'] ), 'post_tag', true ); }"
 		}
 	]
 }

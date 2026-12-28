@@ -92,6 +92,7 @@
       <wp:is_sticky>0</wp:is_sticky>
       <category domain="category" nicename="wordpress"><![CDATA[WordPress]]></category>
       <category domain="post_tag" nicename="temas-de-blocos"><![CDATA[Temas de blocos]]></category>
+      <category domain="post_tag" nicename="wordpress-playground"><![CDATA[WordPress Playground]]></category>
       <category domain="post_tag" nicename="editor-do-site"><![CDATA[Editor do site]]></category>
     </item>
     <item>

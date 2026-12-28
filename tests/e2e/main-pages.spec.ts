@@ -234,6 +234,24 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		} );
 	}
 
+	for ( const slug of [ 'playground', 'wordpress-playground' ] ) {
+		test( `shows the Playground illustration on the ${ slug } tag in both color schemes`, async ( { page } ) => {
+			await page.emulateMedia( { colorScheme: 'dark' } );
+			await page.goto( `/tag/${ slug }/` );
+			const art = page.locator( '.terminal-archive__art' );
+			await expect( art ).toHaveCSS( 'background-image', /archive-playground\.svg"/ );
+			await expect( art ).toHaveCSS( 'background-size', '100% 100%' );
+			await expect( art ).toHaveCSS( 'animation-name', 'none' );
+			// The scene is 112 × 72: any other box would stretch the pixels.
+			const box = await art.boundingBox();
+			expect( box!.width / box!.height ).toBeCloseTo( 112 / 72, 1 );
+			await page.locator( '.terminal-theme-toggle button' ).first().click();
+			await expect( art ).toHaveCSS( 'background-image', /archive-playground\.svg#day/ );
+			const url = await art.evaluate( el => getComputedStyle( el ).backgroundImage.slice( 5, -2 ) );
+			expect( ( await page.request.get( url ) ).status() ).toBe( 200 );
+		} );
+	}
+
 	test( 'author archive page renders author profile and posts', async ( { page } ) => {
 		const errors = trackRuntimeErrors( page );
 		const response = await page.goto( '/author/admin/' );
