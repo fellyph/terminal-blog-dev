@@ -94,17 +94,12 @@
 					getThemeLabel( theme ) +
 					'.'
 			);
-			const valueEl = toggle.querySelector( '.theme-toggle__value' );
-			if ( valueEl ) {
-				valueEl.textContent = getThemeLabel( theme ).toUpperCase();
-			} else {
-				toggle.textContent =
-					'[' +
-					( STRINGS.label || 'TEMA' ) +
-					': ' +
-					getThemeLabel( theme ).toUpperCase() +
-					']';
-			}
+			toggle.textContent =
+				'[' +
+				( STRINGS.label || 'TEMA' ) +
+				': ' +
+				getThemeLabel( theme ).toUpperCase() +
+				']';
 		} );
 	}
 

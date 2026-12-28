@@ -12,15 +12,13 @@ const earlyScriptMatch =
 	functionsSource.match( /function terminal_blog_dev_early_theme_script\(\)\s*\{\s*wp_print_inline_script_tag\(\s*"([\s\S]*?)",\s*array\(/ );
 const earlyScript = earlyScriptMatch[ 1 ];
 
-function browser( { stored = null, light = false, blockReads = false, blockWrites = false, nativeButton = false } = {} ) {
+function browser( { stored = null, light = false, blockReads = false, blockWrites = false } = {} ) {
 	const attributes = {};
 	const listeners = {};
 	const buttonAttributes = {};
-	const value = { textContent: '' };
 	const button = {
 		textContent: '',
 		setAttribute( key, val ) { buttonAttributes[ key ] = val; },
-		querySelector() { return nativeButton ? null : value; },
 		addEventListener( name, callback ) { listeners[ name ] = callback; },
 		classList: { add() {}, remove() {} },
 	};
@@ -57,7 +55,8 @@ function browser( { stored = null, light = false, blockReads = false, blockWrite
 	return {
 		run( source = script ) { vm.runInNewContext( source, context ); },
 		theme() { return attributes[ 'data-theme' ]; },
-		label() { return nativeButton ? button.textContent : value.textContent; },
+		label() { return button.textContent.replace( /^\[TEMA: (.*)\]$/, '$1' ); },
+		text() { return button.textContent; },
 		accessibleLabel() { return buttonAttributes[ 'aria-label' ]; },
 		saved() { return stored; },
 		click() { listeners.click(); },
@@ -111,15 +110,15 @@ test( 'working storage persists the selected theme', () => {
 } );
 
 test( 'native Button blocks show and announce the current theme', () => {
-	const page = browser( { nativeButton: true, blockWrites: true } );
+	const page = browser( { blockWrites: true } );
 	page.run();
-	assert.equal( page.label(), '[TEMA: ESCURO]' );
+	assert.equal( page.text(), '[TEMA: ESCURO]' );
 	page.click();
 	assert.equal( page.theme(), 'light' );
-	assert.equal( page.label(), '[TEMA: CLARO]' );
+	assert.equal( page.text(), '[TEMA: CLARO]' );
 	assert.match( page.accessibleLabel(), /Claro/ );
 	page.key( 'Enter' );
-	assert.equal( page.label(), '[TEMA: ESCURO]' );
+	assert.equal( page.text(), '[TEMA: ESCURO]' );
 } );
 
 test( 'system changes apply until an explicit theme is selected', () => {

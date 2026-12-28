@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T23:29:48+00:00\n"
+"POT-Creation-Date: 2026-12-27T23:50:36+00:00\n"
 "Project-Id-Version: Terminal Blog Dev 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/terminal-blog-dev\n"
 "X-Domain: terminal-blog-dev\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css:2
-#: functions.php:623
+#: functions.php:559
 msgid "Terminal Blog Dev"
 msgstr ""
 
@@ -40,80 +40,80 @@ msgstr ""
 msgid "https://fellyph.com.br"
 msgstr ""
 
-#: functions.php:194
+#: functions.php:187
 msgid "Artigo do terminal"
 msgstr ""
 
-#: functions.php:285
+#: functions.php:278
 msgid "Pausar"
 msgstr ""
 
-#: functions.php:286
+#: functions.php:279
 msgid "Animar"
 msgstr ""
 
-#: functions.php:287
+#: functions.php:280
 msgid "Pausar animação do rodapé"
 msgstr ""
 
-#: functions.php:288
+#: functions.php:281
 msgid "Reproduzir animação do rodapé"
 msgstr ""
 
-#: functions.php:308
+#: functions.php:301
 #: patterns/theme-toggle.php:14
 msgid "TEMA"
 msgstr ""
 
-#: functions.php:309
+#: functions.php:302
 msgid "Escuro"
 msgstr ""
 
-#: functions.php:310
+#: functions.php:303
 msgid "Claro"
 msgstr ""
 
-#: functions.php:311
+#: functions.php:304
 msgid "Alternar tema de cores"
 msgstr ""
 
-#: functions.php:312
+#: functions.php:305
 msgid "Tema atual"
 msgstr ""
 
-#: functions.php:313
+#: functions.php:306
 msgid "Tema alterado para"
 msgstr ""
 
-#: functions.php:624
+#: functions.php:560
 msgid "Padrões em estilo terminal para o tema Terminal Blog Dev."
 msgstr ""
 
-#: functions.php:650
+#: functions.php:586
 msgid "Bloco de código, rolável na horizontal"
 msgstr ""
 
-#: functions.php:670
+#: functions.php:606
 msgid "Copiar link"
 msgstr ""
 
-#: functions.php:671
+#: functions.php:607
 msgid "Link copiado"
 msgstr ""
 
-#: functions.php:700
+#: functions.php:636
 msgid "Compartilhar este artigo"
 msgstr ""
 
-#: functions.php:705
+#: functions.php:641
 msgid "Fechar"
 msgstr ""
 
-#: functions.php:710
+#: functions.php:646
 msgid "Compartilhar"
 msgstr ""
 
-#: functions.php:860
+#: functions.php:796
 msgid "As informações de contato ainda não foram publicadas."
 msgstr ""
 
@@ -169,28 +169,31 @@ msgid "[EXPLORAR_CONTEÚDO]"
 msgstr ""
 
 #: includes/i18n.php:26
-#: patterns/author-profile.php:70
+#: patterns/author-profile.php:55
 #: patterns/category-archive.php:57
-#: patterns/post-card.php:48
 #: patterns/search-results.php:45
 msgid "[LER_ARTIGO]"
 msgstr ""
 
 #: includes/i18n.php:27
-#: patterns/author-profile.php:82
+#: patterns/author-profile.php:61
 #: patterns/category-archive.php:63
+#: patterns/comments-terminal.php:46
 #: patterns/search-results.php:61
 msgid "[ANTERIOR]"
 msgstr ""
 
 #: includes/i18n.php:28
-#: patterns/author-profile.php:84
+#: patterns/author-profile.php:63
 #: patterns/category-archive.php:65
+#: patterns/comments-terminal.php:48
 #: patterns/search-results.php:63
 msgid "[PRÓXIMA]"
 msgstr ""
 
 #: includes/i18n.php:29
+#: patterns/author-profile.php:38
+#: patterns/category-archive.php:40
 #: patterns/error-404.php:32
 #: patterns/header-search-link.php:10
 #: patterns/search-results.php:18
@@ -202,6 +205,7 @@ msgid "Pesquisar novamente"
 msgstr ""
 
 #: includes/i18n.php:31
+#: patterns/author-profile.php:38
 #: patterns/category-archive.php:40
 #: patterns/header-search.php:17
 #: patterns/search-results.php:18
@@ -213,22 +217,18 @@ msgid "buscar_artigos>"
 msgstr ""
 
 #: includes/i18n.php:33
-#: patterns/blinking-cursor.php:19
 msgid "> PRONTO PARA DIGITAR"
 msgstr ""
 
 #: includes/i18n.php:34
-#: patterns/blinking-cursor.php:23
 msgid "> SISTEMA INICIADO"
 msgstr ""
 
 #: includes/i18n.php:35
-#: patterns/ascii-art-header.php:27
 msgid "[ BLOG_SO v2.0.26 // SISTEMA_ATIVO ]"
 msgstr ""
 
 #: includes/i18n.php:36
-#: patterns/terminal-window.php:40
 msgid "C:\\USUARIO\\BLOG> _"
 msgstr ""
 
@@ -257,22 +257,18 @@ msgid "-artigo.md"
 msgstr ""
 
 #: includes/i18n.php:43
-#: patterns/post-card.php:26
 msgid "DATA: 2026-01-15"
 msgstr ""
 
 #: includes/i18n.php:44
-#: patterns/post-card.php:32
 msgid "CATEGORIA"
 msgstr ""
 
 #: includes/i18n.php:45
-#: patterns/post-card.php:38
 msgid "Título-do-artigo.txt"
 msgstr ""
 
 #: includes/i18n.php:46
-#: patterns/post-card.php:52
 msgid "~5 MIN DE LEITURA"
 msgstr ""
 
@@ -284,11 +280,11 @@ msgstr ""
 
 #: includes/i18n.php:48
 #: patterns/home-actions.php:14
-#: patterns/terminal-hero.php:28
 msgid "[VER_ARTIGOS]"
 msgstr ""
 
 #: includes/i18n.php:49
+#: patterns/author-profile.php:78
 #: patterns/category-archive.php:80
 #: patterns/error-404.php:37
 #: patterns/search-actions.php:19
@@ -397,16 +393,6 @@ msgstr ""
 msgid "Busca por “%s”"
 msgstr ""
 
-#: patterns/ascii-art-header.php:3
-msgctxt "Pattern title"
-msgid "Arte ASCII de terminal"
-msgstr ""
-
-#: patterns/ascii-art-header.php:7
-msgctxt "Pattern description"
-msgid "Arte ASCII para decorar o blog com a estética de um terminal."
-msgstr ""
-
 #: patterns/author-profile.php:3
 msgctxt "Pattern title"
 msgid "Perfil do autor"
@@ -414,29 +400,33 @@ msgstr ""
 
 #: patterns/author-profile.php:7
 msgctxt "Pattern description"
-msgid "Perfil do autor com a estética do comando whoami."
+msgid "Nome, biografia e foto do autor, com a lista dos artigos publicados."
 msgstr ""
 
-#: patterns/author-profile.php:18
-msgid "// PERFIL_DO_AUTOR"
+#: patterns/author-profile.php:31
+msgid "Artigos deste autor"
 msgstr ""
 
-#: patterns/author-profile.php:53
-msgid "> ls -la ~/artigos"
+#: patterns/author-profile.php:34
+#: patterns/category-archive.php:36
+msgid "Mais recentes primeiro"
 msgstr ""
 
-#: patterns/author-profile.php:77
-msgid "Este autor ainda não tem artigos publicados."
+#: patterns/author-profile.php:38
+#: patterns/category-archive.php:40
+#: patterns/error-404.php:32
+#: patterns/header-search.php:17
+#: patterns/search-results.php:18
+msgid "Digite um assunto"
 msgstr ""
 
-#: patterns/blinking-cursor.php:3
-msgctxt "Pattern title"
-msgid "Cursor piscante"
+#: patterns/author-profile.php:70
+msgid "Este autor ainda não tem artigos publicados"
 msgstr ""
 
-#: patterns/blinking-cursor.php:7
-msgctxt "Pattern description"
-msgid "Cursores decorativos piscantes com a estética de um terminal."
+#: patterns/author-profile.php:73
+#: patterns/category-archive.php:75
+msgid "Use a pesquisa para encontrar outro assunto ou volte à página inicial."
 msgstr ""
 
 #: patterns/category-archive.php:3
@@ -453,25 +443,8 @@ msgstr ""
 msgid "Artigos deste arquivo"
 msgstr ""
 
-#: patterns/category-archive.php:36
-msgid "Mais recentes primeiro"
-msgstr ""
-
-#: patterns/category-archive.php:40
-msgid "Pesquisar artigos…"
-msgstr ""
-
-#: patterns/category-archive.php:40
-#: patterns/header-search.php:17
-msgid "Pesquisar"
-msgstr ""
-
 #: patterns/category-archive.php:72
 msgid "Nenhum artigo neste arquivo"
-msgstr ""
-
-#: patterns/category-archive.php:75
-msgid "Use a pesquisa para encontrar outro assunto ou volte à página inicial."
 msgstr ""
 
 #: patterns/comments-terminal.php:3
@@ -481,19 +454,7 @@ msgstr ""
 
 #: patterns/comments-terminal.php:7
 msgctxt "Pattern description"
-msgid "Comentários com a aparência de um registro de conversa IRC."
-msgstr ""
-
-#: patterns/comments-terminal.php:17
-msgid "> ler ./comentarios.log"
-msgstr ""
-
-#: patterns/comments-terminal.php:52
-msgid "[<< ANTERIORES]"
-msgstr ""
-
-#: patterns/comments-terminal.php:54
-msgid "[PRÓXIMOS >>]"
+msgid "Comentários com foto, data e respostas, e o formulário no fim."
 msgstr ""
 
 #: patterns/error-404.php:3
@@ -516,11 +477,6 @@ msgstr ""
 
 #: patterns/error-404.php:27
 msgid "O conteúdo pode ter sido removido ou mudado de endereço. Procure pelo assunto ou volte ao início."
-msgstr ""
-
-#: patterns/error-404.php:32
-#: patterns/search-results.php:18
-msgid "Digite um assunto"
 msgstr ""
 
 #: patterns/footer-brand.php:3
@@ -649,7 +605,7 @@ msgid "Logo e nome do site com busca visível, menu e seletor de cores. Indicado
 msgstr ""
 
 #: patterns/header-search.php:17
-msgid "Buscar artigos…"
+msgid "Pesquisar"
 msgstr ""
 
 #: patterns/header-standard.php:3
@@ -665,20 +621,6 @@ msgstr ""
 #: patterns/home-actions.php:3
 msgctxt "Pattern title"
 msgid "Ações da página inicial"
-msgstr ""
-
-#: patterns/post-card.php:3
-msgctxt "Pattern title"
-msgid "Cartão de artigo"
-msgstr ""
-
-#: patterns/post-card.php:7
-msgctxt "Pattern description"
-msgid "Cartão de artigo com metadados e a estética de um terminal."
-msgstr ""
-
-#: patterns/post-card.php:42
-msgid "Um breve resumo do artigo apresenta o conteúdo que o leitor vai encontrar..."
 msgstr ""
 
 #: patterns/post-share.php:3
@@ -748,48 +690,6 @@ msgid "%s artigo"
 msgid_plural "%s artigos"
 msgstr[0] ""
 msgstr[1] ""
-
-#: patterns/system-status.php:3
-msgctxt "Pattern title"
-msgid "Informações do blog"
-msgstr ""
-
-#: patterns/system-status.php:7
-msgctxt "Pattern description"
-msgid "Informações reais do site, sem simular métricas de infraestrutura."
-msgstr ""
-
-#: patterns/terminal-hero.php:3
-msgctxt "Pattern title"
-msgid "Apresentação do blog"
-msgstr ""
-
-#: patterns/terminal-hero.php:7
-msgctxt "Pattern description"
-msgid "Apresentação do blog com título e links em estilo terminal."
-msgstr ""
-
-#: patterns/terminal-hero.php:22
-msgid "Tutoriais práticos sobre WordPress, inteligência artificial, PWAs e JavaScript, escritos por Fellyph Cintra."
-msgstr ""
-
-#: patterns/terminal-hero.php:33
-msgid "[SOBRE]"
-msgstr ""
-
-#: patterns/terminal-window.php:3
-msgctxt "Pattern title"
-msgid "Janela de terminal"
-msgstr ""
-
-#: patterns/terminal-window.php:7
-msgctxt "Pattern description"
-msgid "Um contêiner com a aparência de uma janela de terminal."
-msgstr ""
-
-#: patterns/terminal-window.php:44
-msgid "Use esta janela para destacar informações ou trechos de código."
-msgstr ""
 
 #: patterns/theme-toggle.php:3
 msgctxt "Pattern title"

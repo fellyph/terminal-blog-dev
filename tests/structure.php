@@ -84,4 +84,30 @@ foreach ( glob( "$root/assets/css/*.css" ) as $file ) {
 	}
 }
 
+// Leftovers: styles, tokens and internal patterns that nothing uses anymore.
+// WordPress itself adds the entry-content class.
+$styles = '';
+foreach ( glob( "$root/assets/css/*.css" ) as $file ) {
+	$styles .= str_ends_with( $file, '.min.css' ) ? '' : preg_replace( '#/\*.*?\*/#s', '', file_get_contents( $file ) );
+}
+$code = file_get_contents( "$root/functions.php" );
+foreach ( array( 'templates/*.html', 'parts/*.html', 'patterns/*.php', 'includes/*.php', 'assets/js/*.js' ) as $glob ) {
+	foreach ( glob( "$root/$glob" ) as $file ) {
+		$code .= file_get_contents( $file );
+	}
+}
+preg_match_all( '/\.((?:terminal|file|entry-(?!content)|theme-toggle)[\w-]*)/', $styles, $classes );
+foreach ( array_unique( $classes[1] ) as $class ) {
+	terminal_structure_check( preg_match( '/(?<![\w-])' . preg_quote( $class, '/' ) . '(?![\w-])/', $code ), "Style without markup: .$class" );
+}
+preg_match_all( '/^\s*(--[a-z][\w-]*):/m', $styles, $tokens );
+foreach ( array_unique( $tokens[1] ) as $token ) {
+	terminal_structure_check( str_starts_with( $token, '--wp--' ) || preg_match( '/var\(\s*' . $token . '\s*[,)]/', $styles . $code ), "Token without use: $token" );
+}
+foreach ( glob( "$root/patterns/*.php" ) as $file ) {
+	$slug     = 'terminal-blog-dev/' . basename( $file, '.php' );
+	$internal = false === ( $registry->get_registered( $slug )['inserter'] ?? true );
+	terminal_structure_check( ! $internal || str_contains( $code, '"slug":"' . $slug . '"' ), "Internal pattern without use: $slug" );
+}
+
 echo 'Passed ' . $GLOBALS['terminal_structure_checks'] . " structure checks.\n";

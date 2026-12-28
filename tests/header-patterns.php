@@ -73,10 +73,8 @@ try {
 		terminal_header_check( null !== $pattern && in_array( 'core/template-part/header', $pattern['blockTypes'], true ), 'Header variant must be discoverable in the template-part chooser: ' . $variant );
 		terminal_header_check( ! terminal_blog_dev_template_part_missing_blocks( parse_blocks( $pattern['content'] ) ), 'Theme headers must have no missing block or pattern dependencies: ' . $variant );
 	}
-	foreach ( array( 'theme-toggle', 'ascii-art-header' ) as $slug ) {
-		$pattern = $registry->get_registered( 'terminal-blog-dev/' . $slug );
-		terminal_header_check( ! in_array( 'header', $pattern['categories'], true ), 'A standalone control or decoration must not be offered as a complete header.' );
-	}
+	$toggle = $registry->get_registered( 'terminal-blog-dev/theme-toggle' );
+	terminal_header_check( ! in_array( 'header', $toggle['categories'], true ), 'A standalone control must not be offered as a complete header.' );
 	terminal_header_check( false === $registry->get_registered( 'terminal-blog-dev/header-brand' )['inserter'], 'The shared brand fragment must remain internal.' );
 	$navigation = parse_blocks( $registry->get_registered( 'terminal-blog-dev/header-navigation' )['content'] )[0];
 	$menu = terminal_blog_dev_current_header_menu();
