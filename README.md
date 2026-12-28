@@ -18,6 +18,14 @@ O botão de tutoriais procura a tag `tutorial` e depois a categoria `tutoriais`.
 
 O WordPress aplica `page-sobre.html` à página com slug `sobre` quando ela usa o modelo padrão. O título, a imagem destacada opcional e o conteúdo vêm da página. Para exibir o retrato ao lado da apresentação, comece com um bloco Grupo contendo uma Imagem e um Parágrafo, nessa ordem. Em telas pequenas, a foto fica acima do texto.
 
+## Uma linguagem para todas as telas
+
+Início, artigo, página, categoria, tag, autor e busca usam as mesmas regras de título, lista, data, assunto, paginação, campo de busca e botão. Elas ficam no começo de `assets/css/old-school.css`; `archive.css` e `search.css` só acrescentam o que é próprio de cada tela. As margens laterais vêm de `styles.spacing.padding` em `theme.json`, e cabeçalho, conteúdo e rodapé começam na mesma linha em qualquer largura. O teste `tests/e2e/consistency.spec.ts` compara os estilos calculados entre as telas e falha quando uma delas se afasta das outras.
+
+## Avatar padrão
+
+Quem comenta ou publica sem ter foto no Gravatar aparece como um computador antigo de óculos vermelhos, desenhado em `assets/images/avatar.svg` com uma versão para cada modo de cores. Ele substitui apenas a opção **Pessoa misteriosa**, que é o padrão do WordPress em **Configurações → Discussão**. Se você escolher outra opção nessa tela, o tema respeita a escolha.
+
 ## Navegação de contato
 
 O cabeçalho padrão não pressupõe que exista uma página de contato. Para adicionar esse destino, publique a página e selecione-a no bloco Navegação do cabeçalho, no Editor do site. Se o cabeçalho já tiver personalizações salvas, edite essa versão da navegação.
@@ -42,7 +50,7 @@ Para conferir a integração com consultas reais, paginação, estado vazio, ace
 
 ## Idioma e traduções
 
-Os textos decorativos e de interface têm português brasileiro como padrão e suporte a gettext nos patterns PHP. O tema mantém os prompts, colchetes, sublinhados e nomes de arquivo da identidade visual, com rótulos como `PRONTO PARA DIGITAR`, `SISTEMA INICIADO`, `CARREGANDO_ARQUIVO` e `MIN DE LEITURA`. Comandos reais, marcas, identificadores e URLs são preservados.
+Os textos decorativos e de interface têm português brasileiro como padrão e suporte a gettext nos patterns PHP. O tema mantém os prompts, colchetes, sublinhados e nomes de arquivo da identidade visual, com rótulos como `ARTIGOS_RECENTES`, `LEITURAS_RELACIONADAS`, `[LER_ARTIGO]` e `[PRÓXIMA]`. Comandos reais, marcas, identificadores e URLs são preservados.
 
 Rótulos conhecidos de versões anteriores, como `[ABOUT_ME.SH]`, `LOADING_FILE` e `search_query>`, também são localizados ao carregar os modelos salvos. Isso mantém o Editor do site e o frontend consistentes sem sobrescrever personalizações no banco. Textos de artigos, código, navegação e blocos de plugins não são traduzidos por substituição global. Nos arquivos HTML e nos metadados da pixel art, o português serve de alternativa estática.
 
@@ -75,7 +83,17 @@ npm run test:e2e
 npm run test:vitals
 ```
 
-A suíte `test:e2e` verifica as páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
+Os testes PHP também rodam sem instalar nada, em um WordPress temporário. Informe nomes de arquivos para rodar só alguns, e escolha as versões com `PHP_VERSION` e `WP_VERSION`:
+
+```bash
+npm run lint:php
+npm run test:wordpress
+WP_VERSION=6.6 PHP_VERSION=8.0 npm run test:wordpress -- search structure
+```
+
+O teste `structure` confere se modelos, padrões, partes, imagens e versões que dependem uns dos outros existem e combinam. Ele também aponta sobras: estilos sem marcação, variáveis de CSS sem uso e padrões internos que nenhum modelo chama. No GitHub, os testes PHP rodam nas versões mínimas declaradas em `style.css` e nas atuais, e o tema empacotado fica disponível para download em cada execução de **Theme tests**.
+
+A suíte `test:e2e` também abre todos os padrões e modelos no editor para encontrar blocos inválidos e passa o axe em onze páginas, nos temas claro e escuro. Ela verifica as páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
 
 Em `test:vitals`, o Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.
 

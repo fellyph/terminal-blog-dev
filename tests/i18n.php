@@ -38,6 +38,19 @@ terminal_i18n_check( 'Pesquisar novamente' === $blocks[2]['attrs']['label'] && '
 terminal_i18n_check( 14093 === $blocks[3]['attrs']['ref'], 'Saved navigation references must survive localization.' );
 terminal_i18n_check( $translated->content === terminal_blog_dev_localize_template( $translated )->content, 'Repeated localization must be idempotent.' );
 terminal_i18n_check( str_contains( terminal_blog_dev_localize_template_content( '<!-- wp:heading --><h2 class="wp-block-heading">// Posts_RECENTES</h2><!-- /wp:heading -->' ), '// ARTIGOS_RECENTES' ), 'The mixed-case heading in older saved home templates must be recognized.' );
+
+// Saved copies of the first search and 404 patterns, with real block markup.
+$old_search = '<!-- wp:paragraph --><p>STATUS: SEARCH_COMPLETE</p><!-- /wp:paragraph --><!-- wp:query-pagination --><!-- wp:query-pagination-previous {"label":"[\\u003c\\u003c PREV]"} /--><!-- wp:query-pagination-next {"label":"[NEXT \\u003e\\u003e]"} /--><!-- /wp:query-pagination --><!-- wp:search {"label":"Search Files","buttonText":"[EXEC]"} /-->';
+$old_search = parse_blocks( terminal_blog_dev_localize_template_content( $old_search ) );
+terminal_i18n_check( '[ANTERIOR]' === $old_search[1]['innerBlocks'][0]['attrs']['label'] && '[PRÓXIMA]' === $old_search[1]['innerBlocks'][1]['attrs']['label'], 'Saved search pagination must be Portuguese.' );
+terminal_i18n_check( str_contains( $old_search[0]['innerHTML'], '>BUSCA_CONCLUÍDA<' ) && 'Pesquisar no site' === $old_search[2]['attrs']['label'] && '[BUSCAR]' === $old_search[2]['attrs']['buttonText'], 'Saved search status and field must be Portuguese.' );
+$old_404 = terminal_blog_dev_localize_template_content( "<!-- wp:paragraph --><p>&gt; PERMISSION_CHECK: FAILED</p><!-- /wp:paragraph --><!-- wp:preformatted --><pre class=\"wp-block-preformatted\">[TIMESTAMP] ERROR_HANDLER INITIALIZED\n[TIMESTAMP] HTTP_CODE: 404\n[TIMESTAMP] REQUEST_METHOD: GET\n[TIMESTAMP] USER_AGENT: DETECTED\n[TIMESTAMP] REFERRER: UNKNOWN\n[TIMESTAMP] RECOVERY: SUGGESTED_PATHS_LOADED\n[TIMESTAMP] END_OF_LOG</pre><!-- /wp:preformatted -->" );
+terminal_i18n_check( str_contains( $old_404, '&gt; VERIFICAÇÃO_DE_ACESSO: FALHOU' ) && str_contains( $old_404, 'FIM_DO_REGISTRO</pre>' ) && ! str_contains( $old_404, 'TIMESTAMP' ), 'The saved 404 page, including its log, must be Portuguese.' );
+$own_log = '<!-- wp:preformatted --><pre class="wp-block-preformatted">[TIMESTAMP] My own log</pre><!-- /wp:preformatted -->';
+terminal_i18n_check( $own_log === terminal_blog_dev_localize_template_content( $own_log ), 'Preformatted text written by the site owner must remain intact.' );
+$share = apply_filters( 'gettext_super-web-share', 'Copy Link', 'Copy Link', 'super-web-share' );
+terminal_i18n_check( 'Copiar link' === $share && 'Copia' === apply_filters( 'gettext_super-web-share', 'Copia', 'Copy Link', 'super-web-share' ), 'Share texts must be Portuguese unless the plugin has its own translation.' );
+
 $foreign = clone $fixture;
 $foreign->theme = 'another-theme';
 terminal_i18n_check( $foreign === terminal_blog_dev_localize_template( $foreign ), 'Other themes must not be affected.' );
@@ -54,10 +67,9 @@ terminal_i18n_check( $post === $posts[0] && $original === $posts[0]->post_conten
 $collection = apply_filters( 'get_block_templates', array( 'saved' => $fixture, 'foreign' => $foreign ) );
 terminal_i18n_check( array( 'saved', 'foreign' ) === array_keys( $collection ) && $collection['saved']->content === $translated->content && $collection['foreign'] === $foreign, 'The Site Editor collection must preserve keys and scope.' );
 
-$cursors = terminal_i18n_pattern( 'blinking-cursor' );
-terminal_i18n_check( str_contains( $cursors, '&gt; PRONTO PARA DIGITAR' ) && str_contains( $cursors, '&gt; SISTEMA INICIADO' ), 'Decorative cursor patterns must default to Portuguese.' );
+terminal_i18n_check( str_contains( terminal_i18n_pattern( 'author-profile' ), '>Artigos deste autor</p>' ), 'Patterns must default to Portuguese.' );
 $credit = terminal_i18n_pattern( 'footer-credits' );
-terminal_i18n_check( str_contains( $credit, 'Desenvolvido com <a' ) && str_contains( $credit, '>WordPress</a>.' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
+terminal_i18n_check( str_contains( $credit, 'Desenvolvido com <a' ) && str_contains( $credit, '>WordPress.org</a>.' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
 foreach ( glob( get_template_directory() . '/patterns/*.php' ) as $file ) {
 	$content = terminal_i18n_pattern( basename( $file, '.php' ) );
 	terminal_i18n_check( ! terminal_blog_dev_template_part_missing_blocks( parse_blocks( $content ) ), 'Translated patterns must still use registered native blocks: ' . basename( $file ) );
@@ -82,11 +94,12 @@ require_once ABSPATH . WPINC . '/pomo/mo.php';
 $catalog = new MO();
 $catalog->set_header( 'Content-Type', 'text/plain; charset=UTF-8' );
 foreach ( array(
-	'> SISTEMA INICIADO' => '> SYSTEM INITIALIZED',
+	'Artigos deste autor' => 'Articles by this author',
 	'Pesquisar novamente' => 'Search "again" & learn -->',
+	'Pesquisar no blog' => 'Search "blog" & learn -->',
 	'Desenvolvido com %s.' => 'Powered by %s.',
 	'Artigos deste arquivo' => 'Archive articles',
-	'Pesquisar artigos…' => 'Search "articles" -->',
+	'Digite um assunto' => 'Type a "topic" -->',
 	'[LER_ARTIGO]' => '[READ_ARTICLE]',
 ) as $source => $translation ) {
 	$catalog->add_entry( new Translation_Entry( array( 'singular' => $source, 'translations' => array( $translation ) ) ) );
@@ -98,15 +111,15 @@ $catalog->export_to_file( $mofile );
 $switched = switch_to_locale( 'en_US' );
 try {
 	terminal_i18n_check( load_textdomain( 'terminal-blog-dev', $mofile, 'en_US' ), 'A standard MO translation catalog must load.' );
-	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'blinking-cursor' ), '&gt; SYSTEM INITIALIZED' ), 'Patterns must honor a loaded translation catalog.' );
+	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'author-profile' ), '>Articles by this author</p>' ), 'Patterns must honor a loaded translation catalog.' );
 	$search = terminal_blog_dev_find_footer_block( parse_blocks( terminal_i18n_pattern( 'search-results' ) ), 'core/search' );
-	terminal_i18n_check( 'Search "again" & learn -->' === $search['attrs']['label'], 'Quotes, ampersands and comment terminators in translations must round-trip through block JSON.' );
+	terminal_i18n_check( 'Search "blog" & learn -->' === $search['attrs']['label'], 'Quotes, ampersands and comment terminators in translations must round-trip through block JSON.' );
 	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'footer-credits' ), 'Powered by <a' ), 'The translated sentence must retain its format placeholder and link.' );
 	$archive = terminal_i18n_pattern( 'category-archive' );
 	terminal_i18n_check( str_contains( $archive, '>Archive articles</p>' ), 'Archive interface copy must honor the active catalog.' );
 	$archive_search = terminal_blog_dev_find_footer_block( parse_blocks( $archive ), 'core/search' );
 	$archive_link = terminal_blog_dev_find_footer_block( parse_blocks( $archive ), 'core/read-more' );
-	terminal_i18n_check( 'Search "articles" -->' === $archive_search['attrs']['placeholder'] && '[READ_ARTICLE]' === $archive_link['attrs']['content'], 'Archive search and read-more translations must survive block JSON serialization.' );
+	terminal_i18n_check( 'Type a "topic" -->' === $archive_search['attrs']['placeholder'] && '[READ_ARTICLE]' === $archive_link['attrs']['content'], 'Archive search and read-more translations must survive block JSON serialization.' );
 	$translated_fixture = terminal_blog_dev_localize_template( $fixture );
 	$search = parse_blocks( $translated_fixture->content )[0]['innerBlocks'][2];
 	terminal_i18n_check( 'Search "again" & learn -->' === $search['attrs']['label'], 'Legacy template labels must also honor the active catalog.' );

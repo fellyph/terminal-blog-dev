@@ -14,6 +14,10 @@ require_once get_template_directory() . '/includes/agent-readiness.php';
 require_once get_template_directory() . '/includes/i18n.php';
 require_once get_template_directory() . '/includes/archive.php';
 require_once get_template_directory() . '/includes/destinations.php';
+require_once get_template_directory() . '/includes/reading.php';
+require_once get_template_directory() . '/includes/avatar.php';
+require_once get_template_directory() . '/includes/search.php';
+require_once get_template_directory() . '/includes/social-image.php';
 require_once get_template_directory() . '/includes/template-part-patterns.php';
 require_once get_template_directory() . '/includes/footer-patterns.php';
 
@@ -93,6 +97,7 @@ function terminal_blog_dev_critical_css() {
 	.has-foreground-muted-color { color: var(--theme-fg-muted); }
 	.has-background-background-color { background-color: var(--theme-bg); }
 	/* Prevent layout shift */
+	:root .wp-site-blocks > * { margin-block-start: 0; }
 	.wp-block-navigation { min-height: 24px; }
 	.wp-block-site-title { min-height: 28px; }
 	.wp-block-site-logo { line-height: 0; }
@@ -100,11 +105,7 @@ function terminal_blog_dev_critical_css() {
 	.wp-block-site-logo img { height: auto; max-width: 100%; }
 	.wp-block-site-logo.is-default-size img { width: 120px; }
 	.wp-block-navigation-item__content { display: inline-flex !important; align-items: center; min-height: 44px; }
-	/* Above-the-fold home & card stability before deferred custom.css */
-	h1.wp-block-heading, h1.wp-block-post-title, h2.wp-block-heading, h2.wp-block-post-title { text-wrap: balance; }
-	.terminal-topic-index .wp-block-categories-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-	.terminal-topic-index .wp-block-categories-list li { margin: 0; }
-	.wp-block-post-featured-image { overflow: hidden; border-radius: 0.25rem; }
+	.wp-block-post-featured-image { overflow: hidden; }
 	.wp-block-post-featured-image a, .wp-block-post-featured-image img { display: block; width: 100%; height: auto; }
 	/* Theme toggle button critical */
 	.theme-toggle {
@@ -134,7 +135,7 @@ function terminal_blog_dev_setup() {
 	add_theme_support( 'editor-styles' );
 
 	// Enqueue editor styles
-	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css' ) );
+	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css', 'assets/css/search.css' ) );
 
 	// Add support for responsive embedded content
 	add_theme_support( 'responsive-embeds' );
@@ -237,13 +238,16 @@ function terminal_blog_dev_scripts() {
 	terminal_blog_dev_enqueue_css( 'header', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'footer', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'custom', array( 'terminal-blog-dev-colors' ), false );
-	if ( is_archive() ) {
+	if ( is_archive() || is_search() || is_404() ) {
 		terminal_blog_dev_enqueue_css( 'archive', array( 'terminal-blog-dev-colors', 'terminal-blog-dev-custom' ) );
 	}
 	terminal_blog_dev_enqueue_css( 'footer-art', array( 'terminal-blog-dev-colors' ) );
 	terminal_blog_dev_enqueue_css( 'menu-pixels', array( 'terminal-blog-dev-custom' ) );
 
 	terminal_blog_dev_enqueue_css( 'old-school', array( 'terminal-blog-dev-header', 'terminal-blog-dev-footer' ) );
+	if ( is_search() || is_404() ) {
+		terminal_blog_dev_enqueue_css( 'search', array( 'terminal-blog-dev-archive', 'terminal-blog-dev-old-school' ) );
+	}
 
 	if ( is_home() ) {
 		wp_enqueue_script(
@@ -442,6 +446,16 @@ function terminal_blog_dev_decorative_svg_dimensions( $html, $block ) {
 			'width'  => '256',
 			'height' => '64',
 		);
+	} elseif ( in_array( 'terminal-search__art', $classes, true ) ) {
+		$specs = array(
+			'width'  => '768',
+			'height' => '96',
+		);
+	} elseif ( in_array( 'terminal-404__art', $classes, true ) ) {
+		$specs = array(
+			'width'  => '240',
+			'height' => '78',
+		);
 	}
 
 	if ( null === $specs ) {
@@ -536,73 +550,6 @@ function terminal_blog_dev_activate_deferred_styles() {
 add_action( 'wp_head', 'terminal_blog_dev_activate_deferred_styles', 10 );
 
 /**
- * Add custom CSS for terminal effects
- */
-function terminal_blog_dev_custom_css() {
-	$custom_css = "
-		/* Terminal glow effect */
-		.has-primary-color {
-			text-shadow: 0 0 5px rgba(91, 236, 19, 0.5);
-		}
-
-		/* Cursor blink animation */
-		@keyframes terminal-blink {
-			0%, 100% { opacity: 1; }
-			50% { opacity: 0; }
-		}
-
-		.terminal-cursor {
-			animation: terminal-blink 1s step-end infinite;
-		}
-
-		/* Code blocks styling */
-		pre.wp-block-code,
-		.wp-block-preformatted {
-			overflow-x: auto;
-		}
-
-		/* Button hover glow */
-		.wp-block-button__link:hover {
-			box-shadow: 0 0 10px rgba(91, 236, 19, 0.5);
-		}
-
-		/* Link underline animation */
-		a:not(.wp-block-button__link):hover {
-			text-shadow: 0 0 5px rgba(91, 236, 19, 0.3);
-		}
-
-		/* Focus styles for accessibility */
-		a:focus,
-		button:focus,
-		input:focus,
-		textarea:focus,
-		select:focus {
-			outline: 2px solid var(--wp--preset--color--primary, #5bec13);
-			outline-offset: 2px;
-		}
-
-		/* Navigation menu items */
-		.wp-block-navigation .wp-block-navigation-item a:hover {
-			text-shadow: 0 0 5px rgba(91, 236, 19, 0.5);
-		}
-
-		/* Post card hover effect */
-		.wp-block-group:has(> .wp-block-post-title):hover {
-			border-color: var(--wp--preset--color--primary, #5bec13) !important;
-		}
-
-		/* Selection styling */
-		::selection {
-			background: var(--wp--preset--color--primary, #5bec13);
-			color: var(--wp--preset--color--background, #050804);
-		}
-	";
-
-	wp_add_inline_style( 'terminal-blog-dev-style', $custom_css );
-}
-add_action( 'wp_enqueue_scripts', 'terminal_blog_dev_custom_css' );
-
-/**
  * Register block patterns category
  */
 function terminal_blog_dev_register_pattern_category() {
@@ -644,9 +591,30 @@ function terminal_blog_dev_scrollable_code( $block_content, $block ) {
 add_filter( 'render_block', 'terminal_blog_dev_scrollable_code', 10, 2 );
 
 /**
- * Impeccable audit P2 #10: the floating share button ships a hardcoded English
- * accessible name. The interface language is PT-BR, so the label is swapped
- * while the footer markup is buffered.
+ * Super Web Share has no Portuguese translation. Its own catalog wins as soon as
+ * one exists.
+ *
+ * @param string $translation Current translation.
+ * @param string $text        Original text.
+ * @return string Portuguese text for the copy link action.
+ */
+function terminal_blog_dev_localize_share_strings( $translation, $text ) {
+	if ( $translation !== $text ) {
+		return $translation;
+	}
+	$strings = array(
+		'Copy Link'   => __( 'Copiar link', 'terminal-blog-dev' ),
+		'Link Copied' => __( 'Link copiado', 'terminal-blog-dev' ),
+	);
+	return $strings[ $text ] ?? $translation;
+}
+add_filter( 'gettext_super-web-share', 'terminal_blog_dev_localize_share_strings', 10, 2 );
+
+/**
+ * Impeccable audit P2 #10: the floating share button and its dialog ship
+ * hardcoded English texts. The interface language is PT-BR, so the defaults are
+ * swapped while the footer markup is buffered. Texts typed in the plugin's
+ * settings stay as they are.
  */
 function terminal_blog_dev_localize_share_start() {
 	ob_start();
@@ -668,6 +636,16 @@ function terminal_blog_dev_localize_share_end() {
 		'aria-label="' . esc_attr__( 'Compartilhar este artigo', 'terminal-blog-dev' ) . '"',
 		$markup
 	);
+	$markup = str_replace(
+		'class="sws-modal-close"',
+		'class="sws-modal-close" aria-label="' . esc_attr__( 'Fechar', 'terminal-blog-dev' ) . '"',
+		$markup
+	);
+	$markup = preg_replace(
+		'#(<div class="modal-title">\s*|<span>\s*)Share(?=\s*</(?:div|span)>)#',
+		'${1}' . esc_html__( 'Compartilhar', 'terminal-blog-dev' ),
+		$markup
+	) ?? $markup;
 
 	echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
@@ -754,6 +732,7 @@ function terminal_blog_dev_inline_css_budget( $limit ) {
 		'terminal-blog-dev-header',
 		'terminal-blog-dev-footer',
 		'terminal-blog-dev-archive',
+		'terminal-blog-dev-search',
 		'terminal-blog-dev-footer-art',
 		'terminal-blog-dev-menu-pixels',
 		'terminal-blog-dev-old-school',

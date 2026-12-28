@@ -28,8 +28,8 @@
 <div class="wp-block-group is-style-terminal-entry">
 <!-- wp:group {"className":"terminal-entry-meta","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group terminal-entry-meta">
-<!-- wp:post-date {"format":"Y-m-d","fontSize":"small"} /-->
-<!-- wp:post-terms {"term":"category","fontSize":"small"} /-->
+<!-- wp:post-date {"format":"d/m/Y","fontSize":"small"} /-->
+<!-- wp:post-terms {"term":"category","separator":" · ","fontSize":"small"} /-->
 </div>
 <!-- /wp:group -->
 
@@ -39,24 +39,24 @@
 
 <!-- wp:post-excerpt {"excerptLength":20,"textColor":"foreground-muted","fontSize":"medium"} /-->
 
-<!-- wp:read-more {"content":"[ABRIR_ARQUIVO]","fontSize":"small"} /-->
+<!-- wp:read-more {"content":"[LER_ARTIGO]","fontSize":"small"} /-->
 </div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
 <!-- wp:query-pagination -->
-<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-previous {"label":"[ANTERIOR]"} /-->
 
 <!-- wp:query-pagination-numbers /-->
 
-<!-- wp:query-pagination-next /-->
+<!-- wp:query-pagination-next {"label":"[PRÓXIMA]"} /-->
 <!-- /wp:query-pagination -->
 
 <!-- wp:paragraph {"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em"}},"textColor":"foreground-muted","fontSize":"small"} -->
 <p class="has-foreground-muted-color has-text-color has-small-font-size" style="letter-spacing:0.1em;text-transform:uppercase">// BUSCANDO_ALGO?</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"Pesquisar artigos","showLabel":false,"placeholder":"buscar_artigos\u003e","buttonText":"[BUSCAR]","buttonPosition":"button-inside","style":{"border":{"radius":"0px","width":"1px"}},"fontSize":"small","borderColor":"border"} /--></div>
+<!-- wp:search {"label":"Pesquisar artigos","showLabel":false,"placeholder":"Digite um assunto","buttonText":"[BUSCAR]","buttonPosition":"button-inside"} /--></div>
 <!-- /wp:query --></main>
 <!-- /wp:group -->
 

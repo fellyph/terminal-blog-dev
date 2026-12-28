@@ -1,74 +1,47 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
-	<div class="wp-block-group alignwide" style="margin-bottom:var(--wp--preset--spacing--60)">
-		<!-- wp:paragraph {"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em"}},"textColor":"foreground-muted","fontSize":"small"} -->
-		<p class="has-foreground-muted-color has-text-color has-small-font-size" style="letter-spacing:0.1em;text-transform:uppercase">// ARTIGOS_RECENTES</p>
-		<!-- /wp:paragraph -->
+<!-- wp:group {"tagName":"main","className":"terminal-index","layout":{"type":"constrained"}} -->
+<main class="wp-block-group terminal-index">
+<!-- wp:heading {"level":1,"align":"wide"} -->
+<h1 class="wp-block-heading alignwide">Artigos</h1>
+<!-- /wp:heading -->
 
-		<!-- wp:heading {"level":1,"style":{"typography":{"textTransform":"uppercase"}}} -->
-		<h1 class="wp-block-heading" style="text-transform:uppercase">ÍNDICE_DO_BLOG</h1>
-		<!-- /wp:heading -->
+<!-- wp:query {"queryId":1,"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide"} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"layout":{"type":"grid","columnCount":2},"style":{"spacing":{"blockGap":"var:preset|spacing|60"}}} -->
+<!-- wp:group {"className":"is-style-terminal-entry","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-terminal-entry">
+<!-- wp:group {"className":"terminal-entry-meta","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group terminal-entry-meta">
+<!-- wp:post-date {"format":"d/m/Y","fontSize":"small"} /-->
+<!-- wp:post-terms {"term":"category","separator":" · ","fontSize":"small"} /-->
+</div>
+<!-- /wp:group -->
 
-		<!-- wp:paragraph {"textColor":"foreground-muted"} -->
-		<p class="has-foreground-muted-color has-text-color">Artigos publicados no blog.</p>
-		<!-- /wp:paragraph -->
-	</div>
-	<!-- /wp:group -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"large"} /-->
 
-	<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide"} -->
-	<div class="wp-block-query alignwide">
-		<!-- wp:post-template {"layout":{"type":"default"}} -->
-			<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}},"border":{"bottom":{"color":"var:preset|color|border","width":"1px"}}},"layout":{"type":"default"}} -->
-			<div class="wp-block-group" style="border-bottom-color:var(--wp--preset--color--border);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)">
-				<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-				<div class="wp-block-group">
-					<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-					<div class="wp-block-group">
-						<!-- wp:paragraph {"style":{"typography":{"textTransform":"uppercase"}},"textColor":"foreground-muted","fontSize":"small"} -->
-						<p class="has-foreground-muted-color has-text-color has-small-font-size" style="text-transform:uppercase">ID:</p>
-						<!-- /wp:paragraph -->
+<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"x-large"} /-->
 
-						<!-- wp:post-date {"format":"0xYmd","style":{"typography":{"textTransform":"uppercase"}},"textColor":"primary","fontSize":"small"} /-->
-					</div>
-					<!-- /wp:group -->
+<!-- wp:post-excerpt {"excerptLength":20,"textColor":"foreground-muted","fontSize":"medium"} /-->
 
-					<!-- wp:post-terms {"term":"category","style":{"typography":{"textTransform":"uppercase"}},"fontSize":"small"} /-->
-				</div>
-				<!-- /wp:group -->
+<!-- wp:read-more {"content":"[LER_ARTIGO]","fontSize":"small"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
 
-				<!-- wp:post-title {"level":2,"isLink":true,"style":{"typography":{"fontSize":"1.5rem","textTransform":"uppercase"}}} /-->
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous {"label":"[ANTERIOR]"} /-->
 
-				<!-- wp:post-excerpt {"excerptLength":30,"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}},"textColor":"foreground-muted"} /-->
+<!-- wp:query-pagination-numbers /-->
 
-				<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-				<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--30)">
-					<!-- wp:read-more {"content":"[LER_ARTIGO]","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.05em"}},"fontSize":"small"} /-->
-				</div>
-				<!-- /wp:group -->
-			</div>
-			<!-- /wp:group -->
-		<!-- /wp:post-template -->
+<!-- wp:query-pagination-next {"label":"[PRÓXIMA]"} /-->
+<!-- /wp:query-pagination -->
 
-		<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
-		<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)">
-			<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
-				<!-- wp:query-pagination-previous {"label":"[ANTERIORES]"} /-->
-				<!-- wp:query-pagination-numbers /-->
-				<!-- wp:query-pagination-next {"label":"[PRÓXIMOS]"} /-->
-			<!-- /wp:query-pagination -->
-		</div>
-		<!-- /wp:group -->
-
-		<!-- wp:query-no-results -->
-			<!-- wp:paragraph {"textColor":"warning"} -->
-			<p class="has-warning-color has-text-color">Nenhum artigo encontrado. Use a busca para encontrar outro assunto.</p>
-			<!-- /wp:paragraph -->
-		<!-- /wp:query-no-results -->
-	</div>
-	<!-- /wp:query -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nenhum artigo encontrado. Use a busca para encontrar outro assunto.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
 </main>
 <!-- /wp:group -->
 

@@ -16,69 +16,20 @@
 	/* ----------------------------------------
 	   Spacing
 	   ---------------------------------------- */
-	--space-2xs: 0.125rem; /* 2px */
 	--space-xs: 0.25rem;   /* 4px */
 	--space-sm: 0.5rem;    /* 8px */
 	--space-md: 0.75rem;   /* 12px */
 	--space-lg: 1rem;      /* 16px */
-	--space-xl: 1.5rem;    /* 24px */
-	--space-2xl: 2rem;     /* 32px */
-
-	/* ----------------------------------------
-	   Border Radius
-	   ---------------------------------------- */
-	--radius-sm: 0.125rem; /* 2px */
-	--radius-md: 0.25rem;  /* 4px */
-	--radius-lg: 0.5rem;   /* 8px */
-	--radius-full: 50%;
 
 	/* ----------------------------------------
 	   Typography
 	   ---------------------------------------- */
-	--letter-spacing-tight: -0.1em;
-	--letter-spacing-snug: -0.05em;
-	--letter-spacing-normal: 0;
 	--letter-spacing-wide: 0.05em;
-	--letter-spacing-wider: 0.1em;
 
 	/* ----------------------------------------
 	   Transitions & Animations
 	   ---------------------------------------- */
-	--transition-fast: 0.15s ease;
-	--transition-base: 0.2s ease;
 	--transition-slow: 0.3s ease;
-
-	--animation-cursor: 1s step-end infinite;
-	--animation-status: 2s ease-in-out infinite;
-	--animation-flicker: 4s ease-in-out infinite;
-	--animation-scanline: 8s linear infinite;
-
-	/* ----------------------------------------
-	   Element Sizes
-	   ---------------------------------------- */
-	--cursor-width-block: 10px;
-	--cursor-width-line: 2px;
-	--cursor-height: 1.2em;
-
-	--button-size-sm: 12px;
-	--scanline-height: 100px;
-
-	--widget-max-width: 320px;
-	--file-meta-min-width: 280px;
-
-	/* ----------------------------------------
-	   Shadows
-	   ---------------------------------------- */
-	--shadow-glow-sm: 0 0 5px var(--theme-glow);
-	--shadow-glow-md: 0 0 10px var(--theme-glow);
-	--shadow-glow-lg: 0 0 15px var(--theme-glow);
-	--shadow-glow-xl: 0 0 20px var(--theme-glow);
-
-	--shadow-text-glow: 0 0 5px var(--theme-glow), 0 0 10px var(--theme-glow-subtle), 0 0 20px var(--theme-glow-minimal);
-	--shadow-text-glow-strong: 0 0 5px var(--theme-glow-strong), 0 0 15px var(--theme-glow), 0 0 30px var(--theme-glow-subtle);
-
-	--shadow-border-glow: 0 0 10px var(--theme-glow-subtle), inset 0 0 10px var(--theme-glow-minimal);
-	--shadow-border-glow-hover: 0 0 20px var(--theme-glow-subtle), inset 0 0 15px var(--theme-glow-minimal);
 
 	/* Standard scrollbar theming (>= 3:1 contrast against track and canvas) */
 	--scrollbar-thumb: var(--theme-fg-muted);
@@ -86,6 +37,11 @@
 	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 	scrollbar-width: thin;
 
+}
+
+::selection {
+	background: var(--theme-primary);
+	color: var(--theme-bg);
 }
 
 /* Apply theme variables to body */
@@ -109,31 +65,6 @@ body {
 	min-height: 44px;
 }
 
-.terminal-site-brand {
-	min-width: 0;
-}
-
-.terminal-site-header__primary .wp-block-site-title {
-	overflow-wrap: anywhere;
-}
-
-.terminal-site-header__secondary {
-	align-items: center;
-}
-
-.terminal-topic-index .wp-block-categories-list {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-sm, 0.5rem);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.terminal-topic-index .wp-block-categories-list li {
-	margin: 0;
-}
-
 /* Theme Toggle Button */
 .theme-toggle {
 	display: inline-flex;
@@ -141,7 +72,7 @@ body {
 	gap: 0;
 	background: transparent;
 	border: 1px solid var(--theme-primary);
-	border-radius: var(--radius-sm);
+	border-radius: 0;
 	padding: var(--space-xs) var(--space-sm);
 	font-family: var(--wp--preset--font-family--monospace);
 	font-size: var(--wp--preset--font-size--small, 0.875rem);
@@ -149,47 +80,6 @@ body {
 	cursor: pointer;
 	text-transform: uppercase;
 	letter-spacing: var(--letter-spacing-wide);
-}
-
-.theme-toggle__label {
-	color: var(--theme-fg-muted);
-}
-
-.theme-toggle__value {
-	color: var(--theme-primary);
-	font-weight: 700;
-	min-width: 3.5em;
-	text-align: center;
-}
-
-@media (max-width: 781px) {
-
-	.terminal-site-header__secondary {
-		flex-wrap: nowrap !important;
-	}
-
-	.terminal-site-brand {
-		flex: 1 1 auto;
-	}
-
-	.terminal-site-header__primary .terminal-site-brand {
-		flex-basis: 100%;
-		flex-wrap: wrap !important;
-	}
-
-	.terminal-site-header__primary .theme-toggle-wrapper,
-	.terminal-site-header__secondary .wp-block-navigation {
-		flex: 0 0 auto;
-	}
-
-	.terminal-site-header__secondary .wp-block-search {
-		flex: 1 1 auto;
-		width: auto;
-	}
-
-	.terminal-site-header__secondary .wp-block-search__input {
-		min-width: 0;
-	}
 }
 
 .theme-toggle.switching {
@@ -204,14 +94,6 @@ body {
 
 [data-theme="light"] .terminal-site-header .has-foreground-color {
 	color: var(--theme-fg) !important;
-}
-
-[data-theme="light"] .terminal-site-header .theme-toggle__label {
-	color: var(--theme-fg-muted);
-}
-
-[data-theme="light"] .terminal-site-header .theme-toggle__value {
-	color: var(--theme-primary);
 }
 
 /* Toggle animation */
@@ -236,13 +118,15 @@ body {
 /* ----------------------------------------
    Featured Image - 16:9 Aspect Ratio Crop
    ---------------------------------------- */
-.wp-block-post-featured-image {
-	overflow: hidden;
-	border-radius: var(--radius-md);
-}
 
 .wp-block-post-featured-image a {
 	display: block;
+}
+
+/* Imagens antigas trazem largura fixa e vazavam em telas estreitas. */
+:where(.entry-content) img {
+	max-width: 100%;
+	height: auto;
 }
 
 .wp-block-post-featured-image img {
@@ -258,444 +142,22 @@ body {
 }
 
 /* ----------------------------------------
-   CRT Scanline Effect (Full Page)
-   ---------------------------------------- */
-.crt-effect::after {
-	content: "";
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background:
-		repeating-linear-gradient(0deg, var(--theme-scanline), var(--theme-scanline) 1px, transparent 1px, transparent 2px),
-		repeating-linear-gradient(90deg, var(--theme-glow-bg), var(--theme-glow-bg) 1px, transparent 1px, transparent 3px);
-	pointer-events: none;
-	z-index: 9999;
-}
-
-/* CRT Subtle Effect (less intense) */
-.crt-effect-subtle::after {
-	content: "";
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background: repeating-linear-gradient(0deg, var(--theme-scanline-subtle), var(--theme-scanline-subtle) 1px, transparent 1px, transparent 2px);
-	pointer-events: none;
-	z-index: 9999;
-}
-
-/* Light mode specific adjustments */
-[data-theme="light"] .crt-effect::after,
-[data-theme="light"] .crt-effect-subtle::after {
-	background: repeating-linear-gradient(0deg, var(--theme-scanline-subtle), var(--theme-scanline-subtle) 1px, transparent 1px, transparent 2px);
-}
-
-.crt-scanline-scroll::before {
-	content: "";
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: var(--scanline-height);
-	background: linear-gradient(to bottom, transparent, var(--theme-glow-minimal), transparent);
-	animation: scanline-scroll var(--animation-scanline);
-	pointer-events: none;
-	z-index: 9998;
-}
-
-[data-theme="light"] .crt-scanline-scroll::before {
-	background: linear-gradient(to bottom, transparent, var(--theme-glow-bg), transparent);
-}
-
-/* ----------------------------------------
-   Phosphor Glow Text Effect
-   ---------------------------------------- */
-.phosphor-glow {
-	text-shadow: var(--shadow-text-glow);
-}
-
-.phosphor-glow-strong {
-	text-shadow: var(--shadow-text-glow-strong);
-}
-
-/* Apply glow to headings */
-.has-primary-color,
-.wp-block-heading {
-	text-shadow: var(--shadow-glow-sm);
-}
-
-[data-theme="light"] .phosphor-glow,
-[data-theme="light"] .has-primary-color,
-[data-theme="light"] .wp-block-heading {
-	text-shadow: 0 0 1px rgba(22, 96, 9, 0.3);
-}
-
-/* ----------------------------------------
-   Heading Hierarchy - Size & Weight Cascade
-   Override WP-generated fluid clamp values
-   ---------------------------------------- */
-
-h4.wp-block-heading,
-h4.wp-block-post-title {
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: 600;
-	letter-spacing: 0.01em;
-	line-height: 1.35;
-}
-
-h5.wp-block-heading {
-	font-size: var(--wp--preset--font-size--medium);
-}
-
-h6.wp-block-heading {
-	font-size: var(--wp--preset--font-size--small);
-}
-
-/* ----------------------------------------
-   Terminal Border Glow
-   ---------------------------------------- */
-.terminal-border {
-	border: 1px solid var(--theme-primary);
-	box-shadow: var(--shadow-border-glow);
-}
-
-[data-theme="light"] .terminal-border {
-	box-shadow: var(--shadow-glow-sm);
-}
-
-.terminal-border:hover {
-	box-shadow: var(--shadow-border-glow-hover);
-}
-
-/* Legacy class support */
-.terminal-cursor::after {
-	content: "_";
-	animation: cursor-blink var(--animation-cursor);
-	color: var(--theme-primary);
-}
-
-/* Block Cursor - Full rectangle */
-.cursor-block {
-	display: inline-block;
-	width: var(--cursor-width-block);
-	height: var(--cursor-height);
-	background-color: var(--theme-primary);
-	margin-left: var(--cursor-width-line);
-	vertical-align: text-bottom;
-	animation: cursor-blink var(--animation-cursor);
-	box-shadow: var(--shadow-glow-sm);
-}
-
-/* Scrolling Scanline Animation */
-@keyframes scanline-scroll {
-
-	0% {
-		transform: translateY(-100%);
-	}
-
-	100% {
-		transform: translateY(100vh);
-	}
-}
-
-.terminal-cursor-block .cursor-block {
-	display: inline-block;
-}
-
-/* Underscore Cursor - Classic terminal */
-.cursor-underscore {
-	color: var(--theme-primary);
-	animation: cursor-blink var(--animation-cursor);
-	text-shadow: var(--shadow-glow-sm);
-}
-
-.terminal-cursor-underscore {
-	font-family: var(--wp--preset--font-family--monospace);
-	color: var(--theme-primary);
-}
-
-/* Line Cursor - Thin vertical line */
-.cursor-line {
-	display: inline-block;
-	width: var(--cursor-width-line);
-	height: 1em;
-	background-color: var(--theme-primary);
-	margin-left: var(--cursor-width-line);
-	vertical-align: text-bottom;
-	animation: cursor-blink var(--animation-cursor);
-	box-shadow: var(--shadow-glow-sm);
-}
-
-.terminal-cursor-line {
-	font-family: var(--wp--preset--font-family--monospace);
-	color: var(--theme-primary);
-}
-
-/* Utility classes for adding cursors to any element */
-.has-cursor-block::after {
-	content: "";
-	display: inline-block;
-	width: var(--cursor-width-block);
-	height: var(--cursor-height);
-	background-color: var(--theme-primary);
-	margin-left: var(--space-xs);
-	vertical-align: text-bottom;
-	animation: cursor-blink var(--animation-cursor);
-	box-shadow: var(--shadow-glow-sm);
-}
-
-.has-cursor-underscore::after {
-	content: "_";
-	color: var(--theme-primary);
-	animation: cursor-blink var(--animation-cursor);
-	text-shadow: var(--shadow-glow-sm);
-}
-
-.has-cursor-line::after {
-	content: "";
-	display: inline-block;
-	width: var(--cursor-width-line);
-	height: 1em;
-	background-color: var(--theme-primary);
-	margin-left: var(--cursor-width-line);
-	vertical-align: text-bottom;
-	animation: cursor-blink var(--animation-cursor);
-	box-shadow: var(--shadow-glow-sm);
-}
-
-.typing-effect {
-	overflow: hidden;
-	white-space: nowrap;
-	animation: typing 2s steps(30, end);
-}
-
-/* ----------------------------------------
-   Terminal Cursor Animations
-   ---------------------------------------- */
-
-/* Base blink animation */
-@keyframes cursor-blink {
-
-	0%,
-	100% {
-		opacity: 1;
-	}
-
-	50% {
-		opacity: 0;
-	}
-}
-
-.typing-effect.has-cursor-block::after,
-.typing-effect.has-cursor-underscore::after,
-.typing-effect.has-cursor-line::after {
-	animation: cursor-blink var(--animation-cursor);
-}
-
-/* ----------------------------------------
-   Terminal Window Pattern Styles
-   ---------------------------------------- */
-.terminal-window {
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-lg);
-	overflow: hidden;
-}
-
-.terminal-window-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: var(--space-sm) var(--space-lg);
-	background: var(--theme-bg-alt);
-	border-bottom: 1px solid var(--theme-border);
-}
-
-.terminal-window-buttons {
-	display: flex;
-	gap: var(--space-sm);
-}
-
-.terminal-window-button {
-	width: var(--button-size-sm);
-	height: var(--button-size-sm);
-	border-radius: var(--radius-full);
-}
-
-.terminal-window-button--close {
-	background: var(--theme-error);
-}
-
-.terminal-window-button--minimize {
-	background: var(--theme-warning);
-}
-
-.terminal-window-button--maximize {
-	background: var(--theme-primary);
-}
-
-.terminal-window-content {
-	padding: var(--space-lg);
-	background: var(--theme-bg);
-}
-
-/* ----------------------------------------
-   Post Card Layout & Spacing
-   ---------------------------------------- */
-.wp-block-post {
-	position: relative;
-	overflow: hidden;
-}
-
-/* Typing animation for text reveal effect */
-@keyframes typing {
-
-	from {
-		width: 0;
-	}
-
-	to {
-		width: 100%;
-	}
-}
-
-/* Equal-height cards with consistent internal layout */
-.wp-block-post > .wp-block-group {
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-}
-
-/* Push the read-more link to the bottom */
-.wp-block-post .wp-block-read-more {
-	margin-top: auto;
-	padding-top: var(--space-md);
-}
-
-/* Consistent spacing between card elements */
-.wp-block-post .wp-block-post-title {
-	margin-top: var(--space-md);
-	margin-bottom: 0;
-	text-shadow: none;
-}
-
-.wp-block-post .wp-block-post-excerpt {
-	margin-top: var(--space-sm);
-	margin-bottom: 0;
-	flex: 1;
-}
-
-/* ----------------------------------------
    Navigation Enhancements
    ---------------------------------------- */
 .wp-block-navigation .wp-block-navigation-item__content:hover {
 	color: var(--theme-primary);
-	text-shadow: var(--shadow-glow-sm);
-}
-
-/* ----------------------------------------
-   Button Enhancements
-   ---------------------------------------- */
-.wp-block-button__link {
-	transition: transform var(--transition-base);
-}
-
-.wp-block-button__link:hover {
-	box-shadow: var(--shadow-glow-lg);
-	transform: translateY(-1px);
-}
-
-.wp-block-button__link:active {
-	transform: translateY(0);
-}
-
-/* ----------------------------------------
-   Search Block Styling
-   ---------------------------------------- */
-.wp-block-search,
-.wp-block-search__inside-wrapper {
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-	border: 1px solid var(--theme-primary) !important;
-	border-radius: var(--radius-md) !important;
-}
-
-.terminal-site-header__secondary .wp-block-search {
-	min-width: 0;
-	width: min(100%, 22rem);
-}
-
-.wp-block-search .wp-block-search__inside-wrapper {
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-	border: 1px solid var(--theme-primary) !important;
-	border-radius: var(--radius-md) !important;
-}
-
-input.wp-block-search__input,
-.wp-block-search input {
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg) !important;
-	border: none !important;
-	box-shadow: none !important;
-	-webkit-appearance: none !important;
-	appearance: none !important;
-}
-
-.wp-block-search input:focus {
-	outline: none !important;
-	box-shadow: none !important;
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-}
-
-.wp-block-search__inside-wrapper:focus-within {
-	border-color: var(--theme-primary) !important;
-	box-shadow: 0 0 8px var(--theme-glow) !important;
-}
-
-[data-theme="light"] .terminal-site-header .wp-block-search__inside-wrapper,
-[data-theme="light"] .terminal-site-header .wp-block-search {
-	border-color: var(--theme-border) !important;
-	background: var(--theme-bg) !important;
-}
-
-.wp-block-search__input::placeholder {
-	color: var(--theme-fg-muted) !important;
-	text-transform: uppercase;
-	opacity: 1 !important;
-}
-
-[data-theme="light"] .terminal-site-header .wp-block-search__input::placeholder {
-	color: var(--theme-fg-muted) !important;
-}
-
-.wp-block-search__button {
-	background: transparent !important;
-	background-color: transparent !important;
-	color: var(--theme-primary) !important;
-	border: none !important;
-	border-left: 1px solid var(--theme-border) !important;
-}
-
-button.wp-block-search__button {
-	background: transparent !important;
-	background-color: transparent !important;
-	color: var(--theme-primary) !important;
-	border: none !important;
-	border-left: 1px solid var(--theme-border) !important;
 }
 
 /* ----------------------------------------
    Code Block Enhancements
    ---------------------------------------- */
+.wp-block-preformatted {
+	overflow-x: auto;
+}
+
 .wp-block-code code,
 .wp-block-preformatted pre {
 	color: var(--theme-primary);
-	text-shadow: 0 0 2px var(--theme-glow-subtle);
 }
 
 /* ----------------------------------------
@@ -729,383 +191,17 @@ button.wp-block-search__button {
 /* ----------------------------------------
    Form Element Styling
    ---------------------------------------- */
-input[type="text"],
-input[type="email"],
-input[type="url"],
-input[type="password"],
-input[type="search"] {
-	background: var(--theme-bg);
-	color: var(--theme-fg);
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-md);
-	padding: var(--space-sm) var(--space-lg);
-	font-family: var(--wp--preset--font-family--primary);
-}
-
-input[type="search"].wp-block-search__input,
-.wp-block-search input[type="search"] {
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg) !important;
-	border: none !important;
-	box-shadow: none !important;
-	-webkit-appearance: none !important;
-	appearance: none !important;
-}
-
-textarea {
-	background: var(--theme-bg);
-	color: var(--theme-fg);
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-md);
-	padding: var(--space-sm) var(--space-lg);
-	font-family: var(--wp--preset--font-family--primary);
-}
-
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="url"]:focus,
-input[type="password"]:focus,
-input[type="search"]:focus {
-	border-color: var(--theme-primary);
-	box-shadow: var(--shadow-glow-sm);
-	outline: none;
-}
-
-textarea:focus {
-	border-color: var(--theme-primary);
-	box-shadow: var(--shadow-glow-sm);
-	outline: none;
-}
-
-/* ----------------------------------------
-   Comment Form Styling
-   ---------------------------------------- */
-.comment-form label {
-	text-transform: uppercase;
-	font-size: var(--wp--preset--font-size--small);
-	letter-spacing: var(--letter-spacing-wide);
-	color: var(--theme-fg-muted);
-}
-
-.comment-form .submit {
-	background: transparent;
-	color: var(--theme-primary);
-	border: 1px solid var(--theme-primary);
-	padding: var(--space-sm) var(--space-xl);
-	text-transform: uppercase;
-	letter-spacing: var(--letter-spacing-wide);
-	cursor: pointer;
-}
-
-.comment-form .submit:hover {
-	background: var(--theme-primary);
-	color: var(--theme-bg);
-	box-shadow: var(--shadow-glow-md);
-}
-
-/* ----------------------------------------
-   System Status Widget
-   ---------------------------------------- */
-.system-status-widget {
-	max-width: var(--widget-max-width);
-}
-
-.status-indicator-online {
-	animation: status-blink var(--animation-status);
-}
-
-.system-status-widget .has-primary-color {
-	text-shadow: var(--shadow-glow-sm);
-}
-
-/* ASCII Progress Bars */
-.system-status-widget .wp-block-group p span.has-primary-color {
-	letter-spacing: var(--letter-spacing-tight);
-}
-
-/* ----------------------------------------
-   Terminal Comments Styling
-   ---------------------------------------- */
-
-/* Comment headings - enforce hierarchy under post title h1 */
-.wp-block-comments-title,
-.comment-reply-title {
-	font-size: 1.25rem;
-	letter-spacing: 0.02em;
-}
-
-.wp-block-post-comments-form h3 {
-	font-size: 1.25rem;
-	letter-spacing: 0.02em;
-}
-
-.terminal-comments .wp-block-comment-author-name {
-	font-family: var(--wp--preset--font-family--monospace);
-}
-
-.terminal-comments .wp-block-comment-author-name::before {
-	content: "<";
-	color: var(--theme-fg-muted);
-}
-
-.terminal-comments .wp-block-comment-author-name::after {
-	content: ">";
-	color: var(--theme-fg-muted);
-}
-
-.terminal-comments .wp-block-comment-content {
-	font-family: var(--wp--preset--font-family--primary);
-}
-
-.terminal-comments .comment-reply-link {
-	color: var(--theme-primary);
-	text-decoration: none;
-	text-transform: uppercase;
-	font-size: var(--wp--preset--font-size--small);
-	letter-spacing: var(--letter-spacing-wide);
-}
-
-.terminal-comments .comment-reply-link::before {
-	content: "[";
-}
-
-.terminal-comments .comment-reply-link::after {
-	content: "]";
-}
-
-.terminal-comments .comment-reply-link:hover {
-	text-shadow: var(--shadow-glow-sm);
-}
-
-/* Nested comment replies */
-.terminal-comments .children {
-	margin-left: var(--space-xl);
-	padding-left: var(--space-lg);
-	border-left: 1px dashed var(--theme-border);
-}
-
-.terminal-comments .children .terminal-comment::before {
-	content: "└── ";
-	color: var(--theme-fg-muted);
-	font-family: var(--wp--preset--font-family--monospace);
-	position: absolute;
-	left: calc(var(--space-xl) * -1);
-}
-
-/* Author/Admin comment highlight */
-.terminal-comments .bypostauthor > .terminal-comment {
-	border-left: 2px solid var(--theme-primary);
-}
-
-@keyframes status-blink {
-
-	0%,
-	100% {
-		opacity: 1;
-	}
-
-	50% {
-		opacity: 0.5;
-	}
-}
-
-/* Comment form terminal styling */
-.wp-block-post-comments-form .comment-form {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-lg);
-}
-
-.wp-block-post-comments-form .comment-form label {
-	display: block;
-	text-transform: uppercase;
-	font-size: var(--wp--preset--font-size--small);
-	letter-spacing: var(--letter-spacing-wide);
-	color: var(--theme-primary);
-	margin-bottom: var(--space-xs);
-	font-family: var(--wp--preset--font-family--monospace);
-}
-
-.wp-block-post-comments-form .comment-form label::before {
-	content: "> ";
-}
-
-.wp-block-post-comments-form .comment-form .comment-form-comment label::after {
-	content: ":";
-}
-
-.wp-block-post-comments-form .comment-form input,
-.wp-block-post-comments-form .comment-form textarea {
-	width: 100%;
-	background: var(--theme-bg);
-	color: var(--theme-fg);
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-md);
+:is(input:is([type="text"], [type="email"], [type="url"], [type="password"], [type="search"]), textarea) {
 	padding: var(--space-md) var(--space-lg);
+	border: 1px solid var(--theme-border);
+	border-radius: 0;
+	background: var(--theme-bg);
+	color: var(--theme-fg);
 	font-family: var(--wp--preset--font-family--primary);
 }
 
-.wp-block-post-comments-form .comment-form input:focus,
-.wp-block-post-comments-form .comment-form textarea:focus {
+:is(input, textarea):focus {
 	border-color: var(--theme-primary);
-	box-shadow: var(--shadow-glow-sm);
-	outline: none;
-}
-
-.wp-block-post-comments-form .form-submit .submit {
-	background: transparent;
-	color: var(--theme-primary);
-	border: 1px solid var(--theme-primary);
-	border-radius: var(--radius-md);
-	padding: var(--space-md) var(--space-2xl);
-	text-transform: uppercase;
-	letter-spacing: var(--letter-spacing-wide);
-	font-family: var(--wp--preset--font-family--primary);
-	cursor: pointer;
-}
-
-.wp-block-post-comments-form .form-submit .submit::before {
-	content: "[";
-}
-
-.wp-block-post-comments-form .form-submit .submit::after {
-	content: "]";
-}
-
-.wp-block-post-comments-form .form-submit .submit:hover {
-	background: var(--theme-primary);
-	color: var(--theme-bg);
-	box-shadow: var(--shadow-glow-lg);
-}
-
-/* ----------------------------------------
-   ASCII Art Header
-   ---------------------------------------- */
-.ascii-art-header {
-	overflow-x: auto;
-	text-align: center;
-}
-
-.ascii-art {
-	display: inline-block;
-	margin: 0 auto;
-	padding: 0;
-	font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-	color: var(--theme-primary);
-	background: transparent;
-	border: none;
-	line-height: 1.1;
-	white-space: pre;
-	text-align: left;
-	overflow: visible;
-	text-shadow:
-		0 0 5px var(--theme-glow),
-		0 0 10px var(--theme-glow-subtle);
-}
-
-/* Large ASCII art (full banner) */
-.ascii-art--large {
-	font-size: clamp(0.35rem, 1.2vw, 0.75rem);
-	letter-spacing: var(--letter-spacing-snug);
-}
-
-/* Medium ASCII art (compact logo) */
-.ascii-art--medium {
-	font-size: clamp(0.6rem, 2vw, 1.2rem);
-	letter-spacing: var(--letter-spacing-normal);
-}
-
-/* Small ASCII art (figlet style) */
-.ascii-art--small {
-	font-size: clamp(0.4rem, 1.5vw, 0.65rem);
-	letter-spacing: -0.02em;
-}
-
-/* Compact variant - hide on small screens */
-.ascii-art-header--compact {
-	display: none;
-}
-
-/* Simple variant - hide by default, show on very small screens */
-.ascii-art-header--simple {
-	display: none;
-}
-
-/* Light mode adjustments */
-[data-theme="light"] .ascii-art {
-	text-shadow: 0 0 3px var(--theme-glow), 0 0 1px rgba(22, 96, 9, 0.5);
-}
-
-/* Hover animation */
-.ascii-art-header:hover .ascii-art {
-	text-shadow:
-		0 0 10px var(--theme-glow-strong),
-		0 0 20px var(--theme-glow),
-		0 0 30px var(--theme-glow-subtle);
-}
-
-[data-theme="light"] .ascii-art-header:hover .ascii-art {
-	text-shadow: var(--shadow-glow-sm);
-}
-
-.ascii-art--animated {
-	animation: ascii-flicker var(--animation-flicker);
-}
-
-/* Scanline effect specifically for ASCII art */
-.ascii-art-header--scanlines .ascii-art::after {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: repeating-linear-gradient(0deg, transparent, transparent 1px, var(--theme-scanline-subtle) 1px, var(--theme-scanline-subtle) 2px);
-	pointer-events: none;
-}
-
-/* ----------------------------------------
-   Category Archive / Directory Listing
-   ---------------------------------------- */
-.terminal-directory-listing {
-	font-family: var(--wp--preset--font-family--monospace);
-}
-
-.terminal-directory-listing .directory-header {
-	background: linear-gradient(to bottom, var(--theme-glow-bg) 0%, transparent 100%);
-}
-
-.terminal-directory-listing .directory-path {
-	font-family: var(--wp--preset--font-family--monospace);
-}
-
-/* File entry row hover effect */
-.terminal-directory-listing .file-entry:hover {
-	background-color: var(--theme-glow-bg);
-	border-bottom-color: var(--theme-primary);
-}
-
-/* File meta columns alignment */
-.terminal-directory-listing .file-meta-left {
-	min-width: var(--file-meta-min-width);
-	gap: var(--space-xl);
-}
-
-/* File info section */
-.terminal-directory-listing .file-info {
-	flex: 1;
-	gap: 0;
-}
-
-/* Empty directory state */
-.terminal-directory-listing .empty-directory {
-	background: rgba(255, 170, 0, 0.05);
-}
-
-/* Pagination in directory footer */
-.terminal-directory-listing .wp-block-query-pagination {
-	gap: var(--space-sm);
 }
 
 /* ----------------------------------------
@@ -1139,40 +235,6 @@ textarea:focus {
 	transition: opacity 0.1s;
 }
 
-.terminal-comments .wp-block-comment-reply-link a::before {
-	content: "[";
-}
-
-.terminal-comments .wp-block-comment-reply-link a::after {
-	content: "]";
-}
-
-/* Responsive behavior */
-@media (max-width: 900px) {
-
-	.ascii-art-header:not(.ascii-art-header--compact):not(.ascii-art-header--simple) {
-		display: none;
-	}
-
-	.ascii-art-header--compact {
-		display: block;
-	}
-}
-
-@media (max-width: 500px) {
-
-	.ascii-art-header--compact {
-		display: none;
-	}
-
-	.ascii-art-header--simple {
-		display: block;
-	}
-
-	.ascii-art--small {
-		font-size: 0.35rem;
-	}
-}
 
 .wp-block-site-logo:hover a::before,
 .wp-block-site-logo:hover a::after {
@@ -1183,34 +245,6 @@ textarea:focus {
 	animation: glitch-channel-r 0.3s steps(2) infinite;
 }
 
-/* Animation for boot sequence effect */
-@keyframes ascii-flicker {
-
-	0%,
-	100% {
-		opacity: 1;
-	}
-
-	92% {
-		opacity: 1;
-	}
-
-	93% {
-		opacity: 0.8;
-	}
-
-	94% {
-		opacity: 1;
-	}
-
-	96% {
-		opacity: 0.9;
-	}
-
-	97% {
-		opacity: 1;
-	}
-}
 
 .wp-block-site-logo:hover a::after {
 	animation: glitch-channel-b 0.3s steps(2) infinite;
@@ -1249,33 +283,20 @@ body.single-post::before {
 }
 
 /* ----------------------------------------
-   Post Card Link Feedback
-   ---------------------------------------- */
-.wp-block-post .wp-block-read-more:hover {
-	color: var(--theme-primary);
-	text-shadow: var(--shadow-glow-sm);
-}
-
-.wp-block-post .wp-block-post-excerpt,
-.wp-block-post .wp-block-post-excerpt__excerpt {
-	text-shadow: none;
-}
-
-[data-theme="light"] .wp-block-post .wp-block-post-title {
-	text-shadow: 0 0 1px rgba(22, 96, 9, 0.25);
-}
-
-[data-theme="light"] .wp-block-post .wp-block-post-excerpt,
-[data-theme="light"] .wp-block-post .wp-block-post-excerpt__excerpt {
-	text-shadow: none;
-}
-
-/* ----------------------------------------
    Code Blocks as Terminal Windows
    ---------------------------------------- */
 
-pre.wp-block-code code {
-	text-shadow: 0 0 4px var(--theme-glow-subtle), 0 0 10px var(--theme-glow-minimal);
+/* A janela é a única área de rolagem. Antes o texto rolava dentro de outra
+   caixa e exigia um segundo Tab, sem sair do lugar no primeiro. */
+pre.wp-block-code > span,
+pre.wp-block-code > code,
+pre.wp-block-code > span > code {
+	overflow: visible;
+}
+
+pre.wp-block-code > :has(> code:not(.shcb-wrap-lines)) {
+	width: max-content;
+	min-width: 100%;
 }
 
 /* ----------------------------------------
@@ -1313,74 +334,62 @@ pre.wp-block-code code.hljs {
 	color: #2d3d2d;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-
-	.terminal-directory-listing .file-entry {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.5rem;
-	}
-
-	.terminal-directory-listing .file-meta-left {
-		min-width: auto;
-		font-size: var(--wp--preset--font-size--x-small);
-	}
-
-	.terminal-directory-listing .file-info {
-		padding-left: 0;
-		width: 100%;
-	}
-
-	.terminal-directory-listing .file-meta-right {
-		width: 100%;
-		justify-content: flex-start;
-		margin-top: 0.5rem;
-	}
-
-	.terminal-directory-listing .directory-meta {
-		display: none;
-	}
+/* Cores dos exemplos de código. O tema padrão do realce foi feito para fundo
+   claro e deixava textos como #800 quase ilegíveis no tema escuro. */
+pre.wp-block-code .hljs-keyword,
+pre.wp-block-code .hljs-selector-tag,
+pre.wp-block-code .hljs-name,
+pre.wp-block-code .hljs-attr,
+pre.wp-block-code .hljs-doctag,
+pre.wp-block-code .hljs-deletion {
+	color: var(--code-keyword);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-keyword,
-[data-theme="light"] pre.wp-block-code .hljs-selector-tag,
-[data-theme="light"] pre.wp-block-code .hljs-name,
-[data-theme="light"] pre.wp-block-code .hljs-attr {
-	color: #8b2252;
+pre.wp-block-code .hljs-string,
+pre.wp-block-code .hljs-type,
+pre.wp-block-code .hljs-built_in,
+pre.wp-block-code .hljs-selector-id,
+pre.wp-block-code .hljs-selector-attr,
+pre.wp-block-code .hljs-selector-pseudo,
+pre.wp-block-code .hljs-variable,
+pre.wp-block-code .hljs-template-variable,
+pre.wp-block-code .hljs-template-tag,
+pre.wp-block-code .hljs-addition,
+pre.wp-block-code .hljs-link {
+	color: var(--code-string);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-string,
-[data-theme="light"] pre.wp-block-code .hljs-type,
-[data-theme="light"] pre.wp-block-code .hljs-built_in,
-[data-theme="light"] pre.wp-block-code .hljs-selector-id,
-[data-theme="light"] pre.wp-block-code .hljs-selector-attr,
-[data-theme="light"] pre.wp-block-code .hljs-selector-pseudo,
-[data-theme="light"] pre.wp-block-code .hljs-variable,
-[data-theme="light"] pre.wp-block-code .hljs-template-variable {
-	color: #2e7d10;
+pre.wp-block-code .hljs-comment,
+pre.wp-block-code .hljs-quote,
+pre.wp-block-code .hljs-meta {
+	color: var(--code-comment);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-comment,
-[data-theme="light"] pre.wp-block-code .hljs-meta {
-	color: #506050;
+pre.wp-block-code .hljs-number,
+pre.wp-block-code .hljs-literal,
+pre.wp-block-code .hljs-regexp,
+pre.wp-block-code .hljs-bullet {
+	color: var(--code-number);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-number,
-[data-theme="light"] pre.wp-block-code .hljs-literal,
-[data-theme="light"] pre.wp-block-code .hljs-regexp {
-	color: #6f42c1;
+pre.wp-block-code .hljs-title,
+pre.wp-block-code .hljs-section,
+pre.wp-block-code .hljs-selector-class {
+	color: var(--code-title);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-title,
-[data-theme="light"] pre.wp-block-code .hljs-section,
-[data-theme="light"] pre.wp-block-code .hljs-selector-class {
-	color: #1a6b0a;
+pre.wp-block-code .hljs-symbol,
+pre.wp-block-code .hljs-attribute,
+pre.wp-block-code .hljs-code {
+	color: var(--code-symbol);
 }
 
-[data-theme="light"] pre.wp-block-code .hljs-symbol,
-[data-theme="light"] pre.wp-block-code .hljs-attribute {
-	color: #0550ae;
+pre.wp-block-code .hljs-params,
+pre.wp-block-code .hljs-subst,
+pre.wp-block-code .hljs-operator,
+pre.wp-block-code .hljs-punctuation,
+pre.wp-block-code .hljs-property {
+	color: var(--code-text);
 }
 
 [data-theme="light"] .hljs.shcb-line-numbers .shcb-loc::before {
@@ -1388,14 +397,6 @@ pre.wp-block-code code.hljs {
 	color: var(--theme-fg-muted);
 }
 
-/* ----------------------------------------
-   Light Mode - Card Background Differentiation
-   ---------------------------------------- */
-[data-theme="light"] .wp-block-post {
-	background-color: var(--theme-card-bg);
-	border-color: var(--theme-border) !important;
-	box-shadow: var(--theme-card-shadow);
-}
 
 @keyframes glitch-logo {
 
@@ -1528,24 +529,13 @@ pre.wp-block-code code.hljs {
 }
 
 /* ----------------------------------------
-   Light Mode - Stronger Outline Buttons
-   ---------------------------------------- */
-[data-theme="light"] .wp-block-button.is-style-outline .wp-block-button__link {
-	border-width: 2px;
-	font-weight: 600;
-}
-
-[data-theme="light"] pre.wp-block-code code {
-	text-shadow: none;
-}
-
-/* ----------------------------------------
    WCAG 2.2 AA — semantics and interaction
    ---------------------------------------- */
 .wp-site-blocks > * {
 	margin-block-start: 0;
 }
 
+main :where(.wp-block-post-author-biography) a:not(.wp-element-button),
 main p a:not(.wp-element-button),
 main li a:not(.wp-element-button),
 main figcaption a:not(.wp-element-button) {
@@ -1554,37 +544,6 @@ main figcaption a:not(.wp-element-button) {
 	text-underline-offset: 0.18em;
 }
 
-.terminal-topic-index .wp-block-categories-list a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-md);
-	text-decoration: none;
-}
-
-.terminal-comments .wp-block-comment-reply-link a {
-	color: var(--theme-primary);
-	text-decoration: none;
-	text-transform: uppercase;
-	font-size: var(--wp--preset--font-size--small);
-	letter-spacing: var(--letter-spacing-wide);
-}
-
-/* File name link styling */
-.terminal-directory-listing .file-name a {
-	text-decoration: none;
-}
-
-/* File tags styling */
-.terminal-directory-listing .file-tags a {
-	background: var(--theme-glow-minimal);
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-sm);
-	padding: var(--space-2xs) var(--space-sm);
-	text-decoration: none;
-}
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
 	outline: 3px solid #f6c945 !important;
@@ -1608,30 +567,7 @@ main figcaption a:not(.wp-element-button) {
 	text-decoration: underline;
 }
 
-.wp-block-navigation__responsive-container-open,
-.wp-block-navigation__responsive-container-close,
-.theme-toggle,
-.wp-block-query-pagination-previous,
-.wp-block-query-pagination-next,
-.wp-block-search__button {
-	min-width: 44px;
-	min-height: 44px;
-}
-
-.wp-block-search .wp-block-search__button {
-	background: transparent !important;
-	background-color: transparent !important;
-	color: var(--theme-primary) !important;
-	border: none !important;
-	border-left: 1px solid var(--theme-border) !important;
-}
-
-.wp-block-search__button:hover {
-	background: var(--theme-glow-minimal) !important;
-}
-
-[data-theme="light"] .terminal-site-header .has-primary-color,
-[data-theme="light"] .terminal-site-header .wp-block-search__button {
+[data-theme="light"] .terminal-site-header .has-primary-color {
 	color: var(--theme-primary) !important;
 }
 
@@ -1641,11 +577,12 @@ main figcaption a:not(.wp-element-button) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
 }
 
 .theme-toggle:hover {
 	background: var(--theme-glow-minimal);
-	box-shadow: var(--shadow-glow-md);
 }
 
 .theme-toggle:focus {
@@ -1656,42 +593,6 @@ main figcaption a:not(.wp-element-button) {
 [data-theme="light"] .terminal-site-header .theme-toggle {
 	color: var(--theme-primary);
 	border-color: var(--theme-primary);
-}
-
-.wp-block-query-pagination-numbers .page-numbers {
-	padding: var(--space-xs) var(--space-md);
-	border: 1px solid var(--theme-border);
-	border-radius: var(--radius-md);
-	min-width: 44px;
-	min-height: 44px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-}
-
-/* ----------------------------------------
-   Pagination Styling
-   ---------------------------------------- */
-
-.wp-block-query-pagination-numbers .page-numbers:hover,
-.wp-block-query-pagination-numbers .page-numbers.current {
-	border-color: var(--theme-primary);
-	color: var(--theme-primary);
-}
-
-.terminal-directory-listing .wp-block-query-pagination-numbers .page-numbers {
-	font-family: var(--wp--preset--font-family--monospace);
-}
-
-.wp-block-search__input {
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg) !important;
-	border: none !important;
-	box-shadow: none !important;
-	-webkit-appearance: none !important;
-	appearance: none !important;
-	min-height: 44px;
 }
 
 /* ----------------------------------------
@@ -1713,47 +614,6 @@ main figcaption a:not(.wp-element-button) {
 	}
 }
 
-/* High contrast mode */
-@media (prefers-contrast: high) {
-
-	.has-primary-color {
-		text-shadow: none;
-	}
-
-	.wp-block-button__link:hover {
-		box-shadow: none;
-	}
-}
-
-.wp-block-search .wp-block-search__input {
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg) !important;
-	border: none !important;
-	box-shadow: none !important;
-	-webkit-appearance: none !important;
-	appearance: none !important;
-}
-
-.wp-block-search__input:focus {
-	outline: none !important;
-	box-shadow: none !important;
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-}
-
-[data-theme="light"] .terminal-site-header .wp-block-search__input {
-	color: var(--theme-fg) !important;
-	background: var(--theme-bg) !important;
-}
-
-.wp-block-search .wp-block-search__input:focus {
-	outline: none !important;
-	box-shadow: none !important;
-	background: var(--theme-bg) !important;
-	background-color: var(--theme-bg) !important;
-}
-
 /* ----------------------------------------
    Print Styles
    ---------------------------------------- */
@@ -1767,7 +627,6 @@ main figcaption a:not(.wp-element-button) {
 	.has-primary-color,
 	.wp-block-heading {
 		color: #000;
-		text-shadow: none;
 	}
 
 	a {
@@ -1795,27 +654,8 @@ main figcaption a:not(.wp-element-button) {
 	color: var(--theme-primary) !important;
 }
 
-.terminal-topic-index .wp-block-categories-list a:hover {
-	border-color: var(--theme-primary);
-	color: var(--theme-primary);
-}
-
 [data-theme="light"] .terminal-site-header .wp-block-navigation a {
 	color: var(--theme-fg) !important;
-}
-
-.wp-block-post .wp-block-post-title a:hover {
-	color: var(--theme-primary);
-	text-shadow: var(--shadow-glow-sm);
-}
-
-.terminal-comments .wp-block-comment-reply-link a:hover {
-	text-shadow: var(--shadow-glow-sm);
-}
-
-.terminal-directory-listing .file-tags a:hover {
-	border-color: var(--theme-primary);
-	background: var(--theme-glow-subtle);
 }
 
 /* Preserve accessible contrast on the light header surface. */
@@ -1838,10 +678,6 @@ main figcaption a:not(.wp-element-button) {
 	html:focus-within {
 		scroll-behavior: auto;
 	}
-}
-
-.terminal-directory-listing .file-entry:hover .file-name a {
-	text-shadow: var(--shadow-glow-sm);
 }
 
 [data-theme="light"] .terminal-site-header .wp-block-site-tagline,
@@ -1879,14 +715,22 @@ main figcaption a:not(.wp-element-button) {
    ========================================== */
 
 /* --- P1 #2: blocos de código roláveis no eixo X ---
-   A janela de terminal usava overflow:hidden para conter o
-   border-radius, o que cortava linhas longas de código. */
+   A janela de terminal cortava linhas longas de código. */
 pre.wp-block-code {
+
+	--code-text: var(--theme-fg);
+	--code-keyword: #ff9ebb;
+	--code-string: #ffc266;
+	--code-comment: var(--theme-fg-muted);
+	--code-number: #cdb4ff;
+	--code-title: #a6f57a;
+	--code-symbol: #7fd4ff;
+
 	position: relative;
 	border-top: 2px solid var(--theme-primary);
-	padding-top: 0.75rem;
+	padding: 0.75rem 1rem 1rem;
 	background: linear-gradient(180deg, var(--theme-code-bg-start) 0%, var(--theme-code-bg-end) 100%);
-	border-radius: var(--radius-lg);
+	border-radius: 0;
 	overflow: hidden;
 	overflow-x: auto;
 	overflow-y: hidden;
@@ -1898,6 +742,15 @@ pre.wp-block-code {
    Light Mode - Code Blocks
    ---------------------------------------- */
 [data-theme="light"] pre.wp-block-code {
+
+	--code-text: #2d3d2d;
+	--code-keyword: #8b2252;
+	--code-string: #256b0c;
+	--code-comment: #506050;
+	--code-number: #6f42c1;
+	--code-title: #1a6b0a;
+	--code-symbol: #0550ae;
+
 	background: linear-gradient(180deg, var(--theme-code-bg-start) 0%, var(--theme-code-bg-end) 100%);
 	border-top-color: var(--theme-primary);
 }
@@ -1929,58 +782,21 @@ pre.wp-block-code:focus-visible {
 }
 
 /* --- P2 #5: medida de linha confortável no texto corrido ---
-   Limita apenas o texto: código, imagens e embeds mantêm os 800px. */
+   Limita apenas o texto: código, imagens e embeds mantêm os 800px.
+   O texto fica alinhado à borda esquerda da coluna de 800px (e não
+   centralizado), para começar na mesma linha que títulos e imagens. */
 .entry-content > p,
 .entry-content > ul,
 .entry-content > ol,
-.entry-content > blockquote {
-	max-width: 68ch;
-}
-
-.terminal-directory-listing .file-meta-left p {
-	margin: 0;
-	min-width: 70px;
+.entry-content > blockquote,
+.entry-content > .wp-block-list {
+	max-width: min(68ch, 100%);
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 800px)) / 2)) !important;
+	margin-right: auto !important;
 }
 
 [data-theme="light"] .terminal-site-footer p:not(.has-primary-color) {
 	color: var(--theme-fg-muted) !important;
-}
-
-.entry-content > .wp-block-list {
-	max-width: 68ch;
-}
-
-/* --- P2 #4: entrelinha de títulos que quebram em várias linhas --- */
-h1.wp-block-heading,
-h1.wp-block-post-title {
-	font-size: var(--wp--preset--font-size--xxx-large);
-	letter-spacing: 0.02em;
-	line-height: 1.2;
-	text-wrap: balance;
-}
-
-h2.wp-block-heading,
-h2.wp-block-post-title {
-	font-size: var(--wp--preset--font-size--xx-large);
-	letter-spacing: 0.03em;
-	line-height: 1.28;
-	text-wrap: balance;
-}
-
-h3.wp-block-heading,
-h3.wp-block-post-title {
-	font-size: var(--wp--preset--font-size--x-large);
-	letter-spacing: 0.02em;
-	line-height: 1.35;
-}
-
-@media (max-width: 781px) {
-
-	h1.wp-block-post-title {
-		font-size: clamp(1.75rem, 1.35rem + 2vw, 2.25rem);
-		line-height: 1.22;
-		letter-spacing: 0.01em;
-	}
 }
 
 /* --- P1 #1: metadados do artigo quebram em vez de estourar a viewport --- */
@@ -1998,8 +814,10 @@ h3.wp-block-post-title {
 	overflow-wrap: anywhere;
 }
 
-.entry-content > * {
-	max-width: 100%;
+/* Nunca estoura o container, mas respeita a largura de conteúdo (800px)
+   para que títulos, imagens e texto compartilhem a mesma coluna. */
+.entry-content > :where(:not(.alignwide):not(.alignfull)) {
+	max-width: min(100%, var(--wp--style--global--content-size, 800px));
 }
 
 /* --- P2 #6: alvos de toque de no mínimo 44px em telas de toque ---
@@ -2019,13 +837,6 @@ h3.wp-block-post-title {
 	}
 
 	.wp-block-read-more {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		padding-block: 0.5rem;
-	}
-
-	.wp-block-post .wp-block-read-more {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
@@ -2054,10 +865,6 @@ img[src=""] {
 	z-index: 20;
 }
 
-/* --- P1 #3 + P2 #10: botão flutuante de compartilhamento ---
-   Reancorado numa zona segura, dentro dos tokens do tema e sem
-   obstruir o conteúdo (o rodapé ganha folga equivalente). */
-
 /* Compartilhar só faz sentido onde há uma entrada única: em listagens o
    botão persistente apenas cobria o título das seções. */
 body:not(.wp-singular) .sws_superaction {
@@ -2074,7 +881,7 @@ body:not(.wp-singular) .sws_superaction {
 	background-color: var(--theme-primary) !important;
 	color: var(--theme-bg) !important;
 	border: 1px solid var(--theme-primary) !important;
-	box-shadow: var(--shadow-glow-lg, 0 0 16px rgba(91, 236, 19, 0.35)) !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* Acima de 1264px, mantenha só o ícone e o aria-label do botão. */
@@ -2093,19 +900,57 @@ body:not(.wp-singular) .sws_superaction {
 	outline-offset: 3px;
 }
 
-/* Reserva espaço no fim da página para o botão persistente. */
-@media (max-width: 781px) {
+/* O botão flutuante só aparece quando cabe na margem, ao lado da coluna de
+   800px. Em telas menores ele cobria o texto, e o botão no fim do conteúdo
+   assume o lugar, desde que o plugin ofereça o compartilhamento na página. */
+@media (max-width: 1023px) {
 
 	.sws_superaction {
-		bottom: max(0.75rem, env(safe-area-inset-bottom));
-	}
-
-	body:has(.sws_superaction) .terminal-site-footer {
-		padding-bottom: 5rem;
+		display: none;
 	}
 }
 
-/* Browser-provided WebMCP search states; unsupported selectors are ignored. */
+@media (min-width: 1024px) {
+
+	.wp-block-buttons.terminal-share {
+		display: none;
+	}
+}
+
+body:not(:has(.sws_superaction)) .wp-block-buttons.terminal-share {
+	display: none;
+}
+
+/* O plugin pinta de branco e arredonda tudo que tem a classe do clique. */
+.wp-block-buttons.terminal-share .superwebshare_prompt {
+	padding: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--theme-primary);
+}
+
+.terminal-share .superwebshare_prompt::before {
+	display: none !important;
+}
+
+.terminal-share .superwebshare_prompt > button {
+	min-height: 44px;
+}
+
+/* Modelo de busca salvo de uma versão antiga: o título e a linha do comando
+   passavam da largura do celular. O modelo atual não usa esses blocos. */
+@media (max-width: 600px) {
+
+	.search h1.wp-block-heading {
+		font-size: clamp(1.0625rem, 5.6vw, 2rem);
+		overflow-wrap: anywhere;
+	}
+
+	.search .wp-block-group.is-nowrap:has(> .wp-block-query-title),
+	.search .wp-block-group.is-nowrap:has(> .has-monospace-font-family) {
+		flex-wrap: wrap;
+	}
+}
 /* stylelint-disable selector-pseudo-class-no-unknown -- WebMCP states. */
 form[toolname="search_blog"]:tool-form-active {
 	outline: 2px dashed var(--theme-primary);

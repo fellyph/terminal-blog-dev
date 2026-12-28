@@ -14,8 +14,13 @@
 	<!-- wp:group {"align":"wide","className":"terminal-header__row","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
 	<div class="wp-block-group alignwide terminal-header__row">
 		<!-- wp:pattern {"slug":"terminal-blog-dev/header-brand"} /-->
-		<!-- wp:pattern {"slug":"terminal-blog-dev/header-navigation"} /-->
-		<!-- wp:pattern {"slug":"terminal-blog-dev/theme-toggle"} /-->
+		<!-- wp:group {"className":"terminal-header__controls","style":{"spacing":{"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}},"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
+		<div class="wp-block-group terminal-header__controls" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
+			<!-- wp:pattern {"slug":"terminal-blog-dev/header-navigation"} /-->
+			<!-- wp:pattern {"slug":"terminal-blog-dev/header-search-link"} /-->
+			<!-- wp:pattern {"slug":"terminal-blog-dev/theme-toggle"} /-->
+		</div>
+		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 </div>

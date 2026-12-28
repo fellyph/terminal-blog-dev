@@ -6,6 +6,8 @@
 
 define( 'ABSPATH', rtrim( getenv( 'WP_TEST_CORE_DIR' ) ?: dirname( __DIR__, 4 ), '/' ) . '/' );
 define( 'WPINC', 'wp-includes' );
+// Templates are only read inside the installation, and the theme may be elsewhere.
+define( 'WP_CONTENT_DIR', dirname( __DIR__ ) );
 
 if ( ! is_file( ABSPATH . WPINC . '/formatting.php' ) ) {
 	fwrite( STDERR, "Set WP_TEST_CORE_DIR to a WordPress installation to run these tests.\n" );

@@ -17,11 +17,10 @@
 }
 
 /* ----------------------------------------
-   Heading Glow Effect
+   Headings
    ---------------------------------------- */
 .editor-styles-wrapper .wp-block-heading {
 	color: var(--wp--preset--color--primary, #5bec13);
-	text-shadow: 0 0 5px rgba(91, 236, 19, 0.3);
 }
 
 /* ----------------------------------------
@@ -44,7 +43,7 @@
    Button Styling
    ---------------------------------------- */
 .editor-styles-wrapper .wp-block-button__link {
-	border: 1px solid var(--wp--preset--color--primary, #5bec13);
+	border: 2px solid var(--wp--preset--color--primary, #5bec13);
 	background: transparent;
 	color: var(--wp--preset--color--primary, #5bec13);
 }

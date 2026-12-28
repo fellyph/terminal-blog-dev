@@ -123,6 +123,27 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( errors ).toEqual( [] );
 	} );
 
+	test( 'code examples have distinct names and a single scrolling area', async ( { page } ) => {
+		await page.setViewportSize( { width: 320, height: 800 } );
+		await page.goto( '/hello-terminal/' );
+		const code = page.locator( '.entry-content pre.wp-block-code' );
+		const names = await code.evaluateAll( blocks => blocks.map( block => block.getAttribute( 'aria-label' ) ) );
+		expect( names[ 0 ] ).toMatch( /^Exemplo de código 1/ );
+		expect( new Set( names ).size ).toBe( names.length );
+		const nested = await code.locator( '*' ).evaluateAll( nodes => nodes.filter( node => /auto|scroll/.test( getComputedStyle( node ).overflowX ) ).length );
+		expect( nested ).toBe( 0 );
+		expect( await page.evaluate( () => document.documentElement.scrollWidth ) ).toBeLessThanOrEqual( 320 );
+	} );
+
+	test( 'article metadata lines up with the title and omits an empty update date', async ( { page } ) => {
+		await page.goto( '/nota-avulsa/' );
+		const left = ( selector: string ) => page.locator( selector ).first().evaluate( el => Math.round( el.getBoundingClientRect().left ) );
+		const title = await left( 'main h1' );
+		expect( await left( '.entry-meta-bar p' ) ).toBe( title );
+		expect( await left( '.terminal-comments' ) ).toBe( title );
+		await expect( page.locator( 'main' ) ).not.toContainText( 'ATUALIZADO:' );
+	} );
+
 	test( 'a post without category peers shows the related-posts empty state', async ( { page } ) => {
 		await page.goto( '/nota-avulsa/' );
 		const related = page.locator( '.terminal-related-posts' );
@@ -155,7 +176,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
-		await expect( page.getByRole( 'heading', { level: 1, name: /SOBRE\.SH/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: 'Sobre', exact: true } ) ).toBeVisible();
 		await expect( page.getByText( 'Conteudo da pagina sobre o projeto Terminal Blog Dev.' ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );
@@ -174,7 +195,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
-		await expect( page.getByRole( 'heading', { level: 1, name: /CONTATO\.TXT/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: 'Contato', exact: true } ) ).toBeVisible();
 		await expect( page.getByText( 'As informações de contato ainda não foram publicadas.' ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );
@@ -239,7 +260,49 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
 		await expect( page.getByRole( 'link', { name: 'Hello Terminal', exact: true } ) ).toBeVisible();
+		const search = page.locator( '.terminal-search' );
+		await expect( search.locator( 'h1' ) ).toHaveText( /^\d+ resultados? para “Terminal”$/ );
+		await expect( search.locator( 'input[name="s"]' ) ).toHaveValue( 'Terminal' );
+		await expect( search.locator( '.wp-block-post-title mark' ).first() ).toHaveText( 'Terminal' );
+		await expect( search.locator( '.terminal-topics' ) ).toHaveCount( 0 );
+		const field = await search.locator( 'form' ).boundingBox();
+		const heading = await search.locator( 'h1' ).boundingBox();
+		expect( field!.y + field!.height ).toBeLessThan( heading!.y );
 		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'search and 404 pages fit narrow screens', async ( { page } ) => {
+		for ( const width of [ 320, 390, 768 ] ) {
+			await page.setViewportSize( { width, height: 800 } );
+			for ( const url of [ '/?s=Terminal', '/?s=', '/?s=uma-palavra-muito-comprida-que-nao-existe-em-nenhum-artigo', '/pagina-que-nao-existe-e2e/' ] ) {
+				await page.goto( url );
+				expect( await page.evaluate( () => document.documentElement.scrollWidth ), `${ url } em ${ width }px` ).toBeLessThanOrEqual( width );
+			}
+		}
+	} );
+
+	test( 'header search link opens the search page ready to type', async ( { page } ) => {
+		await page.goto( '/hello-terminal/' );
+		await page.locator( 'header' ).getByRole( 'link', { name: '[BUSCAR]' } ).click();
+		await expect( page ).toHaveURL( /\/\?s=$/ );
+		await expect( page.locator( 'main h1' ) ).toHaveText( 'Buscar no blog' );
+		await expect( page.locator( 'main input[name="s"]' ) ).toBeFocused();
+		await expect( page.locator( '.terminal-topics a' ).first() ).toHaveAttribute( 'href', /\/category\// );
+		await page.keyboard.type( 'Terminal' );
+		await page.keyboard.press( 'Enter' );
+		await expect( page.locator( 'main h1' ) ).toContainText( 'Terminal' );
+		await expect( page.locator( 'main input[name="s"]' ) ).not.toBeFocused();
+	} );
+
+	test( 'each listed post is a single keyboard destination', async ( { page } ) => {
+		for ( const url of [ '/', '/?s=Terminal', '/category/tutoriais/' ] ) {
+			await page.goto( url );
+			const post = page.locator( 'main .wp-block-post' ).first();
+			await expect( post.locator( '.wp-block-post-title a' ) ).not.toHaveAttribute( 'tabindex' );
+			await expect( post.locator( '.wp-block-read-more' ) ).toHaveAttribute( 'tabindex', '-1' );
+			await expect( post.locator( '.wp-block-read-more' ) ).toContainText( '[LER_ARTIGO]' );
+			await expect( post.locator( 'time' ).first() ).toHaveText( /^\d{2}\/\d{2}\/\d{4}$/ );
+		}
 	} );
 
 	test( '404 page renders custom error template with HTTP 404 status', async ( { page } ) => {
@@ -248,7 +311,9 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		expect( response?.status() ).toBe( 404 );
 		await assertCommonChrome( page );
-		await expect( page.getByRole( 'heading', { level: 1, name: /ERRO 404/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: /PÁGINA_NÃO_ENCONTRADA/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'img', { name: /Erro 404/i } ) ).toBeVisible();
+		await expect( page.locator( 'main input[name="s"]' ) ).toHaveValue( 'pagina que nao existe e2e' );
 		await expect( page.getByRole( 'link', { name: /\[VOLTAR_AO_INÍCIO\]/i } ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );

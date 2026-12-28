@@ -15,14 +15,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<string,string> Plain-text labels, translated with gettext.
  */
 function terminal_blog_dev_template_labels() {
+	// The decorative log of the 404 page is one block, so it is one label.
+	$log = __( "[HORÁRIO] TRATAMENTO_DE_ERRO: INICIADO\n[HORÁRIO] CÓDIGO_HTTP: 404\n[HORÁRIO] MÉTODO_DA_REQUISIÇÃO: GET\n[HORÁRIO] NAVEGADOR: DETECTADO\n[HORÁRIO] ORIGEM: DESCONHECIDA\n[HORÁRIO] RECUPERAÇÃO: CAMINHOS_SUGERIDOS\n[HORÁRIO] FIM_DO_REGISTRO", 'terminal-blog-dev' );
 	$labels = array(
 		'// CARREGANDO_ARQUIVO...' => __( '// CARREGANDO_ARQUIVO...', 'terminal-blog-dev' ),
 		'// ARTIGOS_RECENTES' => __( '// ARTIGOS_RECENTES', 'terminal-blog-dev' ),
 		'// BUSCANDO_POR_ALGO?' => __( '// BUSCANDO_POR_ALGO?', 'terminal-blog-dev' ),
 		'[SOBRE.SH]' => __( '[SOBRE.SH]', 'terminal-blog-dev' ),
 		'[EXPLORAR_CONTEÚDO]' => __( '[EXPLORAR_CONTEÚDO]', 'terminal-blog-dev' ),
-		'[ABRIR_ARQUIVO]' => __( '[ABRIR_ARQUIVO]', 'terminal-blog-dev' ),
 		'[LER_ARTIGO]' => __( '[LER_ARTIGO]', 'terminal-blog-dev' ),
+		'[ANTERIOR]' => __( '[ANTERIOR]', 'terminal-blog-dev' ),
+		'[PRÓXIMA]' => __( '[PRÓXIMA]', 'terminal-blog-dev' ),
 		'[BUSCAR]' => __( '[BUSCAR]', 'terminal-blog-dev' ),
 		'Pesquisar novamente' => __( 'Pesquisar novamente', 'terminal-blog-dev' ),
 		'Pesquisar no blog' => __( 'Pesquisar no blog', 'terminal-blog-dev' ),
@@ -41,6 +44,24 @@ function terminal_blog_dev_template_labels() {
 		'CATEGORIA' => __( 'CATEGORIA', 'terminal-blog-dev' ),
 		'Título-do-artigo.txt' => __( 'Título-do-artigo.txt', 'terminal-blog-dev' ),
 		'~5 MIN DE LEITURA' => __( '~5 MIN DE LEITURA', 'terminal-blog-dev' ),
+		'[VER_TUTORIAIS]' => __( '[VER_TUTORIAIS]', 'terminal-blog-dev' ),
+		'[VER_ARTIGOS]' => __( '[VER_ARTIGOS]', 'terminal-blog-dev' ),
+		'[VOLTAR_AO_INÍCIO]' => __( '[VOLTAR_AO_INÍCIO]', 'terminal-blog-dev' ),
+		'// PESQUISA_NO_BLOG' => __( '// PESQUISA_NO_BLOG', 'terminal-blog-dev' ),
+		'// NOVA_BUSCA' => __( '// NOVA_BUSCA', 'terminal-blog-dev' ),
+		'RESULTADOS_DA_BUSCA' => __( 'RESULTADOS_DA_BUSCA', 'terminal-blog-dev' ),
+		'BUSCA_CONCLUÍDA' => __( 'BUSCA_CONCLUÍDA', 'terminal-blog-dev' ),
+		'BUSCA_SEM_RESULTADOS' => __( 'BUSCA_SEM_RESULTADOS', 'terminal-blog-dev' ),
+		'NENHUM_RESULTADO_ENCONTRADO' => __( 'NENHUM_RESULTADO_ENCONTRADO', 'terminal-blog-dev' ),
+		'Pesquisar no site' => __( 'Pesquisar no site', 'terminal-blog-dev' ),
+		'PÁGINA_NÃO_ENCONTRADA' => __( 'PÁGINA_NÃO_ENCONTRADA', 'terminal-blog-dev' ),
+		'ERRO 404' => __( 'ERRO 404', 'terminal-blog-dev' ),
+		'> TENTANDO_ACESSAR_A_PÁGINA...' => __( '> TENTANDO_ACESSAR_A_PÁGINA...', 'terminal-blog-dev' ),
+		'> ERRO: PÁGINA_NÃO_ENCONTRADA' => __( '> ERRO: PÁGINA_NÃO_ENCONTRADA', 'terminal-blog-dev' ),
+		'> VERIFICAÇÃO_DE_ACESSO: FALHOU' => __( '> VERIFICAÇÃO_DE_ACESSO: FALHOU', 'terminal-blog-dev' ),
+		'> OPÇÕES_DE_RECUPERAÇÃO: DISPONÍVEIS' => __( '> OPÇÕES_DE_RECUPERAÇÃO: DISPONÍVEIS', 'terminal-blog-dev' ),
+		'// REGISTRO_DO_SISTEMA' => __( '// REGISTRO_DO_SISTEMA', 'terminal-blog-dev' ),
+		$log => $log,
 	);
 	$legacy = array(
 		'// LOADING_FILE...' => '// CARREGANDO_ARQUIVO...',
@@ -50,7 +71,8 @@ function terminal_blog_dev_template_labels() {
 		'// LOOKING_FOR_SOMETHING?' => '// BUSCANDO_POR_ALGO?',
 		'[ABOUT_ME.SH]' => '[SOBRE.SH]',
 		'[EXPLORE_CONTENT]' => '[EXPLORAR_CONTEÚDO]',
-		'[OPEN_FILE]' => '[ABRIR_ARQUIVO]',
+		'[OPEN_FILE]' => '[LER_ARTIGO]',
+		'[ABRIR_ARQUIVO]' => '[LER_ARTIGO]',
 		'[READ_MORE]' => '[LER_ARTIGO]',
 		'[SEARCH]' => '[BUSCAR]',
 		'Search Again' => 'Pesquisar novamente',
@@ -70,6 +92,29 @@ function terminal_blog_dev_template_labels() {
 		'CATEGORY' => 'CATEGORIA',
 		'Post-Title-Here.txt' => 'Título-do-artigo.txt',
 		'~5 MIN READ' => '~5 MIN DE LEITURA',
+		'[ENTER_tutoriais]' => '[VER_TUTORIAIS]',
+		'[BROWSE_Tutoriais]' => '[VER_TUTORIAIS]',
+		'[RETURN_HOME]' => '[VOLTAR_AO_INÍCIO]',
+		'[<< PREV]' => '[ANTERIOR]',
+		'[PREV]' => '[ANTERIOR]',
+		'[NEXT >>]' => '[PRÓXIMA]',
+		'[NEXT]' => '[PRÓXIMA]',
+		'[EXEC]' => '[BUSCAR]',
+		'Search Files' => 'Pesquisar no site',
+		'// EXECUTING_SEARCH_QUERY' => '// PESQUISA_NO_BLOG',
+		'// NEW_SEARCH_QUERY' => '// NOVA_BUSCA',
+		'SEARCH_RESULTS' => 'RESULTADOS_DA_BUSCA',
+		'STATUS: SEARCH_COMPLETE' => 'BUSCA_CONCLUÍDA',
+		'!! WARNING: NO_MATCHES_FOUND' => 'BUSCA_SEM_RESULTADOS',
+		'EMPTY_RESULT_SET' => 'NENHUM_RESULTADO_ENCONTRADO',
+		'!! CRITICAL_ERROR: FILE_NOT_FOUND' => 'PÁGINA_NÃO_ENCONTRADA',
+		'ERROR 404' => 'ERRO 404',
+		'> ATTEMPTING_FILE_ACCESS...' => '> TENTANDO_ACESSAR_A_PÁGINA...',
+		'> ERROR: NO SUCH FILE OR DIRECTORY' => '> ERRO: PÁGINA_NÃO_ENCONTRADA',
+		'> PERMISSION_CHECK: FAILED' => '> VERIFICAÇÃO_DE_ACESSO: FALHOU',
+		'> RECOVERY_OPTIONS: AVAILABLE' => '> OPÇÕES_DE_RECUPERAÇÃO: DISPONÍVEIS',
+		'// SYSTEM_LOG' => '// REGISTRO_DO_SISTEMA',
+		"[TIMESTAMP] ERROR_HANDLER INITIALIZED\n[TIMESTAMP] HTTP_CODE: 404\n[TIMESTAMP] REQUEST_METHOD: GET\n[TIMESTAMP] USER_AGENT: DETECTED\n[TIMESTAMP] REFERRER: UNKNOWN\n[TIMESTAMP] RECOVERY: SUGGESTED_PATHS_LOADED\n[TIMESTAMP] END_OF_LOG" => $log,
 	);
 	foreach ( $legacy as $original => $portuguese ) {
 		$labels[ $original ] = $labels[ $portuguese ];
@@ -110,7 +155,7 @@ function terminal_blog_dev_localize_template_blocks( $blocks, $labels ) {
 	);
 	foreach ( $blocks as &$block ) {
 		$name = $block['blockName'] ?? '';
-		if ( ! str_starts_with( $name, 'core/' ) || in_array( $name, array( 'core/code', 'core/preformatted', 'core/html', 'core/post-content', 'core/navigation', 'core/block' ), true ) ) {
+		if ( ! str_starts_with( $name, 'core/' ) || in_array( $name, array( 'core/code', 'core/html', 'core/post-content', 'core/navigation', 'core/block' ), true ) ) {
 			continue;
 		}
 		foreach ( $attributes[ $name ] ?? array() as $attribute ) {
@@ -119,7 +164,7 @@ function terminal_blog_dev_localize_template_blocks( $blocks, $labels ) {
 				$block['attrs'][ $attribute ] = $labels[ $value ];
 			}
 		}
-		if ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/button' ), true ) ) {
+		if ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/button', 'core/preformatted' ), true ) ) {
 			$block['innerHTML'] = terminal_blog_dev_localize_label_html( $block['innerHTML'], $labels );
 			foreach ( $block['innerContent'] as &$fragment ) {
 				if ( is_string( $fragment ) ) {

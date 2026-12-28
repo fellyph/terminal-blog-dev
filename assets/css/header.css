@@ -11,8 +11,15 @@
 }
 
 .terminal-header__brand {
-	flex: 1 1 18rem;
+	flex: 1 1 19.5rem;
 	min-inline-size: 0;
+}
+
+/* Menu, busca e cores descem juntos quando não cabem ao lado da marca. */
+.terminal-header__controls {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	row-gap: 0.5rem;
 }
 
 .terminal-header__identity {
@@ -41,6 +48,14 @@
 	text-wrap: balance;
 }
 
+.terminal-header__search-link a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 44px;
+	color: var(--theme-primary);
+	white-space: nowrap;
+}
+
 .terminal-header .wp-block-site-title a {
 	text-decoration: none;
 }
@@ -67,12 +82,18 @@
 	flex: none;
 }
 
+.terminal-header .terminal-header__search-link {
+	flex: none;
+	margin: 0;
+	margin-inline-start: auto;
+}
+
 .terminal-header .theme-toggle,
 .terminal-theme-toggle .wp-block-button__link {
 	min-block-size: 44px;
 	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
 	border: 1px solid var(--theme-border);
-	border-radius: 0.25rem;
+	border-radius: 0;
 	background: transparent;
 	color: var(--theme-primary);
 	font-family: inherit;
@@ -96,31 +117,17 @@
 	margin: 0;
 }
 
-.terminal-header__search .wp-block-search__inside-wrapper {
-	min-block-size: 44px;
-	background: var(--theme-bg);
-}
-
-.terminal-header__search .wp-block-search__input {
-	min-inline-size: 0;
-	border: 0;
-	background: transparent;
-	color: var(--theme-fg);
-	font-size: var(--wp--preset--font-size--medium);
-	box-shadow: none;
-}
-
-.terminal-header__search .wp-block-search__input::placeholder {
-	color: var(--theme-fg-muted);
-	opacity: 1;
-}
-
 .terminal-header__search .wp-block-search__button {
-	min-inline-size: 44px;
-	min-block-size: 44px;
 	margin: 0;
 	padding: 0;
-	color: var(--theme-primary);
+}
+
+/* "[TEMA: ESCURO]" é mais largo que "[TEMA: CLARO]" e precisa caber igual. */
+@media (max-width: 781px) {
+
+	.terminal-header__controls {
+		column-gap: 0.5rem;
+	}
 }
 
 @media (max-width: 600px) {
