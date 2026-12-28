@@ -67,8 +67,7 @@ terminal_i18n_check( $post === $posts[0] && $original === $posts[0]->post_conten
 $collection = apply_filters( 'get_block_templates', array( 'saved' => $fixture, 'foreign' => $foreign ) );
 terminal_i18n_check( array( 'saved', 'foreign' ) === array_keys( $collection ) && $collection['saved']->content === $translated->content && $collection['foreign'] === $foreign, 'The Site Editor collection must preserve keys and scope.' );
 
-$cursors = terminal_i18n_pattern( 'blinking-cursor' );
-terminal_i18n_check( str_contains( $cursors, '&gt; PRONTO PARA DIGITAR' ) && str_contains( $cursors, '&gt; SISTEMA INICIADO' ), 'Decorative cursor patterns must default to Portuguese.' );
+terminal_i18n_check( str_contains( terminal_i18n_pattern( 'author-profile' ), '>Artigos deste autor</p>' ), 'Patterns must default to Portuguese.' );
 $credit = terminal_i18n_pattern( 'footer-credits' );
 terminal_i18n_check( str_contains( $credit, 'Desenvolvido com <a' ) && str_contains( $credit, '>WordPress.org</a>.' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
 foreach ( glob( get_template_directory() . '/patterns/*.php' ) as $file ) {
@@ -95,12 +94,12 @@ require_once ABSPATH . WPINC . '/pomo/mo.php';
 $catalog = new MO();
 $catalog->set_header( 'Content-Type', 'text/plain; charset=UTF-8' );
 foreach ( array(
-	'> SISTEMA INICIADO' => '> SYSTEM INITIALIZED',
+	'Artigos deste autor' => 'Articles by this author',
 	'Pesquisar novamente' => 'Search "again" & learn -->',
 	'Pesquisar no blog' => 'Search "blog" & learn -->',
 	'Desenvolvido com %s.' => 'Powered by %s.',
 	'Artigos deste arquivo' => 'Archive articles',
-	'Pesquisar artigos…' => 'Search "articles" -->',
+	'Digite um assunto' => 'Type a "topic" -->',
 	'[LER_ARTIGO]' => '[READ_ARTICLE]',
 ) as $source => $translation ) {
 	$catalog->add_entry( new Translation_Entry( array( 'singular' => $source, 'translations' => array( $translation ) ) ) );
@@ -112,7 +111,7 @@ $catalog->export_to_file( $mofile );
 $switched = switch_to_locale( 'en_US' );
 try {
 	terminal_i18n_check( load_textdomain( 'terminal-blog-dev', $mofile, 'en_US' ), 'A standard MO translation catalog must load.' );
-	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'blinking-cursor' ), '&gt; SYSTEM INITIALIZED' ), 'Patterns must honor a loaded translation catalog.' );
+	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'author-profile' ), '>Articles by this author</p>' ), 'Patterns must honor a loaded translation catalog.' );
 	$search = terminal_blog_dev_find_footer_block( parse_blocks( terminal_i18n_pattern( 'search-results' ) ), 'core/search' );
 	terminal_i18n_check( 'Search "blog" & learn -->' === $search['attrs']['label'], 'Quotes, ampersands and comment terminators in translations must round-trip through block JSON.' );
 	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'footer-credits' ), 'Powered by <a' ), 'The translated sentence must retain its format placeholder and link.' );
@@ -120,7 +119,7 @@ try {
 	terminal_i18n_check( str_contains( $archive, '>Archive articles</p>' ), 'Archive interface copy must honor the active catalog.' );
 	$archive_search = terminal_blog_dev_find_footer_block( parse_blocks( $archive ), 'core/search' );
 	$archive_link = terminal_blog_dev_find_footer_block( parse_blocks( $archive ), 'core/read-more' );
-	terminal_i18n_check( 'Search "articles" -->' === $archive_search['attrs']['placeholder'] && '[READ_ARTICLE]' === $archive_link['attrs']['content'], 'Archive search and read-more translations must survive block JSON serialization.' );
+	terminal_i18n_check( 'Type a "topic" -->' === $archive_search['attrs']['placeholder'] && '[READ_ARTICLE]' === $archive_link['attrs']['content'], 'Archive search and read-more translations must survive block JSON serialization.' );
 	$translated_fixture = terminal_blog_dev_localize_template( $fixture );
 	$search = parse_blocks( $translated_fixture->content )[0]['innerBlocks'][2];
 	terminal_i18n_check( 'Search "again" & learn -->' === $search['attrs']['label'], 'Legacy template labels must also honor the active catalog.' );

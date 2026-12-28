@@ -232,30 +232,6 @@
 			"width": true
 		},
 		"custom": {
-			"spacing": {
-				"outer": "var(--wp--preset--spacing--50)"
-			},
-			"terminal": {
-				"glowColor": "rgba(91, 236, 19, 0.5)",
-				"glowColorStrong": "rgba(91, 236, 19, 0.8)",
-				"glowColorSubtle": "rgba(91, 236, 19, 0.2)",
-				"glowStrength": "5px",
-				"glowStrengthLarge": "15px",
-				"scanlineOpacity": "0.15",
-				"scanlineHeight": "2px",
-				"cursorBlinkSpeed": "1s",
-				"cursorWidth": "10px",
-				"phosphorGlow": "0 0 5px var(--wp--custom--terminal--glow-color)",
-				"phosphorGlowStrong": "0 0 15px var(--wp--custom--terminal--glow-color-strong)",
-				"borderGlow": "0 0 10px var(--wp--custom--terminal--glow-color-subtle), inset 0 0 10px var(--wp--custom--terminal--glow-color-subtle)"
-			},
-			"borderRadius": {
-				"none": "0",
-				"small": "0.125rem",
-				"medium": "0.25rem",
-				"large": "0.5rem",
-				"full": "0.75rem"
-			},
 			"stitch": {
 				"projectId": "3821108124163278528",
 				"syncVersion": "1.0.0"
@@ -272,9 +248,9 @@
 			"blockGap": "var(--wp--preset--spacing--40)",
 			"padding": {
 				"top": "0",
-				"right": "var(--wp--preset--spacing--50)",
+				"right": "clamp(1rem, 4vw, 4rem)",
 				"bottom": "0",
-				"left": "var(--wp--preset--spacing--50)"
+				"left": "clamp(1rem, 4vw, 4rem)"
 			}
 		},
 		"typography": {
@@ -351,12 +327,12 @@
 			},
 			"h3": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--x-large)"
+					"fontSize": "clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem)"
 				}
 			},
 			"h4": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--large)"
+					"fontSize": "1.125rem"
 				}
 			},
 			"h5": {
@@ -504,7 +480,7 @@
 			},
 			"core/code": {
 				"border": {
-					"radius": "var(--wp--custom--border-radius--medium)",
+					"radius": "0",
 					"width": "1px",
 					"style": "solid",
 					"color": "var(--wp--preset--color--border)"
@@ -528,7 +504,7 @@
 			},
 			"core/preformatted": {
 				"border": {
-					"radius": "var(--wp--custom--border-radius--medium)",
+					"radius": "0",
 					"width": "1px",
 					"style": "solid",
 					"color": "var(--wp--preset--color--border)"
@@ -618,19 +594,5 @@
 			"title": "Contato",
 			"postTypes": ["page"]
 		}
-	],
-	"patterns": [
-		"terminal-hero",
-		"post-card",
-		"terminal-window",
-		"error-404",
-		"search-results",
-		"author-profile",
-		"comments-terminal",
-		"system-status",
-		"blinking-cursor",
-		"category-archive",
-		"theme-toggle",
-		"ascii-art-header"
 	]
 }

@@ -15,6 +15,7 @@ require_once get_template_directory() . '/includes/i18n.php';
 require_once get_template_directory() . '/includes/archive.php';
 require_once get_template_directory() . '/includes/destinations.php';
 require_once get_template_directory() . '/includes/reading.php';
+require_once get_template_directory() . '/includes/avatar.php';
 require_once get_template_directory() . '/includes/search.php';
 require_once get_template_directory() . '/includes/social-image.php';
 require_once get_template_directory() . '/includes/template-part-patterns.php';
@@ -104,15 +105,7 @@ function terminal_blog_dev_critical_css() {
 	.wp-block-site-logo img { height: auto; max-width: 100%; }
 	.wp-block-site-logo.is-default-size img { width: 120px; }
 	.wp-block-navigation-item__content { display: inline-flex !important; align-items: center; min-height: 44px; }
-	/* Above-the-fold home & card stability before deferred custom.css */
-	h1.wp-block-heading, h1.wp-block-post-title, h2.wp-block-heading, h2.wp-block-post-title { text-wrap: balance; }
-	h1.wp-block-heading, h1.wp-block-post-title { font-size: var(--wp--preset--font-size--xxx-large); letter-spacing: 0.02em; line-height: 1.2; }
-	h2.wp-block-heading, h2.wp-block-post-title { font-size: var(--wp--preset--font-size--xx-large); letter-spacing: 0.03em; line-height: 1.28; }
-	h3.wp-block-heading, h3.wp-block-post-title { font-size: var(--wp--preset--font-size--x-large); letter-spacing: 0.02em; line-height: 1.35; }
-	@media (max-width: 781px) { h1.wp-block-post-title { font-size: clamp(1.75rem, 1.35rem + 2vw, 2.25rem); letter-spacing: 0.01em; line-height: 1.22; } }
-	.terminal-topic-index .wp-block-categories-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-	.terminal-topic-index .wp-block-categories-list li { margin: 0; }
-	.wp-block-post-featured-image { overflow: hidden; border-radius: 0.25rem; }
+	.wp-block-post-featured-image { overflow: hidden; }
 	.wp-block-post-featured-image a, .wp-block-post-featured-image img { display: block; width: 100%; height: auto; }
 	/* Theme toggle button critical */
 	.theme-toggle {
@@ -555,73 +548,6 @@ function terminal_blog_dev_activate_deferred_styles() {
 	);
 }
 add_action( 'wp_head', 'terminal_blog_dev_activate_deferred_styles', 10 );
-
-/**
- * Add custom CSS for terminal effects
- */
-function terminal_blog_dev_custom_css() {
-	$custom_css = "
-		/* Terminal glow effect */
-		.has-primary-color {
-			text-shadow: 0 0 5px rgba(91, 236, 19, 0.5);
-		}
-
-		/* Cursor blink animation */
-		@keyframes terminal-blink {
-			0%, 100% { opacity: 1; }
-			50% { opacity: 0; }
-		}
-
-		.terminal-cursor {
-			animation: terminal-blink 1s step-end infinite;
-		}
-
-		/* Code blocks styling */
-		pre.wp-block-code,
-		.wp-block-preformatted {
-			overflow-x: auto;
-		}
-
-		/* Button hover glow */
-		.wp-block-button__link:hover {
-			box-shadow: 0 0 10px rgba(91, 236, 19, 0.5);
-		}
-
-		/* Link underline animation */
-		a:not(.wp-block-button__link):hover {
-			text-shadow: 0 0 5px rgba(91, 236, 19, 0.3);
-		}
-
-		/* Focus styles for accessibility */
-		a:focus,
-		button:focus,
-		input:focus,
-		textarea:focus,
-		select:focus {
-			outline: 2px solid var(--wp--preset--color--primary, #5bec13);
-			outline-offset: 2px;
-		}
-
-		/* Navigation menu items */
-		.wp-block-navigation .wp-block-navigation-item a:hover {
-			text-shadow: 0 0 5px rgba(91, 236, 19, 0.5);
-		}
-
-		/* Post card hover effect */
-		.wp-block-group:has(> .wp-block-post-title):hover {
-			border-color: var(--wp--preset--color--primary, #5bec13) !important;
-		}
-
-		/* Selection styling */
-		::selection {
-			background: var(--wp--preset--color--primary, #5bec13);
-			color: var(--wp--preset--color--background, #050804);
-		}
-	";
-
-	wp_add_inline_style( 'terminal-blog-dev-style', $custom_css );
-}
-add_action( 'wp_enqueue_scripts', 'terminal_blog_dev_custom_css' );
 
 /**
  * Register block patterns category

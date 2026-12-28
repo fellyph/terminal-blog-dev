@@ -7,13 +7,13 @@
 
 /* A sibling of the footer scene, on the same 768 pixel grid. The bench is the
    last row of the art, and the search field sits right under it. */
-.terminal-archive-main:has(> .terminal-search__art) {
+main.terminal-archive-main:has(> .terminal-search__art) {
 	padding-block-start: 0;
 }
 
 .terminal-archive-main > .wp-block-image.terminal-search__art {
 	max-inline-size: none;
-	margin: 0 calc(-1 * var(--wp--preset--spacing--40)) clamp(1rem, 2vw, 1.75rem);
+	margin: 0 calc(-1 * var(--wp--style--root--padding-right)) clamp(1rem, 2vw, 1.75rem) calc(-1 * var(--wp--style--root--padding-left));
 	line-height: 0;
 	pointer-events: none;
 }
@@ -96,14 +96,6 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 	background: var(--theme-fg) !important;
 }
 
-/* Results: a plain directory in both themes, without the card surface. */
-.terminal-search .wp-block-post {
-	--theme-card-bg: transparent;
-	--theme-card-bg-hover: transparent;
-	--theme-card-shadow: none;
-	--theme-card-shadow-hover: none;
-}
-
 .terminal-search h1.terminal-search__title {
 	display: flex;
 	align-items: center;
@@ -112,7 +104,6 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 	font-size: clamp(1.375rem, 3vw, 2.25rem);
 	line-height: 1.2;
 	letter-spacing: -0.02em;
-	text-shadow: none;
 	overflow-wrap: anywhere;
 }
 
@@ -136,7 +127,7 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 	background: var(--theme-glow-subtle);
 }
 
-.search main .file-entry:hover .file-name mark {
+.search main .file-entry:hover .wp-block-post-title mark {
 	color: var(--theme-bg);
 }
 
@@ -160,7 +151,6 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 	margin-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--30);
 	font-size: 1.25rem;
 	letter-spacing: 0;
-	text-shadow: none;
 }
 
 .terminal-search ul.terminal-topics {
@@ -190,7 +180,6 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 	padding: 0.75rem 0;
 	color: var(--theme-fg);
 	text-decoration: none !important;
-	text-shadow: none;
 }
 
 .terminal-topics strong {
@@ -215,13 +204,6 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 
 .terminal-topics a:is(:hover, :focus-visible) span {
 	color: inherit;
-}
-
-/* Marked words need a text flow; in archives the link is a flex box. */
-.terminal-search .file-entry .file-name a {
-	display: inline-block;
-	min-block-size: 0;
-	padding-block: 0.375rem;
 }
 
 /* 404 */
@@ -260,7 +242,6 @@ main .terminal-prompt.wp-block-search .wp-block-search__button:hover {
 	font-size: clamp(2rem, 7.2vw, 5rem);
 	line-height: 1.02;
 	letter-spacing: -0.035em;
-	text-shadow: none;
 }
 
 .terminal-404__message > p {

@@ -176,7 +176,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
-		await expect( page.getByRole( 'heading', { level: 1, name: /SOBRE\.SH/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: 'Sobre', exact: true } ) ).toBeVisible();
 		await expect( page.getByText( 'Conteudo da pagina sobre o projeto Terminal Blog Dev.' ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );
@@ -195,7 +195,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 		expect( response?.status() ).toBe( 200 );
 		await assertCommonChrome( page );
-		await expect( page.getByRole( 'heading', { level: 1, name: /CONTATO\.TXT/i } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { level: 1, name: 'Contato', exact: true } ) ).toBeVisible();
 		await expect( page.getByText( 'As informações de contato ainda não foram publicadas.' ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );
