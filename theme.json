@@ -78,6 +78,26 @@
 					"slug": "success",
 					"name": "Success",
 					"color": "#5bec13"
+				},
+				{
+					"slug": "surface",
+					"name": "Superfície",
+					"color": "#161b18"
+				},
+				{
+					"slug": "soft",
+					"name": "Fundo suave",
+					"color": "#1d231f"
+				},
+				{
+					"slug": "accent-soft",
+					"name": "Destaque suave",
+					"color": "#1b2717"
+				},
+				{
+					"slug": "code-bg",
+					"name": "Fundo de código",
+					"color": "#0a0d0b"
 				}
 			]
 		},
@@ -167,6 +187,22 @@
 					"fontFamily": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
 					"name": "Monospace",
 					"slug": "monospace"
+				},
+				{
+					"fontFamily": "'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+					"name": "JetBrains Mono",
+					"slug": "code",
+					"fontFace": [
+						{
+							"fontFamily": "JetBrains Mono",
+							"fontWeight": "400 500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/jetbrains-mono-latin-variable.woff2"
+							]
+						}
+					]
 				}
 			],
 			"fontSizes": [
@@ -212,6 +248,54 @@
 				{
 					"slug": "xxx-large",
 					"name": "3X Large",
+					"size": "3rem",
+					"fluid": {
+						"min": "2rem",
+						"max": "3rem"
+					}
+				},
+				{
+					"slug": "label",
+					"name": "Rótulo",
+					"size": "0.8125rem",
+					"fluid": false
+				},
+				{
+					"slug": "article-body",
+					"name": "Artigo: texto",
+					"size": "1.125rem",
+					"fluid": false
+				},
+				{
+					"slug": "article-lead",
+					"name": "Artigo: resumo",
+					"size": "1.3125rem",
+					"fluid": {
+						"min": "1.125rem",
+						"max": "1.3125rem"
+					}
+				},
+				{
+					"slug": "article-subheading",
+					"name": "Artigo: H3",
+					"size": "1.375rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.375rem"
+					}
+				},
+				{
+					"slug": "article-heading",
+					"name": "Artigo: H2",
+					"size": "1.875rem",
+					"fluid": {
+						"min": "1.5rem",
+						"max": "1.875rem"
+					}
+				},
+				{
+					"slug": "article-title",
+					"name": "Artigo: H1",
 					"size": "3rem",
 					"fluid": {
 						"min": "2rem",
@@ -401,10 +485,10 @@
 					"text": "var(--wp--preset--color--foreground)"
 				},
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--small)",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.025em",
-					"fontWeight": "700"
+					"fontSize": "0.9375rem",
+					"textTransform": "none",
+					"letterSpacing": "0",
+					"fontWeight": "500"
 				},
 				"elements": {
 					"link": {

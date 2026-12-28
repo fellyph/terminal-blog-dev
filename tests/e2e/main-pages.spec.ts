@@ -49,7 +49,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await expect( footerArtImg ).toHaveAttribute( 'loading', 'lazy' );
 		await expect( page.locator( '#terminal-blog-dev-archive-inline-css, #terminal-blog-dev-archive-css' ) ).toHaveCount( 0 );
 		await expect( page.locator( 'link#wp-block-navigation-css' ) ).toHaveCount( 0 );
-		await expect( page.locator( '.terminal-footer__credits a' ) ).toHaveText( 'WordPress.org' );
+		await expect( page.locator( '.terminal-footer__credits a' ) ).toHaveText( 'WordPress' );
 
 		const welcome = page.locator( '.terminal-welcome' );
 		const pause = welcome.getByRole( 'button', { name: 'Pausar cursor' } );
@@ -135,21 +135,12 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		expect( await page.evaluate( () => document.documentElement.scrollWidth ) ).toBeLessThanOrEqual( 320 );
 	} );
 
-	test( 'article metadata lines up with the title and omits an empty update date', async ( { page } ) => {
-		await page.goto( '/nota-avulsa/' );
-		const left = ( selector: string ) => page.locator( selector ).first().evaluate( el => Math.round( el.getBoundingClientRect().left ) );
-		const title = await left( 'main h1' );
-		expect( await left( '.entry-meta-bar p' ) ).toBe( title );
-		expect( await left( '.terminal-comments' ) ).toBe( title );
-		await expect( page.locator( 'main' ) ).not.toContainText( 'ATUALIZADO:' );
-	} );
-
 	test( 'a post without category peers shows the related-posts empty state', async ( { page } ) => {
 		await page.goto( '/nota-avulsa/' );
 		const related = page.locator( '.terminal-related-posts' );
 		await expect( related.locator( '.wp-block-post-title' ) ).toHaveCount( 0 );
 		await expect( related ).toContainText( 'Ainda não há outras leituras' );
-		await related.getByRole( 'link', { name: /VER_ARTIGOS_RECENTES/i } ).click();
+		await related.getByRole( 'link', { name: 'Ver artigos recentes' } ).click();
 		await expect( page.locator( '#artigos-recentes' ) ).toBeInViewport();
 	} );
 
@@ -301,7 +292,7 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 
 	test( 'header search link opens the search page ready to type', async ( { page } ) => {
 		await page.goto( '/hello-terminal/' );
-		await page.locator( 'header' ).getByRole( 'link', { name: '[BUSCAR]' } ).click();
+		await page.locator( 'header' ).getByRole( 'link', { name: 'Buscar no blog' } ).click();
 		await expect( page ).toHaveURL( /\/\?s=$/ );
 		await expect( page.locator( 'main h1' ) ).toHaveText( 'Buscar no blog' );
 		await expect( page.locator( 'main input[name="s"]' ) ).toBeFocused();
@@ -310,6 +301,33 @@ test.describe( 'Terminal Blog Dev main pages', () => {
 		await page.keyboard.press( 'Enter' );
 		await expect( page.locator( 'main h1' ) ).toContainText( 'Terminal' );
 		await expect( page.locator( 'main input[name="s"]' ) ).not.toBeFocused();
+	} );
+
+	for ( const width of [ 320, 360, 375, 768, 1280 ] ) {
+		test( `the header keeps the site logo beside the prompt at ${ width }px`, async ( { page } ) => {
+			await page.setViewportSize( { width, height: 760 } );
+			await page.goto( '/' );
+			const logo = page.locator( '.terminal-header .wp-block-site-logo a' );
+			await expect( logo ).toHaveAttribute( 'href', /\/$/ );
+			await expect( logo.locator( 'img' ) ).toHaveAttribute( 'alt', /\S/ );
+			const [ image, prompt, toggle ] = await Promise.all( [ logo, page.locator( '.terminal-header__brand a' ), page.locator( '.terminal-theme-toggle button' ) ].map( item => item.boundingBox() ) );
+			expect( [ image!.width, image!.height ] ).toEqual( [ 44, 44 ] );
+			expect( prompt!.x ).toBeGreaterThanOrEqual( image!.x + 44 );
+			expect( Math.abs( prompt!.y + prompt!.height / 2 - image!.y - 22 ) ).toBeLessThanOrEqual( 1 );
+			expect( toggle!.x + toggle!.width ).toBeLessThanOrEqual( width );
+			if ( width !== 768 ) {
+				expect( Math.abs( toggle!.y - image!.y ), 'uma linha só' ).toBeLessThanOrEqual( 2 );
+			}
+		} );
+	}
+
+	test( 'the open mobile menu shows the whole focus ring', async ( { page } ) => {
+		await page.setViewportSize( { width: 375, height: 760 } );
+		await page.goto( '/' );
+		await page.locator( '.terminal-header .wp-block-navigation__responsive-container-open' ).click();
+		const link = page.locator( '.terminal-header .is-menu-open a' ).first();
+		await expect( link ).toBeVisible();
+		expect( ( await link.boundingBox() )!.x ).toBeGreaterThanOrEqual( 8 );
 	} );
 
 	test( 'each listed post is a single keyboard destination', async ( { page } ) => {

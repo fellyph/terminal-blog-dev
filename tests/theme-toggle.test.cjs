@@ -55,7 +55,7 @@ function browser( { stored = null, light = false, blockReads = false, blockWrite
 	return {
 		run( source = script ) { vm.runInNewContext( source, context ); },
 		theme() { return attributes[ 'data-theme' ]; },
-		label() { return button.textContent.replace( /^\[TEMA: (.*)\]$/, '$1' ); },
+		label() { return buttonAttributes[ 'aria-label' ].match( /: (.*)\.$/ )[ 1 ]; },
 		text() { return button.textContent; },
 		accessibleLabel() { return buttonAttributes[ 'aria-label' ]; },
 		saved() { return stored; },
@@ -69,7 +69,7 @@ test( 'valid saved preference takes precedence over the system', () => {
 	const page = browser( { stored: 'light' } );
 	page.run();
 	assert.equal( page.theme(), 'light' );
-	assert.equal( page.label(), 'CLARO' );
+	assert.equal( page.label(), 'Claro' );
 	page.system( false );
 	assert.equal( page.theme(), 'light' );
 } );
@@ -80,7 +80,7 @@ test( 'blocked reads still apply the system preference and install handlers', ()
 	assert.equal( page.theme(), 'light' );
 	page.click();
 	assert.equal( page.theme(), 'dark' );
-	assert.equal( page.label(), 'ESCURO' );
+	assert.equal( page.label(), 'Escuro' );
 	assert.match( page.accessibleLabel(), /Escuro/ );
 	page.system( true );
 	assert.equal( page.theme(), 'dark' );
@@ -91,7 +91,7 @@ test( 'blocked writes do not prevent clicking or keyboard switching', () => {
 	page.run();
 	page.click();
 	assert.equal( page.theme(), 'light' );
-	assert.equal( page.label(), 'CLARO' );
+	assert.equal( page.label(), 'Claro' );
 	page.key( 'Enter' );
 	assert.equal( page.theme(), 'dark' );
 	page.key( ' ' );
@@ -109,16 +109,16 @@ test( 'working storage persists the selected theme', () => {
 	assert.equal( reloaded.theme(), 'light' );
 } );
 
-test( 'native Button blocks show and announce the current theme', () => {
+test( 'native Button blocks name the current theme and keep their own text', () => {
 	const page = browser( { blockWrites: true } );
 	page.run();
-	assert.equal( page.text(), '[TEMA: ESCURO]' );
+	assert.equal( page.label(), 'Escuro' );
 	page.click();
 	assert.equal( page.theme(), 'light' );
-	assert.equal( page.text(), '[TEMA: CLARO]' );
-	assert.match( page.accessibleLabel(), /Claro/ );
+	assert.equal( page.label(), 'Claro' );
 	page.key( 'Enter' );
-	assert.equal( page.text(), '[TEMA: ESCURO]' );
+	assert.equal( page.label(), 'Escuro' );
+	assert.equal( page.text(), '' );
 } );
 
 test( 'system changes apply until an explicit theme is selected', () => {

@@ -16,15 +16,12 @@
 	/* ----------------------------------------
 	   Spacing
 	   ---------------------------------------- */
-	--space-xs: 0.25rem;   /* 4px */
-	--space-sm: 0.5rem;    /* 8px */
 	--space-md: 0.75rem;   /* 12px */
 	--space-lg: 1rem;      /* 16px */
 
 	/* ----------------------------------------
 	   Typography
 	   ---------------------------------------- */
-	--letter-spacing-wide: 0.05em;
 
 	/* ----------------------------------------
 	   Transitions & Animations
@@ -66,34 +63,8 @@ body {
 }
 
 /* Theme Toggle Button */
-.theme-toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: 0;
-	background: transparent;
-	border: 1px solid var(--theme-primary);
-	border-radius: 0;
-	padding: var(--space-xs) var(--space-sm);
-	font-family: var(--wp--preset--font-family--monospace);
-	font-size: var(--wp--preset--font-size--small, 0.875rem);
-	color: var(--theme-primary);
-	cursor: pointer;
-	text-transform: uppercase;
-	letter-spacing: var(--letter-spacing-wide);
-}
-
 .theme-toggle.switching {
 	animation: theme-switch var(--transition-slow);
-}
-
-/* Header controls follow the selected theme palette. */
-[data-theme="light"] .terminal-site-header {
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg);
-}
-
-[data-theme="light"] .terminal-site-header .has-foreground-color {
-	color: var(--theme-fg) !important;
 }
 
 /* Toggle animation */
@@ -270,16 +241,8 @@ body::before {
 	z-index: 9997;
 }
 
-body.single-post::before {
-	background: radial-gradient(ellipse at center, transparent 72%, rgba(0, 0, 0, 0.2) 100%);
-}
-
 [data-theme="light"] body::before {
 	background: radial-gradient(ellipse at center, transparent 65%, rgba(0, 0, 0, 0.12) 100%);
-}
-
-[data-theme="light"] body.single-post::before {
-	background: radial-gradient(ellipse at center, transparent 78%, rgba(0, 0, 0, 0.06) 100%);
 }
 
 /* ----------------------------------------
@@ -567,32 +530,13 @@ main figcaption a:not(.wp-element-button) {
 	text-decoration: underline;
 }
 
-[data-theme="light"] .terminal-site-header .has-primary-color {
-	color: var(--theme-primary) !important;
-}
-
 .wp-block-navigation__responsive-container-open,
-.wp-block-navigation__responsive-container-close,
-.theme-toggle {
+.wp-block-navigation__responsive-container-close {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	min-width: 44px;
 	min-height: 44px;
-}
-
-.theme-toggle:hover {
-	background: var(--theme-glow-minimal);
-}
-
-.theme-toggle:focus {
-	outline: 2px solid var(--theme-primary);
-	outline-offset: 2px;
-}
-
-[data-theme="light"] .terminal-site-header .theme-toggle {
-	color: var(--theme-primary);
-	border-color: var(--theme-primary);
 }
 
 /* ----------------------------------------
@@ -635,34 +579,6 @@ main figcaption a:not(.wp-element-button) {
 	}
 }
 
-.terminal-site-footer {
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg-muted);
-}
-
-[data-theme="light"] .terminal-site-footer {
-	background-color: var(--theme-bg) !important;
-	color: var(--theme-fg-muted);
-}
-
-[data-theme="light"] .terminal-site-header .has-primary-color,
-[data-theme="light"] .terminal-site-footer .has-primary-color {
-	color: var(--theme-primary) !important;
-}
-
-[data-theme="light"] .terminal-site-footer a {
-	color: var(--theme-primary) !important;
-}
-
-[data-theme="light"] .terminal-site-header .wp-block-navigation a {
-	color: var(--theme-fg) !important;
-}
-
-/* Preserve accessible contrast on the light header surface. */
-[data-theme="light"] .terminal-site-header .wp-block-site-title a {
-	color: var(--theme-primary) !important;
-}
-
 @media (max-width: 781px) {
 
 	.wp-block-navigation-item__content {
@@ -678,18 +594,6 @@ main figcaption a:not(.wp-element-button) {
 	html:focus-within {
 		scroll-behavior: auto;
 	}
-}
-
-[data-theme="light"] .terminal-site-header .wp-block-site-tagline,
-[data-theme="light"] .terminal-site-header .has-foreground-muted-color,
-[data-theme="light"] .terminal-site-footer .has-foreground-muted-color {
-	color: var(--theme-fg-muted) !important;
-}
-
-[data-theme="light"] .terminal-site-header .wp-block-navigation-item__content,
-[data-theme="light"] .terminal-site-header .wp-block-navigation__responsive-container-open,
-[data-theme="light"] .terminal-site-header .wp-block-navigation__responsive-container-close {
-	color: var(--theme-fg) !important;
 }
 
 .terminal-site-header .wp-block-navigation-item__content[aria-current="page"] {
@@ -793,25 +697,6 @@ pre.wp-block-code:focus-visible {
 	max-width: min(68ch, 100%);
 	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 800px)) / 2)) !important;
 	margin-right: auto !important;
-}
-
-[data-theme="light"] .terminal-site-footer p:not(.has-primary-color) {
-	color: var(--theme-fg-muted) !important;
-}
-
-/* --- P1 #1: metadados do artigo quebram em vez de estourar a viewport --- */
-.entry-meta-bar {
-	column-gap: var(--space-md, 1rem);
-	row-gap: 0.5rem;
-}
-
-.entry-meta-bar > * {
-	min-width: 0;
-	max-width: 100%;
-}
-
-.wp-block-post-terms {
-	overflow-wrap: anywhere;
 }
 
 /* Nunca estoura o container, mas respeita a largura de conteúdo (800px)
@@ -993,48 +878,5 @@ form[toolname="search_blog"] button:tool-submit-active {
 
 	::-webkit-scrollbar-thumb:hover {
 		background: var(--theme-primary);
-	}
-}
-
-/* Scroll-driven reading progress bar on single posts */
-@media (prefers-reduced-motion: no-preference) {
-
-	@supports (animation-timeline: scroll()) {
-
-		@keyframes terminal-reading-progress-grow {
-
-			from {
-				transform: scaleX(0);
-			}
-
-			to {
-				transform: scaleX(1);
-			}
-		}
-
-		.terminal-reading-progress {
-			position: fixed;
-			inset-block-start: 0;
-			inset-inline: 0;
-			block-size: 2px;
-			background: var(--theme-primary);
-			transform-origin: 0 50%;
-			transform: scaleX(0);
-			z-index: 9998;
-			pointer-events: none;
-			animation: terminal-reading-progress-grow auto linear;
-			animation-timeline: scroll();
-		}
-
-		body.admin-bar .terminal-reading-progress {
-			inset-block-start: var(--wp-admin--admin-bar--height, 32px);
-		}
-	}
-}
-
-@media print {
-
-	.terminal-reading-progress {
-		display: none;
 	}
 }

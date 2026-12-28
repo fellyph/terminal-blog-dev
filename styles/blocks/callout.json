@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dica ou aviso",
+	"slug": "callout",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"border": {
+			"radius": "12px"
+		},
+		"color": {
+			"background": "var:preset|color|accent-soft",
+			"text": "var:preset|color|foreground"
+		},
+		"spacing": {
+			"padding": {
+				"top": "20px",
+				"right": "24px",
+				"bottom": "20px",
+				"left": "60px"
+			}
+		},
+		"typography": {
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.6"
+		}
+	}
+}

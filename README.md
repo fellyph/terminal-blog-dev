@@ -1,6 +1,6 @@
 # Terminal Blog Dev
 
-Block theme do blog de Fellyph Cintra, com estética inspirada em terminal e foco em conteúdo técnico sobre WordPress, inteligência artificial, PWA e tecnologias web.
+Block theme do blog de Fellyph Cintra, com estética inspirada em terminal, leitura calma nos artigos e foco em conteúdo técnico sobre WordPress, inteligência artificial, PWA e tecnologias web.
 
 ## Requisitos
 
@@ -20,7 +20,22 @@ O WordPress aplica `page-sobre.html` à página com slug `sobre` quando ela usa 
 
 ## Uma linguagem para todas as telas
 
-Início, artigo, página, categoria, tag, autor e busca usam as mesmas regras de título, lista, data, assunto, paginação, campo de busca e botão. Elas ficam no começo de `assets/css/old-school.css`; `archive.css` e `search.css` só acrescentam o que é próprio de cada tela. As margens laterais vêm de `styles.spacing.padding` em `theme.json`, e cabeçalho, conteúdo e rodapé começam na mesma linha em qualquer largura. O teste `tests/e2e/consistency.spec.ts` compara os estilos calculados entre as telas e falha quando uma delas se afasta das outras.
+Início, página, categoria, tag, autor e busca usam as mesmas regras de título, lista, data, assunto, paginação, campo de busca e botão. Elas ficam no começo de `assets/css/old-school.css`; `archive.css` e `search.css` só acrescentam o que é próprio de cada tela. As margens laterais vêm de `styles.spacing.padding` em `theme.json`, e cabeçalho, conteúdo e rodapé começam na mesma linha em qualquer largura. O teste `tests/e2e/consistency.spec.ts` compara os estilos calculados entre as telas e falha quando uma delas se afasta das outras. O artigo é a exceção: tem um desenho próprio, descrito a seguir.
+
+## Página de artigo
+
+O artigo usa Space Grotesk no texto e JetBrains Mono em código, tags e nos pequenos rótulos `// neste artigo` e `// leituras relacionadas`. A linguagem de terminal fica no cabeçalho e no rodapé. Tamanhos e cores vêm de `theme.json` e de `styles/blocks/article.json`; `assets/css/article.css` tem o que eles não alcançam, e a paleta de cada modo de cores está em `colors.css`.
+
+Estas partes são montadas por `includes/article.php` e não exigem nada de quem escreve:
+
+- **Tempo de leitura:** cerca de 200 palavras por minuto.
+- **Sumário:** lista os H2 quando há pelo menos dois. Um índice do WordPress ou do Rank Math dentro do texto deixa de aparecer, porque repetiria o da página. A partir de 860 px de largura ele fica fixo ao lado do texto até o fim do artigo; em telas menores, fica acima do texto. O clique leva à seção com rolagem suave, menos para quem pede menos movimento.
+- **Resumo abaixo do título:** aparece só quando o campo **Resumo** do artigo foi preenchido.
+- **Trilha:** usa a categoria principal do Yoast, ou a primeira categoria, e a tag com mais artigos.
+- **Perfis do autor:** são os links sociais salvos no rodapé. O texto vem de **Usuários → Perfil → Informações biográficas**.
+- **Compartilhar:** abre o compartilhamento do aparelho ou copia o link. O botão do Super Web Share fica fora dos artigos para não haver dois; nas páginas, ele continua.
+
+Para mostrar o nome de um arquivo na barra de um bloco de código, renomeie o bloco na **Visualização em lista** do editor, por exemplo para `functions.php`. Sem nome, a barra mostra a linguagem. Para uma dica ou um aviso, insira o padrão **Dica ou aviso** ou aplique esse estilo a um Grupo.
 
 ## Avatar padrão
 
@@ -32,7 +47,7 @@ O cabeçalho padrão não pressupõe que exista uma página de contato. Para adi
 
 Cabeçalhos e rodapés personalizados no Editor do site ficam salvos no banco de dados e têm prioridade sobre `parts/header.html` e `parts/footer.html`. Atualizar o tema ou sua versão não substitui essas partes: para aplicar o novo layout, atualize as versões salvas no Editor do site, preservando o logo, os menus e os links sociais. Essas personalizações também precisam ser transferidas separadamente entre o ambiente local e o site publicado; elas não entram em um commit Git.
 
-O seletor de cabeçalhos oferece três padrões completos: **Cabeçalho padrão** (logo, título, descrição e menu), **Cabeçalho compacto** (título e menu) e **Cabeçalho com busca** (identidade, pesquisa e menu). Todos incluem o seletor de cores em um bloco Botão nativo e reutilizam o menu do cabeçalho personalizado atual. Sem um menu selecionado, usam uma lista de páginas em vez de escolher um menu de outra área do site. O tema usa o primeiro padrão e exibe a busca depois da lista de artigos na página inicial. O seletor de cores avulso fica na categoria Terminal Blog Dev; a arte ASCII fica em Banners.
+O seletor de cabeçalhos oferece três padrões completos: **Cabeçalho padrão** (logo, nome do blog como linha de terminal, menu, busca e cores), **Cabeçalho compacto** (título e menu) e **Cabeçalho com busca** (logo, linha de terminal, pesquisa e menu). Todos incluem o seletor de cores em um bloco Botão nativo e reutilizam o menu do cabeçalho personalizado atual. Sem um menu selecionado, usam uma lista de páginas em vez de escolher um menu de outra área do site. O tema usa o primeiro padrão e exibe a busca depois da lista de artigos na página inicial. O seletor de cores avulso fica na categoria Terminal Blog Dev; a arte ASCII fica em Banners.
 
 O seletor de rodapés oferece **Rodapé padrão** (identidade, menu e redes sociais), **Rodapé compacto** (título e links em uma faixa) e **Rodapé com pixel art** (cena de terminal nas paletas clara e escura). A opção com pixel art é o padrão do tema, com pausa da animação e suporte a movimento reduzido. As três opções reutilizam o menu e os perfis sociais do rodapé personalizado atual. Links inseridos diretamente no bloco Navegação também são preservados. Sem configuração anterior, a navegação usa uma lista de páginas e não cria perfis sociais nem links para páginas legais inexistentes.
 
@@ -50,7 +65,7 @@ Para conferir a integração com consultas reais, paginação, estado vazio, ace
 
 ## Idioma e traduções
 
-Os textos decorativos e de interface têm português brasileiro como padrão e suporte a gettext nos patterns PHP. O tema mantém os prompts, colchetes, sublinhados e nomes de arquivo da identidade visual, com rótulos como `ARTIGOS_RECENTES`, `LEITURAS_RELACIONADAS`, `[LER_ARTIGO]` e `[PRÓXIMA]`. Comandos reais, marcas, identificadores e URLs são preservados.
+Os textos decorativos e de interface têm português brasileiro como padrão e suporte a gettext nos patterns PHP. O tema mantém os prompts, colchetes, sublinhados e nomes de arquivo da identidade visual, com rótulos como `ARTIGOS_RECENTES`, `[LER_ARTIGO]` e `[PRÓXIMA]`. Comandos reais, marcas, identificadores e URLs são preservados.
 
 Rótulos conhecidos de versões anteriores, como `[ABOUT_ME.SH]`, `LOADING_FILE` e `search_query>`, também são localizados ao carregar os modelos salvos. Isso mantém o Editor do site e o frontend consistentes sem sobrescrever personalizações no banco. Textos de artigos, código, navegação e blocos de plugins não são traduzidos por substituição global. Nos arquivos HTML e nos metadados da pixel art, o português serve de alternativa estática.
 
@@ -93,7 +108,7 @@ WP_VERSION=6.6 PHP_VERSION=8.0 npm run test:wordpress -- search structure
 
 O teste `structure` confere se modelos, padrões, partes, imagens e versões que dependem uns dos outros existem e combinam. Ele também aponta sobras: estilos sem marcação, variáveis de CSS sem uso e padrões internos que nenhum modelo chama. No GitHub, os testes PHP rodam nas versões mínimas declaradas em `style.css` e nas atuais, e o tema empacotado fica disponível para download em cada execução de **Theme tests**.
 
-A suíte `test:e2e` também abre todos os padrões e modelos no editor para encontrar blocos inválidos e passa o axe em onze páginas, nos temas claro e escuro. Ela verifica as páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
+A suíte `test:e2e` também abre todos os padrões e modelos no editor para encontrar blocos inválidos e passa o axe em onze páginas, nos temas claro e escuro. O arquivo `article.spec.ts` cobre a página de artigo: medidas em 375, 768 e 1280 px, sumário, copiar, compartilhar, barra de progresso e troca de cores. A suíte também verifica as demais páginas do tema, incluindo paginação, links, leituras relacionadas, comentários e o arquivo de autor em telas pequenas.
 
 Em `test:vitals`, o Playwright abre a home, um artigo, uma categoria e a página Sobre em uma instalação temporária do WordPress Playground. Em cada página, alterna o tema de cores por clique ou toque e volta com o teclado. O pacote `web-vitals` mede o carregamento, a estabilidade visual e a resposta às interações.
 
@@ -130,5 +145,5 @@ O tema funciona diretamente com os arquivos versionados, sem etapa de compilaç�
 
 ## Licença
 
-GPL-2.0-or-later.
+GPL-2.0-or-later. As fontes Space Grotesk e JetBrains Mono, em `assets/fonts/`, usam a SIL Open Font License 1.1.
 

@@ -69,7 +69,7 @@ terminal_i18n_check( array( 'saved', 'foreign' ) === array_keys( $collection ) &
 
 terminal_i18n_check( str_contains( terminal_i18n_pattern( 'author-profile' ), '>Artigos deste autor</p>' ), 'Patterns must default to Portuguese.' );
 $credit = terminal_i18n_pattern( 'footer-credits' );
-terminal_i18n_check( str_contains( $credit, 'Desenvolvido com <a' ) && str_contains( $credit, '>WordPress.org</a>.' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
+terminal_i18n_check( str_contains( $credit, 'Feito com <a' ) && str_contains( $credit, '>WordPress</a></p>' ), 'A complete translated sentence must retain its spaces, link and brand name.' );
 foreach ( glob( get_template_directory() . '/patterns/*.php' ) as $file ) {
 	$content = terminal_i18n_pattern( basename( $file, '.php' ) );
 	terminal_i18n_check( ! terminal_blog_dev_template_part_missing_blocks( parse_blocks( $content ) ), 'Translated patterns must still use registered native blocks: ' . basename( $file ) );
@@ -97,7 +97,7 @@ foreach ( array(
 	'Artigos deste autor' => 'Articles by this author',
 	'Pesquisar novamente' => 'Search "again" & learn -->',
 	'Pesquisar no blog' => 'Search "blog" & learn -->',
-	'Desenvolvido com %s.' => 'Powered by %s.',
+	'Feito com %s' => 'Made with %s',
 	'Artigos deste arquivo' => 'Archive articles',
 	'Digite um assunto' => 'Type a "topic" -->',
 	'[LER_ARTIGO]' => '[READ_ARTICLE]',
@@ -114,7 +114,7 @@ try {
 	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'author-profile' ), '>Articles by this author</p>' ), 'Patterns must honor a loaded translation catalog.' );
 	$search = terminal_blog_dev_find_footer_block( parse_blocks( terminal_i18n_pattern( 'search-results' ) ), 'core/search' );
 	terminal_i18n_check( 'Search "blog" & learn -->' === $search['attrs']['label'], 'Quotes, ampersands and comment terminators in translations must round-trip through block JSON.' );
-	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'footer-credits' ), 'Powered by <a' ), 'The translated sentence must retain its format placeholder and link.' );
+	terminal_i18n_check( str_contains( terminal_i18n_pattern( 'footer-credits' ), 'Made with <a' ), 'The translated sentence must retain its format placeholder and link.' );
 	$archive = terminal_i18n_pattern( 'category-archive' );
 	terminal_i18n_check( str_contains( $archive, '>Archive articles</p>' ), 'Archive interface copy must honor the active catalog.' );
 	$archive_search = terminal_blog_dev_find_footer_block( parse_blocks( $archive ), 'core/search' );

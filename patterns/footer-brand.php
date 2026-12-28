@@ -1,13 +1,11 @@
 <?php
 /**
- * Title: Identidade do rodapé
+ * Title: Agradecimento do rodapé
  * Slug: terminal-blog-dev/footer-brand
  * Inserter: false
+ * Description: Uma linha de terminal que agradece a leitura.
  */
 ?>
-<!-- wp:group {"className":"terminal-footer__brand","layout":{"type":"default"}} -->
-<div class="wp-block-group terminal-footer__brand">
-	<!-- wp:site-title {"level":0,"fontSize":"x-large","textColor":"primary"} /-->
-	<!-- wp:site-tagline {"fontSize":"small","textColor":"foreground-muted"} /-->
-</div>
-<!-- /wp:group -->
+<!-- wp:paragraph {"className":"terminal-footer__brand","textColor":"foreground","fontSize":"label","fontFamily":"code"} -->
+<p class="terminal-footer__brand has-foreground-color has-text-color has-code-font-family has-label-font-size"><?php esc_html_e( 'fellyph@blog:~$ echo "obrigado por ler"', 'terminal-blog-dev' ); ?></p>
+<!-- /wp:paragraph -->

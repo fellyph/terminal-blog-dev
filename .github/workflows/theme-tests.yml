@@ -79,7 +79,7 @@ jobs:
       - name: Check the files a site needs
         run: |
           unzip -Z1 terminal-blog-dev.zip | sed 's#^terminal-blog-dev/##' > files.txt
-          for file in style.css theme.json functions.php screenshot.jpg $(git ls-files templates parts patterns includes languages assets); do
+          for file in style.css theme.json functions.php screenshot.jpg $(git ls-files templates parts patterns styles includes languages assets); do
             grep -qxF "$file" files.txt || { echo "::error::$file is missing from the package"; exit 1; }
           done
       - uses: actions/upload-artifact@v7.0.2

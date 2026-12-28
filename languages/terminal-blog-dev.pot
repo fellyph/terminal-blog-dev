@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T23:50:36+00:00\n"
+"POT-Creation-Date: 2026-12-28T10:43:39+00:00\n"
 "Project-Id-Version: Terminal Blog Dev 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/terminal-blog-dev\n"
 "X-Domain: terminal-blog-dev\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css:2
-#: functions.php:559
+#: functions.php:570
 msgid "Terminal Blog Dev"
 msgstr ""
 
@@ -40,80 +40,86 @@ msgstr ""
 msgid "https://fellyph.com.br"
 msgstr ""
 
-#: functions.php:187
+#: functions.php:179
 msgid "Artigo do terminal"
 msgstr ""
 
-#: functions.php:278
-msgid "Pausar"
+#: functions.php:257
+msgid "Copiado"
 msgstr ""
 
-#: functions.php:279
-msgid "Animar"
-msgstr ""
-
-#: functions.php:280
-msgid "Pausar animação do rodapé"
-msgstr ""
-
-#: functions.php:281
-msgid "Reproduzir animação do rodapé"
-msgstr ""
-
-#: functions.php:301
-#: patterns/theme-toggle.php:14
-msgid "TEMA"
-msgstr ""
-
-#: functions.php:302
-msgid "Escuro"
-msgstr ""
-
-#: functions.php:303
-msgid "Claro"
-msgstr ""
-
-#: functions.php:304
-msgid "Alternar tema de cores"
-msgstr ""
-
-#: functions.php:305
-msgid "Tema atual"
-msgstr ""
-
-#: functions.php:306
-msgid "Tema alterado para"
-msgstr ""
-
-#: functions.php:560
-msgid "Padrões em estilo terminal para o tema Terminal Blog Dev."
-msgstr ""
-
-#: functions.php:586
-msgid "Bloco de código, rolável na horizontal"
-msgstr ""
-
-#: functions.php:606
-msgid "Copiar link"
-msgstr ""
-
-#: functions.php:607
+#: functions.php:258
+#: functions.php:618
 msgid "Link copiado"
 msgstr ""
 
-#: functions.php:636
+#: functions.php:259
+msgid "Não foi possível copiar"
+msgstr ""
+
+#: functions.php:290
+msgid "Pausar"
+msgstr ""
+
+#: functions.php:291
+msgid "Animar"
+msgstr ""
+
+#: functions.php:292
+msgid "Pausar animação do rodapé"
+msgstr ""
+
+#: functions.php:293
+msgid "Reproduzir animação do rodapé"
+msgstr ""
+
+#: functions.php:313
+msgid "Escuro"
+msgstr ""
+
+#: functions.php:314
+msgid "Claro"
+msgstr ""
+
+#: functions.php:315
+#: patterns/theme-toggle.php:14
+msgid "Alternar tema de cores"
+msgstr ""
+
+#: functions.php:316
+msgid "Tema atual"
+msgstr ""
+
+#: functions.php:317
+msgid "Tema alterado para"
+msgstr ""
+
+#: functions.php:571
+msgid "Padrões em estilo terminal para o tema Terminal Blog Dev."
+msgstr ""
+
+#: functions.php:597
+msgid "Bloco de código, rolável na horizontal"
+msgstr ""
+
+#: functions.php:617
+msgid "Copiar link"
+msgstr ""
+
+#: functions.php:647
 msgid "Compartilhar este artigo"
 msgstr ""
 
-#: functions.php:641
+#: functions.php:652
 msgid "Fechar"
 msgstr ""
 
-#: functions.php:646
+#: functions.php:657
+#: patterns/article-end.php:16
 msgid "Compartilhar"
 msgstr ""
 
-#: functions.php:796
+#: functions.php:808
 msgid "As informações de contato ainda não foram publicadas."
 msgstr ""
 
@@ -129,6 +135,34 @@ msgstr ""
 #: includes/archive.php:53
 #, php-format
 msgid "Arquivo de %s"
+msgstr ""
+
+#: includes/article.php:24
+msgid "Dados do artigo"
+msgstr ""
+
+#. translators: %d: Estimated reading time in minutes.
+#: includes/article.php:52
+#, php-format
+msgid "%d min de leitura"
+msgstr ""
+
+#: includes/article.php:233
+msgid "Neste artigo"
+msgstr ""
+
+#: includes/article.php:234
+msgid "// neste artigo"
+msgstr ""
+
+#: includes/article.php:283
+#: includes/article.php:284
+#: includes/article.php:314
+msgid "Texto"
+msgstr ""
+
+#: includes/article.php:345
+msgid "Copiar"
 msgstr ""
 
 #: includes/footer-patterns.php:53
@@ -178,7 +212,6 @@ msgstr ""
 #: includes/i18n.php:27
 #: patterns/author-profile.php:61
 #: patterns/category-archive.php:63
-#: patterns/comments-terminal.php:46
 #: patterns/search-results.php:61
 msgid "[ANTERIOR]"
 msgstr ""
@@ -186,7 +219,6 @@ msgstr ""
 #: includes/i18n.php:28
 #: patterns/author-profile.php:63
 #: patterns/category-archive.php:65
-#: patterns/comments-terminal.php:48
 #: patterns/search-results.php:63
 msgid "[PRÓXIMA]"
 msgstr ""
@@ -195,7 +227,6 @@ msgstr ""
 #: patterns/author-profile.php:38
 #: patterns/category-archive.php:40
 #: patterns/error-404.php:32
-#: patterns/header-search-link.php:10
 #: patterns/search-results.php:18
 msgid "[BUSCAR]"
 msgstr ""
@@ -348,24 +379,31 @@ msgstr ""
 msgid "// REGISTRO_DO_SISTEMA"
 msgstr ""
 
+#. translators: %d: Position of the code example in the article.
+#: includes/reading.php:26
+#, php-format
+msgid "Copiar exemplo de código %d"
+msgstr ""
+
 #. translators: 1: Position of the code example in the article. 2: Programming language.
-#: includes/reading.php:27
+#: includes/reading.php:35
 #, php-format
 msgid "Exemplo de código %1$d: %2$s"
 msgstr ""
 
 #. translators: %d: Position of the code example in the article.
-#: includes/reading.php:30
+#: includes/reading.php:38
 #, php-format
 msgid "Exemplo de código %d"
 msgstr ""
 
-#: includes/reading.php:54
+#: includes/reading.php:62
 msgid "Tabela"
 msgstr ""
 
 #: includes/search.php:31
 #: includes/search.php:163
+#: patterns/header-search-link.php:10
 msgid "Buscar no blog"
 msgstr ""
 
@@ -391,6 +429,24 @@ msgstr ""
 #: includes/search.php:166
 #, php-format
 msgid "Busca por “%s”"
+msgstr ""
+
+#: patterns/article-end.php:3
+msgctxt "Pattern title"
+msgid "Fim do artigo"
+msgstr ""
+
+#: patterns/article-end.php:6
+msgctxt "Pattern description"
+msgid "Tags, compartilhar, autor e os artigos vizinhos, na mesma coluna do texto."
+msgstr ""
+
+#: patterns/article-end.php:43
+msgid "← Anterior"
+msgstr ""
+
+#: patterns/article-end.php:45
+msgid "Próximo →"
 msgstr ""
 
 #: patterns/author-profile.php:3
@@ -429,6 +485,24 @@ msgstr ""
 msgid "Use a pesquisa para encontrar outro assunto ou volte à página inicial."
 msgstr ""
 
+#: patterns/callout.php:3
+msgctxt "Pattern title"
+msgid "Dica ou aviso"
+msgstr ""
+
+#: patterns/callout.php:7
+msgctxt "Pattern description"
+msgid "Caixa com ícone para uma dica ou um aviso no meio do texto. Troque o rótulo em negrito."
+msgstr ""
+
+#: patterns/callout.php:14
+msgid "Dica:"
+msgstr ""
+
+#: patterns/callout.php:14
+msgid "escreva aqui o que ajuda o leitor a seguir em frente."
+msgstr ""
+
 #: patterns/category-archive.php:3
 msgctxt "Pattern title"
 msgid "Arquivo de artigos"
@@ -449,12 +523,24 @@ msgstr ""
 
 #: patterns/comments-terminal.php:3
 msgctxt "Pattern title"
-msgid "Comentários em estilo terminal"
+msgid "Comentários"
 msgstr ""
 
 #: patterns/comments-terminal.php:7
 msgctxt "Pattern description"
 msgid "Comentários com foto, data e respostas, e o formulário no fim."
+msgstr ""
+
+#: patterns/comments-terminal.php:14
+msgid "Comentários"
+msgstr ""
+
+#: patterns/comments-terminal.php:48
+msgid "Comentários anteriores"
+msgstr ""
+
+#: patterns/comments-terminal.php:50
+msgid "Próximos comentários"
 msgstr ""
 
 #: patterns/error-404.php:3
@@ -481,7 +567,16 @@ msgstr ""
 
 #: patterns/footer-brand.php:3
 msgctxt "Pattern title"
-msgid "Identidade do rodapé"
+msgid "Agradecimento do rodapé"
+msgstr ""
+
+#: patterns/footer-brand.php:6
+msgctxt "Pattern description"
+msgid "Uma linha de terminal que agradece a leitura."
+msgstr ""
+
+#: patterns/footer-brand.php:10
+msgid "fellyph@blog:~$ echo \"obrigado por ler\""
 msgstr ""
 
 #: patterns/footer-compact.php:3
@@ -499,6 +594,11 @@ msgctxt "Pattern title"
 msgid "Conteúdo do rodapé"
 msgstr ""
 
+#: patterns/footer-content.php:6
+msgctxt "Pattern description"
+msgid "Agradecimento à esquerda. Perfis, menu e crédito à direita."
+msgstr ""
+
 #: patterns/footer-credits.php:3
 msgctxt "Pattern title"
 msgid "Crédito do rodapé"
@@ -507,7 +607,7 @@ msgstr ""
 #. translators: %s: Link to WordPress.
 #: patterns/footer-credits.php:11
 #, php-format
-msgid "Desenvolvido com %s."
+msgid "Feito com %s"
 msgstr ""
 
 #: patterns/footer-navigation.php:3
@@ -527,7 +627,7 @@ msgstr ""
 
 #: patterns/footer-pixel-art.php:8
 msgctxt "Pattern description"
-msgid "Cena de um terminal em pixel art, com versões clara e escura, identidade do site, menu e links sociais existentes."
+msgid "Cena noturna de um terminal em pixel art, agradecimento, perfis e menu existentes."
 msgstr ""
 
 #: patterns/footer-social-links.php:3
@@ -547,7 +647,7 @@ msgstr ""
 
 #: patterns/footer-standard.php:8
 msgctxt "Pattern description"
-msgid "Nome e descrição do site, menu do rodapé e links sociais existentes, sem ilustração."
+msgid "Agradecimento em uma linha de terminal, perfis e menu existentes, sem ilustração."
 msgstr ""
 
 #: patterns/header-brand.php:3
@@ -557,7 +657,11 @@ msgstr ""
 
 #: patterns/header-brand.php:6
 msgctxt "Pattern description"
-msgid "Logo, título e descrição definidos nas configurações do site."
+msgid "Logo do site e nome do blog como uma linha de terminal, com link para a página inicial."
+msgstr ""
+
+#: patterns/header-brand.php:13
+msgid "fellyph blog, página inicial"
 msgstr ""
 
 #: patterns/header-compact.php:3
@@ -591,7 +695,7 @@ msgstr ""
 
 #: patterns/header-search-link.php:6
 msgctxt "Pattern description"
-msgid "Leva à página de busca, com o campo pronto para digitar."
+msgid "Ícone que leva à página de busca, com o campo pronto para digitar."
 msgstr ""
 
 #: patterns/header-search.php:3
@@ -601,7 +705,7 @@ msgstr ""
 
 #: patterns/header-search.php:8
 msgctxt "Pattern description"
-msgid "Logo e nome do site com busca visível, menu e seletor de cores. Indicado para um blog com muitos artigos."
+msgid "Logo, linha de terminal com o nome do blog, busca visível, menu e seletor de cores. Indicado para um blog com muitos artigos."
 msgstr ""
 
 #: patterns/header-search.php:17
@@ -615,7 +719,7 @@ msgstr ""
 
 #: patterns/header-standard.php:8
 msgctxt "Pattern description"
-msgid "Logo e nome do site com menu e seletor de cores. Uma opção para blogs e páginas de conteúdo."
+msgid "Logo, linha de terminal com o nome do blog, menu, busca e seletor de cores."
 msgstr ""
 
 #: patterns/home-actions.php:3
@@ -643,7 +747,29 @@ msgid "Link para os artigos recentes"
 msgstr ""
 
 #: patterns/recent-posts-link.php:11
-msgid "[VER_ARTIGOS_RECENTES]"
+msgid "Ver artigos recentes"
+msgstr ""
+
+#: patterns/related-posts.php:3
+msgctxt "Pattern title"
+msgid "Continue lendo"
+msgstr ""
+
+#: patterns/related-posts.php:6
+msgctxt "Pattern description"
+msgid "Três artigos da mesma categoria, com capa, assunto, data e título."
+msgstr ""
+
+#: patterns/related-posts.php:12
+msgid "// leituras relacionadas"
+msgstr ""
+
+#: patterns/related-posts.php:16
+msgid "Continue lendo"
+msgstr ""
+
+#: patterns/related-posts.php:37
+msgid "Ainda não há outras leituras relacionadas a este artigo."
 msgstr ""
 
 #: patterns/search-actions.php:3
@@ -698,11 +824,7 @@ msgstr ""
 
 #: patterns/theme-toggle.php:7
 msgctxt "Pattern description"
-msgid "Botão para alternar entre as cores claras e escuras em estilo terminal."
-msgstr ""
-
-#: patterns/theme-toggle.php:14
-msgid "ESCURO"
+msgid "Botão com ícone para alternar entre as cores claras e escuras."
 msgstr ""
 
 #: patterns/workstation.php:3
@@ -776,6 +898,26 @@ msgid "Success"
 msgstr ""
 
 #: theme.json
+msgctxt "Color name"
+msgid "Superfície"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Fundo suave"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Destaque suave"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Fundo de código"
+msgstr ""
+
+#: theme.json
 msgctxt "Space size name"
 msgid "1"
 msgstr ""
@@ -826,6 +968,11 @@ msgid "Monospace"
 msgstr ""
 
 #: theme.json
+msgctxt "Font family name"
+msgid "JetBrains Mono"
+msgstr ""
+
+#: theme.json
 msgctxt "Font size name"
 msgid "Extra Small"
 msgstr ""
@@ -861,6 +1008,36 @@ msgid "3X Large"
 msgstr ""
 
 #: theme.json
+msgctxt "Font size name"
+msgid "Rótulo"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Artigo: texto"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Artigo: resumo"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Artigo: H3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Artigo: H2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Artigo: H1"
+msgstr ""
+
+#: theme.json
 msgctxt "Template part name"
 msgid "Header"
 msgstr ""
@@ -878,4 +1055,14 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Contato"
+msgstr ""
+
+#: styles/blocks/article.json
+msgctxt "Style variation name"
+msgid "Artigo"
+msgstr ""
+
+#: styles/blocks/callout.json
+msgctxt "Style variation name"
+msgid "Dica ou aviso"
 msgstr ""

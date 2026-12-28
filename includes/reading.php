@@ -10,8 +10,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Give every code example of an article its own accessible name.
  *
- * The regions would otherwise all be announced with the same words. Numbering
- * happens on the finished article, so excerpts rendered earlier do not count.
+ * The regions and their copy buttons would otherwise all be announced with the
+ * same words. Numbering happens on the finished article, so excerpts rendered
+ * earlier do not count.
  *
  * @param string $html Rendered post content.
  * @return string Content with numbered code examples.
@@ -19,7 +20,14 @@ defined( 'ABSPATH' ) || exit;
 function terminal_blog_dev_name_code_examples( $html ) {
 	$processor = new WP_HTML_Tag_Processor( $html );
 	$number    = 0;
-	while ( $processor->next_tag( array( 'tag_name' => 'PRE', 'class_name' => 'wp-block-code' ) ) ) {
+	while ( $processor->next_tag() ) {
+		if ( 'BUTTON' === $processor->get_tag() && $processor->has_class( 'terminal-code__copy' ) ) {
+			/* translators: %d: Position of the code example in the article. */
+			$processor->set_attribute( 'aria-label', sprintf( __( 'Copiar exemplo de código %d', 'terminal-blog-dev' ), $number + 1 ) );
+		}
+		if ( 'PRE' !== $processor->get_tag() || ! $processor->has_class( 'wp-block-code' ) ) {
+			continue;
+		}
 		++$number;
 		$language = $processor->get_attribute( 'data-shcb-language-name' );
 		if ( is_string( $language ) && '' !== $language ) {
@@ -56,21 +64,6 @@ function terminal_blog_dev_scrollable_table( $html ) {
 	return $processor->get_updated_html();
 }
 add_filter( 'render_block_core/table', 'terminal_blog_dev_scrollable_table' );
-
-/**
- * Drop the "updated" label of articles that were never updated.
- *
- * Core prints no date in that case, which left the label on its own.
- *
- * @param string $html  Rendered group block.
- * @param array  $block Parsed block.
- * @return string The group, or nothing when it has no date.
- */
-function terminal_blog_dev_hide_empty_updated_date( $html, $block ) {
-	$classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
-	return in_array( 'entry-updated', $classes, true ) && ! str_contains( $html, '<time' ) ? '' : $html;
-}
-add_filter( 'render_block_core/group', 'terminal_blog_dev_hide_empty_updated_date', 10, 2 );
 
 /**
  * Show the author as text when Yoast SEO redirects author archives to the home

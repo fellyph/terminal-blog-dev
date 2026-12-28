@@ -5,7 +5,7 @@
  * Categories: footer, terminal-blog-dev
  * Block Types: core/template-part/footer
  * Keywords: rodapé, navegação, links, redes sociais
- * Description: Nome e descrição do site, menu do rodapé e links sociais existentes, sem ilustração.
+ * Description: Agradecimento em uma linha de terminal, perfis e menu existentes, sem ilustração.
  * Viewport Width: 1280
  */
 ?>

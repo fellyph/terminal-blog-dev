@@ -53,7 +53,8 @@ function terminal_blog_dev_footer_navigation() {
 		'ariaLabel'   => __( 'Menu do rodapé', 'terminal-blog-dev' ),
 		'overlayMenu' => 'never',
 		'textColor'   => 'foreground-muted',
-		'fontSize'    => 'small',
+		'fontSize'    => 'label',
+		'fontFamily'  => 'code',
 		'className'   => 'terminal-footer__navigation',
 		'layout'      => array( 'type' => 'flex', 'justifyContent' => 'left', 'flexWrap' => 'wrap' ),
 	);

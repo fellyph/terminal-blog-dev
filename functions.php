@@ -20,6 +20,7 @@ require_once get_template_directory() . '/includes/search.php';
 require_once get_template_directory() . '/includes/social-image.php';
 require_once get_template_directory() . '/includes/template-part-patterns.php';
 require_once get_template_directory() . '/includes/footer-patterns.php';
+require_once get_template_directory() . '/includes/article.php';
 
 /**
  * Add resource hints for fonts to improve loading performance.
@@ -107,15 +108,6 @@ function terminal_blog_dev_critical_css() {
 	.wp-block-navigation-item__content { display: inline-flex !important; align-items: center; min-height: 44px; }
 	.wp-block-post-featured-image { overflow: hidden; }
 	.wp-block-post-featured-image a, .wp-block-post-featured-image img { display: block; width: 100%; height: auto; }
-	/* Theme toggle button critical */
-	.theme-toggle {
-		background: transparent;
-		border: 1px solid var(--theme-border);
-		color: var(--theme-primary);
-		padding: 0.25rem 0.5rem;
-		font-family: inherit;
-		cursor: pointer;
-	}
 	</style>
 	<?php
 }
@@ -135,7 +127,7 @@ function terminal_blog_dev_setup() {
 	add_theme_support( 'editor-styles' );
 
 	// Enqueue editor styles
-	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css', 'assets/css/search.css' ) );
+	add_editor_style( array( 'assets/css/colors.css', 'assets/css/editor-style.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/archive.css', 'assets/css/footer-art.css', 'assets/css/menu-pixels.css', 'assets/css/old-school.css', 'assets/css/search.css', 'assets/css/article.css' ) );
 
 	// Add support for responsive embedded content
 	add_theme_support( 'responsive-embeds' );
@@ -194,7 +186,7 @@ add_action( 'init', 'terminal_blog_dev_register_entry_style' );
 function terminal_blog_dev_rocket_exclusions( $patterns ) {
 	return array_merge(
 		$patterns,
-		array( 'terminal-early-theme', 'terminal-defer-styles', 'terminal-blog-dev-theme-toggle-js', 'terminal-blog-dev-workstation-js' )
+		array( 'terminal-early-theme', 'terminal-defer-styles', 'terminal-blog-dev-theme-toggle-js', 'terminal-blog-dev-workstation-js', 'terminal-blog-dev-article-js' )
 	);
 }
 add_filter( 'rocket_delay_js_exclusions', 'terminal_blog_dev_rocket_exclusions' );
@@ -249,6 +241,26 @@ function terminal_blog_dev_scripts() {
 		terminal_blog_dev_enqueue_css( 'search', array( 'terminal-blog-dev-archive', 'terminal-blog-dev-old-school' ) );
 	}
 
+	if ( terminal_blog_dev_is_article() ) {
+		terminal_blog_dev_enqueue_css( 'article', array( 'terminal-blog-dev-custom', 'terminal-blog-dev-old-school' ) );
+		wp_enqueue_script(
+			'terminal-blog-dev-article',
+			get_template_directory_uri() . '/assets/js/article.js',
+			array(),
+			(string) filemtime( get_template_directory() . '/assets/js/article.js' ),
+			array( 'strategy' => 'defer' )
+		);
+		wp_localize_script(
+			'terminal-blog-dev-article',
+			'terminalArticleI18n',
+			array(
+				'copied'     => __( 'Copiado', 'terminal-blog-dev' ),
+				'linkCopied' => __( 'Link copiado', 'terminal-blog-dev' ),
+				'failed'     => __( 'Não foi possível copiar', 'terminal-blog-dev' ),
+			)
+		);
+	}
+
 	if ( is_home() ) {
 		wp_enqueue_script(
 			'terminal-blog-dev-workstation',
@@ -298,7 +310,6 @@ function terminal_blog_dev_scripts() {
 		'terminal-blog-dev-theme-toggle',
 		'terminalBlogThemeI18n',
 		array(
-			'label'   => __( 'TEMA', 'terminal-blog-dev' ),
 			'dark'    => __( 'Escuro', 'terminal-blog-dev' ),
 			'light'   => __( 'Claro', 'terminal-blog-dev' ),
 			'toggle'  => __( 'Alternar tema de cores', 'terminal-blog-dev' ),
@@ -736,6 +747,7 @@ function terminal_blog_dev_inline_css_budget( $limit ) {
 		'terminal-blog-dev-footer-art',
 		'terminal-blog-dev-menu-pixels',
 		'terminal-blog-dev-old-school',
+		'terminal-blog-dev-article',
 		'gravatar-enhanced-patterns-shared',
 		'gravatar-enhanced-patterns-view',
 		'super-web-share',
@@ -797,14 +809,3 @@ function terminal_blog_dev_contact_empty_state( $block_content, $block ) {
 		'</p>';
 }
 add_filter( 'render_block_core/post-content', 'terminal_blog_dev_contact_empty_state', 10, 2 );
-
-/**
- * Render a purely decorative scroll-progress bar on single posts.
- */
-function terminal_blog_dev_reading_progress_bar() {
-	if ( is_admin() || ! is_singular( 'post' ) ) {
-		return;
-	}
-	echo '<div class="terminal-reading-progress" aria-hidden="true"></div>' . "\n";
-}
-add_action( 'wp_body_open', 'terminal_blog_dev_reading_progress_bar' );
